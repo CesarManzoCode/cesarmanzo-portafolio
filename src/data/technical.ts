@@ -246,6 +246,13 @@ export const TECH: TechDoc[] = [
                   'Esa misma corrida encontró un dependiente que el índice no veía (alcanzado por un campo, nunca nombrado en un import). Se amplió la definición de arista, y un corpus de doce árboles pequeños con sus respuestas escritas corre ahora 44 comprobaciones exactas.',
                 ),
               },
+              {
+                title: s('A platform boundary (EXP-13, unmerged branch)', 'Una frontera de plataforma (EXP-13, rama sin fusionar)'),
+                body: s(
+                  'On the branch feat/exp13-k1-final, everything a Thalyx transaction asks of the machine goes through seven properties (versioned state, program launch, object authority, work control, transport, clock, evidence), implemented on two Linux backends and then on Thalyx-Kernel without touching the semantics of `hacer` — one dispatch line. Its timings are the ones Thalyx-Kernel’s K7 measures.',
+                  'En la rama feat/exp13-k1-final, todo lo que una transacción de Thalyx le pide a la máquina pasa por siete propiedades (estado versionado, lanzamiento de programas, autoridad sobre objetos, control de trabajo, transporte, reloj, evidencia), implementadas en dos backends de Linux y luego en Thalyx-Kernel sin tocar la semántica de `hacer` — una línea de despacho. Sus tiempos son los que mide la K7 de Thalyx-Kernel.',
+                ),
+              },
             ],
           },
         ],
@@ -458,6 +465,37 @@ export const TECH: TechDoc[] = [
                 body: s('K5 runs Thalyx’s semantics with real components, not the Thalyx binary itself; no Rust compiler runs inside a domain.', 'K5 corre la semántica de Thalyx con componentes reales, no el binario de Thalyx; ningún compilador de Rust corre dentro de un dominio.'),
               },
             ],
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        title: s('K7 — measured optimisation (branch k7, not merged)', 'K7 — optimización medida (rama k7, sin fusionar)'),
+        blocks: [
+          {
+            p: s(
+              'K7 changed the kernel, the K5 link, the image and the build only where a before/after measurement could judge it, against two replicas of the same tree; a criterion passes only if its 95% interval clears the baseline’s. Final measurement of kernel 2eca0c8 on the same KVM machine.',
+              'K7 cambió el kernel, el enlace de K5, la imagen y el build solo donde una medición de antes y después podía juzgarlo, contra dos réplicas del mismo árbol; un criterio pasa solo si su intervalo al 95 % supera el de la línea base. Medición final del kernel 2eca0c8 en la misma máquina KVM.',
+            ),
+          },
+          {
+            table: {
+              head: [s('Measure', 'Medida'), s('Baseline (A / B)', 'Línea base (A / B)'), s('K7', 'K7')],
+              rows: [
+                [s('Thalyx transaction, K1 − L1 end to end (EXP-13)', 'Transacción de Thalyx, K1 − L1 de punta a punta (EXP-13)'), '26.2 / 27.2 ms', '4.447 ms [4.322, 4.932]'],
+                [s('K4 calls per round of the 16 cases', 'Llamadas a K4 por ronda de los 16 casos'), '992', '739'],
+                [s('Boot to LINK_READY (guest clock)', 'Arranque hasta LINK_READY (reloj del invitado)'), '579.5 / 573.7 ms', '478.2 ms'],
+                [s('Boot package', 'Paquete de arranque'), '5.95 MB', '364,544 bytes'],
+                [s('Clean release build', 'Build de release limpio'), '13.74 / 13.49 s', '11.93 s'],
+                [s('K1–K5 TCG gates', 'Gates K1–K5 en TCG'), '281.1 / 295.5 s', '224.8 s'],
+              ],
+            },
+          },
+          {
+            p: s(
+              'A transaction is still 4.4 ms slower on this kernel than on Linux. Twelve of K7’s fifty original criteria were not met and were dropped from its closure; K8, open on its own branch, aims at K1 − L1 below 0 ms.',
+              'Una transacción sigue siendo 4.4 ms más lenta en este kernel que en Linux. Doce de los cincuenta criterios originales de K7 no se cumplieron y se retiraron de su cierre; K8, abierta en su propia rama, apunta a K1 − L1 por debajo de 0 ms.',
+            ),
           },
         ],
       },
@@ -847,6 +885,21 @@ export const TECH: TechDoc[] = [
                 body: s('The phone-side script receives query, family and rubric from the domain and only sums; a shared case file is tested on both sides to prove they reach the same verdict.', 'El script del teléfono recibe consulta, familia y rúbrica del dominio y solo suma; un archivo de casos compartido se prueba en los dos lados para demostrar que llegan al mismo veredicto.'),
               },
             ],
+          },
+        ],
+      },
+      {
+        kind: 'architecture',
+        title: s('The commercial engine (since 2026-09-25)', 'El motor comercial (desde 2026-09-25)'),
+        blocks: [
+          {
+            code: 'WhatsApp Cloud API → contact (by normalised phone) → opportunity (owns stage and outcome)\n  → request → quote (frozen price from the engine) → won / lost\nAI agent: reads keys, lists and photos into the real catalogue → draft quote → a person confirms\ncoexistence: a reply from the WhatsApp Business app (echo) silences the agent on that chat',
+          },
+          {
+            p: s(
+              'One representation of the sale for every channel: company, contact, opportunity, request, quote. Acquisition captures where a visit came from so a won quote can be reported back to Google and Meta; B2B prospecting keeps facts with a source apart from what the model infers. The panel was redesigned with colour used only for meaning: amber waits for someone, red failed, green done, a dotted slate frame marks what an AI inferred or proposes.',
+              'Una sola representación de la venta para todos los canales: empresa, contacto, oportunidad, solicitud, cotización. La adquisición registra de dónde vino una visita para devolverle a Google y Meta una cotización ganada; la prospección B2B separa los hechos con fuente de lo que infiere el modelo. El panel se rediseñó con color solo para significar: ámbar espera a alguien, rojo falló, verde hecho, un marco pizarra punteado marca lo que una IA infirió o propone.',
+            ),
           },
         ],
       },
@@ -1353,6 +1406,7 @@ export const TECH: TechDoc[] = [
               s('--dry-run prints what would happen and changes nothing; existing configs are backed up first.', '--dry-run imprime lo que pasaría y no cambia nada; las configuraciones existentes se respaldan primero.'),
               s('Components are independent: declining one leaves it untouched. Autostart goes through systemd user units where a component ships one.', 'Los componentes son independientes: rechazar uno lo deja intacto. El autoarranque va por unidades de usuario de systemd cuando el componente trae una.'),
               s('No Python, Node, Ansible, Nix or Stow at runtime — Bash, and Hyprland’s own embedded Lua.', 'Sin Python, Node, Ansible, Nix ni Stow en tiempo de ejecución — Bash y el Lua embebido del propio Hyprland.'),
+              s('Four more themes (ember-forge, arctic-glass, ivory-paper, violet-night) and a theme-authoring contract live on an unmerged branch.', 'Cuatro temas más (ember-forge, arctic-glass, ivory-paper, violet-night) y un contrato para escribir temas viven en una rama sin fusionar.'),
             ],
           },
         ],
@@ -1360,6 +1414,1100 @@ export const TECH: TechDoc[] = [
       { kind: 'reproduce', blocks: [{ code: './install.sh --dry-run\n./install.sh --defaults\ntests/run_tests.sh' }] },
     ],
     sources: [{ label: s('Repository', 'Repositorio'), href: `${GH}/cesarmanzocode-rice` }],
+  },
+  /* ================================================================ *
+   * vidrio — full deep dive
+   * ================================================================ */
+  {
+    slug: 'vidrio',
+    depth: 'deep',
+    abstract: s(
+      'A browser engine in Rust with no external engine underneath — own HTML parser, DOM, CSS cascade, block/inline/flex/grid/table layout, text shaping, rasteriser, HTTP/1.1 and TLS 1.3, and the `vjs` JavaScript engine with its event loop — measured only by web-platform-tests through the official harness and by test262, against Firefox, Chromium, Servo and Boa on the same PC.',
+      'Un motor de navegador en Rust sin otro motor debajo — parser HTML, DOM, cascada CSS, layout de bloque/inline/flex/grid/tablas, shaping de texto, rasterizador, HTTP/1.1 y TLS 1.3 propios, y el motor de JavaScript `vjs` con su bucle de eventos — medido solo con web-platform-tests por el arnés oficial y con test262, contra Firefox, Chromium, Servo y Boa en la misma PC.',
+    ),
+    headline: [
+      { value: '0.9883', label: s('R(total) against Firefox (0.9798 against Chromium)', 'R(total) contra Firefox (0.9798 contra Chromium)') },
+      { value: '0.9869', label: s('R_servo(total): the floor, cleared by 1,794 units in one run', 'R_servo(total): el piso, superado por 1,794 unidades en una corrida') },
+      { value: '0.9997', label: s('P of vjs on test262 · Boa 0.9846', 'P de vjs en test262 · Boa 0.9846') },
+      { value: '0.6778', label: s('lowest R(D): css/cssom-view', 'R(D) más bajo: css/cssom-view') },
+    ],
+    caveat: s(
+      'The lead over Servo is 1,794 PASS units — 0.13% of vidrio’s — from a single run of each product; a small variation between runs could invert it, and vidrio is still below Servo in 13 of 26 directories.',
+      'La ventaja sobre Servo es de 1,794 unidades PASS — el 0.13 % de las de vidrio — de una sola corrida de cada producto; una variación pequeña entre corridas podría invertirla, y vidrio sigue por debajo de Servo en 13 de 26 directorios.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            p: s(
+              'Four crates. `vnet` (network, TLS, X.509, decompression) has no dependencies; `vgfx` (raster, fonts, image codecs) uses `vnet`; `vjs` is the JavaScript engine, standalone; `vidrio` is the engine and browser, and uses all three. The binaries link only the kernel, glibc, libxcb and MIT-SHM.',
+              'Cuatro crates. `vnet` (red, TLS, X.509, descompresión) no tiene dependencias; `vgfx` (rasterizado, fuentes, códecs de imagen) usa `vnet`; `vjs` es el motor de JavaScript, independiente; `vidrio` es el motor y el navegador, y usa los tres. Los binarios solo enlazan el kernel, glibc, libxcb y MIT-SHM.',
+            ),
+          },
+          {
+            items: [
+              {
+                title: s('Document', 'Documento'),
+                body: s('WHATWG Encoding, URL with IDNA, the standard HTML tree builder, fragment serialisation, and the HTML event loop with classic scripts and modules, timers, microtasks, postMessage, history, iframes and dedicated and shared workers.', 'WHATWG Encoding, URL con IDNA, el constructor de árbol HTML del estándar, serialización de fragmentos y el bucle de eventos de HTML con scripts clásicos y módulos, temporizadores, microtareas, postMessage, historial, iframes y workers dedicados y compartidos.'),
+              },
+              {
+                title: s('Style and layout', 'Estilo y layout'),
+                body: s('Selectors, cascade with layers and scopes, custom properties, CSSOM and CSSOM View, web fonts (TrueType, CFF, WOFF, WOFF2); block and inline with floats, positioning, flex, grid with subgrid, tables; shaping, kerning, line breaking and bidi.', 'Selectores, cascada con capas y ámbitos, propiedades personalizadas, CSSOM y CSSOM View, fuentes web (TrueType, CFF, WOFF, WOFF2); bloque e inline con flotantes, posicionado, flex, grid con subgrid, tablas; shaping, kerning, cortes de línea y bidi.'),
+              },
+              {
+                title: s('vjs', 'vjs'),
+                body: s('Parser with early errors, bytecode compiler and interpreter, a mark-sweep collector shared with the DOM, modules, tail calls in strict functions, its own RegExp and the ECMAScript built-ins including Temporal.', 'Parser con errores tempranos, compilador a bytecode e intérprete, un recolector mark-sweep compartido con el DOM, módulos, llamadas de cola en funciones estrictas, RegExp propio y los built-ins de ECMAScript incluido Temporal.'),
+              },
+              {
+                title: s('Harness interface', 'Interfaz con el arnés'),
+                body: s('`vidrio --webdriver=PORT` exposes the WebDriver server that the official `./wpt run` drives; the captures on this page were taken through it.', '`vidrio --webdriver=PUERTO` expone el servidor WebDriver que maneja el `./wpt run` oficial; las capturas de esta página se tomaron a través de él.'),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        title: s('Measurements — the floors, at the K5 close (2026-12-02)', 'Mediciones — los pisos, en el cierre de K5 (2026-12-02)'),
+        blocks: [
+          {
+            table: {
+              head: [s('Floor', 'Piso'), s('Value', 'Valor'), s('Reference', 'Referencia'), s('Met', 'Se cumple')],
+              rows: [
+                ['R(total) ≥ R_servo(total)', '0.9883', '0.9869', s('Yes — by 1,794 units, one run', 'Sí — por 1,794 unidades, una corrida')],
+                ['P ≥ P_boa', '0.9997', '0.9846', s('Yes', 'Sí')],
+                [s('No R(D) = 0', 'Ningún R(D) = 0'), '0.6778', '—', s('Yes', 'Sí')],
+              ],
+            },
+          },
+          {
+            p: s(
+              'R(total) is a ratio of sums, and `encoding` carries 87.1% of vidrio’s units, so the 25 other directories are read through their own R(D). Pinned: web-platform-tests 77787fe5fe23, test262 9ae074624e2d, Firefox 159.0.1, Chromium 156.0.8078.79, Servo 0.8.0, Boa 0.22.0. Memory peak per directory run: 9,503,895,552 bytes, under the 10 GiB limit.',
+              'R(total) es un cociente de sumas, y `encoding` carga el 87.1 % de las unidades de vidrio, así que los otros 25 directorios se leen por su propio R(D). Fijados: web-platform-tests 77787fe5fe23, test262 9ae074624e2d, Firefox 159.0.1, Chromium 156.0.8078.79, Servo 0.8.0, Boa 0.22.0. Pico de memoria por corrida de directorio: 9,503,895,552 bytes, bajo el límite de 10 GiB.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        title: s('From the K4 measurement, not repeated in K5', 'De la medición de K4, que K5 no repitió'),
+        blocks: [
+          {
+            list: [
+              s('Of 14,147 CSS reftests, 9,305 PASS.', 'De 14,147 reftests de CSS, 9,305 dan PASS.'),
+              s('Under Xvfb, the first frame of tests/first-frame/page.html in vidrio’s X11 window matches the expected PNG pixel for pixel.', 'Bajo Xvfb, el primer cuadro de tests/first-frame/page.html en la ventana X11 de vidrio coincide al píxel con el PNG esperado.'),
+              s('HTTPS tests load over its own TLS 1.3; in the document directories 13 of 25 end OK or PASS.', 'Las pruebas HTTPS cargan por su TLS 1.3 propio; en los directorios de documento 13 de 25 terminan en OK o PASS.'),
+              s('Crashtests: 60 of 67 PASS in the document directories, 323 of 332 in CSS.', 'Crashtests: 60 de 67 dan PASS en los directorios de documento, 323 de 332 en CSS.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'failures',
+        blocks: [
+          {
+            p: s(
+              'The floor was not met on the first K5 verification (2026-11-30): R(total) was 0.9642 against Firefox, below Servo. It was met two days later, on the closing binary of 2026-12-02 — a small and recent lead.',
+              'El piso no se cumplió en la primera verificación de K5 (2026-11-30): R(total) fue 0.9642 contra Firefox, por debajo de Servo. Se cumplió dos días después, con el binario de cierre del 2026-12-02 — una ventaja pequeña y reciente.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('Only the engine core is measured: 26 web-platform-tests directories and three test262 areas. Media, WebRTC, WebGL, WebGPU, Web Audio, WebAssembly, service workers, storage, transforms and writing modes are outside the figure.', 'Solo se mide el núcleo del motor: 26 directorios de web-platform-tests y tres áreas de test262. Medios, WebRTC, WebGL, WebGPU, Web Audio, WebAssembly, service workers, almacenamiento, transformaciones y modos de escritura quedan fuera de la cifra.'),
+              s('The reference figures for Firefox, Chromium, Servo and Boa come from one run per directory; their variation was not measured.', 'Las cifras de referencia de Firefox, Chromium, Servo y Boa salen de una corrida por directorio; su variación no se midió.'),
+              s('Comparisons are of conformance on one PC; they say nothing of speed, memory use or security.', 'Las comparaciones son de conformidad en una PC; no dicen nada de velocidad, consumo ni seguridad.'),
+              s('No process isolation or sandbox, no JIT; TLS is not claimed constant-time or side-channel resistant.', 'Sin aislamiento por procesos ni sandbox, sin JIT; el TLS no se afirma de tiempo constante ni resistente a canales laterales.'),
+              s('Arch Linux x86-64 with X11 only.', 'Solo Arch Linux x86-64 con X11.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [
+          {
+            code: 'make check\npython3 bench/fetch.py          # WPT, test262, Servo, Boa, pinned\npython3 bench/pins_check.py\npython3 bench/wptrun.py --product vidrio --all\npython3 bench/test262.py --engine vjs\npython3 bench/ratio.py          # R, R_servo, P, P_boa → bench/results/ratio.json',
+          },
+        ],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/vidrio` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/vidrio/blob/main/LIMITATIONS.md` },
+      { label: s('vault/CONTRACT.md', 'vault/CONTRACT.md'), href: `${GH}/vidrio/blob/main/vault/CONTRACT.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * CommitProof — full deep dive
+   * ================================================================ */
+  {
+    slug: 'commitproof',
+    depth: 'deep',
+    abstract: s(
+      'An independent, Jepsen-style verifier in Go for Multigres’ public durability and consistency guarantees: a reproducible multi-container cluster at one pinned commit, seeded fault schedules whose faults count only once a predicate confirms them, history checkers validated on synthetic histories and against elle-cli, and statistics reported as bounds with their exposure.',
+      'Un verificador independiente al estilo Jepsen, en Go, de las garantías públicas de durabilidad y consistencia de Multigres: un clúster reproducible de varios contenedores en un commit fijado, calendarios de fallas sembrados cuyas fallas solo cuentan cuando un predicado las confirma, comprobadores de historiales validados con historiales sintéticos y contra elle-cli, y estadísticas reportadas como cotas con su exposición.',
+    ),
+    headline: [
+      { value: '130', label: s('valid K7 runs on Multigres e3cbdbb', 'corridas válidas de K7 sobre Multigres e3cbdbb') },
+      { value: '19', label: s('failing runs · 111 PASS', 'corridas con falla · 111 PASS') },
+      { value: '0', label: s('acknowledged writes lost (C1 valid in all 130)', 'escrituras reconocidas perdidas (C1 válido en las 130)') },
+      { value: '14', label: s('finding packages, upstream format, unpublished', 'paquetes de hallazgos, formato upstream, sin publicar') },
+    ],
+    caveat: s(
+      'Results apply to one pinned commit of an alpha system, run as Docker containers on one host — not the production topology, with no power-loss, clock-skew or disk-full faults. A clean cell is a bound, not a proof.',
+      'Los resultados valen para un commit fijado de un sistema alfa, corrido como contenedores Docker en un solo host — no la topología de producción, sin fallas de energía, de desfase de reloj ni de disco lleno. Una celda limpia es una cota, no una prueba.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'commitproof run   → sealed run directory (hash-chained history, Merkle seal)\n  cluster: Multigres e3cbdbb built from source · etcd · 3 poolers · gateways\n  nemesis: F1 partitions · F2 kills · F3 pauses · F4a slow disk · F5 add/remove node · F6 switchover · F7 delay\n           every fault confirmed by a predicate, or the run is INVALID\ncpcheck check    → checks.json   (C1 lost writes … C9, P)\ncpreport render  → incident report, from the sealed run only\ncpgate K7        → sprint gate, re-derived from evidence/',
+          },
+          {
+            items: [
+              {
+                title: s('Checkers validated first', 'Comprobadores validados primero'),
+                body: s('Each checker runs on synthetic corpora with planted anomalies and clean histories, with sabotage controls, and C3 is compared with elle-cli. Only then does it judge a live history.', 'Cada comprobador corre sobre corpus sintéticos con anomalías sembradas e historiales limpios, con controles de sabotaje, y C3 se compara con elle-cli. Solo después juzga un historial vivo.'),
+              },
+              {
+                title: s('Statistics with exposure', 'Estadística con exposición'),
+                body: s('Wilson 95% intervals for failing cells and a one-sided bound 1 − 0.05^(1/N) for clean ones, each next to the ok writes and confirmed faults it was exposed to.', 'Intervalos de Wilson al 95 % para las celdas con falla y una cota unilateral 1 − 0.05^(1/N) para las limpias, cada una junto a las escrituras ok y fallas confirmadas a las que estuvo expuesta.'),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        title: s('Mutants and the real build', 'Mutantes y el build real'),
+        blocks: [
+          {
+            table: {
+              head: [s('Mutant', 'Mutante'), s('Directed cell', 'Celda dirigida'), s('Mutant build', 'Build mutante'), s('Real build', 'Build real')],
+              rows: [
+                ['M1 sync-standby-cleared', 'D1', '5/5 FAIL', s('3/5 FAIL — three of the G2b findings, not a mutant effect', '3/5 FAIL — tres de los hallazgos G2b, no efecto del mutante')],
+                ['M2 cohort-add-local-view', 'D2′', '4/5 FAIL', '0/5'],
+                ['M3 gateway-retry-any', 'D3′', '4/5 FAIL', '0/5'],
+                ['M4 guard-removed', 'P1', '5/5 FAIL', '0/5'],
+                ['M5 standby-slots-cleared', 'D5', '5/5 FAIL', '0/5'],
+              ],
+            },
+          },
+          {
+            p: s(
+              'Historical control: issue #778’s commit 4bca1d5, on its own single-cell demo topology — NOT_DETECTED, 0 of 5 valid runs lost an acknowledged write. Re-run on 2026-12-03: `make ci-report` rendered the K6 reference run byte-identical to the committed report, and `cpgate K7` passed its seven criteria.',
+              'Control histórico: el commit 4bca1d5 del issue #778, en su propia topología demo de una celda — NOT_DETECTED, 0 de 5 corridas válidas perdieron una escritura reconocida. Re-corrido el 2026-12-03: `make ci-report` renderizó la corrida de referencia de K6 idéntica byte a byte al reporte versionado, y `cpgate K7` pasó sus siete criterios.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'failures',
+        title: s('What it found', 'Lo que encontró'),
+        blocks: [
+          {
+            items: [
+              {
+                title: s('G2b — reads of a write that later vanishes (high, 4 packages)', 'G2b — lecturas de una escritura que luego desaparece (alta, 4 paquetes)'),
+                body: s('A write never acknowledged to its client is read, then removed by the next failover. Origin: PostgreSQL — a cancelled synchronous-replication wait commits locally — exposed by Multigres’ cancel-on-timeout path. No acknowledged write was lost and no failed write became visible.', 'Una escritura que nunca se le confirmó a su cliente se lee y luego la elimina el siguiente failover. Origen: PostgreSQL — una espera de replicación síncrona cancelada confirma en local — expuesto por la ruta de cancelación por tiempo de Multigres. Ninguna escritura reconocida se perdió y ninguna fallida se volvió visible.'),
+              },
+              {
+                title: s('G6 — the same on registers (high, 2 packages)', 'G6 — lo mismo en registros (alta, 2 paquetes)'),
+                body: s('An ok read returns a value the next failover removes, also under a one-way leader → follower drop.', 'Una lectura ok devuelve un valor que el siguiente failover elimina, también con una caída en un solo sentido líder → seguidor.'),
+              },
+              {
+                title: s('G8 and G12 — protocol deviations (medium, 4 packages)', 'G8 y G12 — desviaciones de protocolo (media, 4 paquetes)'),
+                body: s('A transaction started during a buffered planned switchover receives 57P03 instead of 40001; refusals during an injected failover counted by G12’s literal rule.', 'Una transacción iniciada durante un cambio planeado con buffer recibe 57P03 en lugar de 40001; rechazos durante un failover inyectado contados por la regla literal de G12.'),
+              },
+              {
+                title: s('G10 — LISTEN after failover (medium, 3 packages, known)', 'G10 — LISTEN tras un failover (media, 3 paquetes, conocido)'),
+                body: s('Notifications are not delivered after a failover until the client’s next LISTEN: an independent reproduction supporting upstream PR #1550, not a new issue.', 'Las notificaciones no se entregan tras un failover hasta el siguiente LISTEN del cliente: una reproducción independiente que respalda el PR upstream #1550, no un issue nuevo.'),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('One pinned commit (e3cbdbb) of an alpha; the hosted alpha may run different code and configuration.', 'Un commit fijado (e3cbdbb) de un sistema alfa; el alfa hospedado puede correr otro código y otra configuración.'),
+              s('Docker on one bridge network, flags derived from upstream’s Kubernetes demo — not the operator, not real availability zones.', 'Docker en una red bridge, con banderas derivadas del demo de Kubernetes de upstream — no el operador, no zonas de disponibilidad reales.'),
+              s('Shared kernel: no power-loss or page-cache-loss faults; no clock skew; slow disk is a FUSE emulation.', 'Kernel compartido: sin fallas de energía ni de pérdida de caché de páginas; sin desfase de reloj; el disco lento es una emulación con FUSE.'),
+              s('Narrow workloads; replica-port reads are not tested; one durability policy (AT_LEAST_2).', 'Cargas estrechas; las lecturas por el puerto de réplicas no se prueban; una sola política de durabilidad (AT_LEAST_2).'),
+              s('Remote CI ran only `make ci-report`; the campaigns are local, several hours long.', 'La CI remota solo corrió `make ci-report`; las campañas son locales y tardan varias horas.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [
+          {
+            code: 'make prereq-check\nmake build\nbin/commitproof images build        # Multigres e3cbdbb from source\nmake ci-checkers ci-cluster-smoke ci-mutant-smoke\nmake ci-report                       # re-render K6, compare bytes\nmake campaign-k7 DRY_RUN=1\nbin/cpgate K7 --evidence evidence/K7',
+          },
+        ],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/commitproof` },
+      { label: s('docs/LIMITATIONS.md', 'docs/LIMITATIONS.md'), href: `${GH}/commitproof/blob/main/docs/LIMITATIONS.md` },
+      { label: s('findings/', 'findings/'), href: `${GH}/commitproof/tree/main/findings` },
+    ],
+  },
+
+  /* ================================================================ *
+   * bitacora — full deep dive
+   * ================================================================ */
+  {
+    slug: 'bitacora',
+    depth: 'deep',
+    abstract: s(
+      'A log-structured block engine in Rust: 4 KiB blocks appended to segments of an ordinary file, an in-memory index rebuilt from the log, checksums on every block, a measured garbage collector, copy-on-write snapshots, incremental online backups, live migration, and three-replica replication with epochs and fencing — exposed over a Unix socket, or as a real block device through ublk where the system allows.',
+      'Un motor de bloques log-structured en Rust: bloques de 4 KiB anexados a segmentos de un archivo ordinario, un índice en memoria reconstruido desde el log, checksums en cada bloque, un recolector de basura medido, snapshots copy-on-write, backups incrementales en línea, migración en vivo y replicación de tres réplicas con épocas y fencing — expuesto por un socket Unix, o como dispositivo de bloque real vía ublk donde el sistema lo permite.',
+    ),
+    headline: [
+      { value: '28,500', label: s('read IOPS (results/c21.json)', 'IOPS de lectura (results/c21.json)') },
+      { value: '11,348', label: s('write IOPS, flush every 32 per thread', 'IOPS de escritura, flush cada 32 por hilo') },
+      { value: '2.4526', label: s('GC write amplification · threshold 2.5', 'amplificación de escritura del GC · umbral 2.5') },
+      { value: '77', label: s('exit of the two ublk criteria without root — skipped, not passed', 'salida de los dos criterios ublk sin root — omitidos, no aprobados') },
+    ],
+    caveat: s(
+      'The ublk frontend has only been compiled: no real ublk device has been created, formatted with ext4 or recovered, because that needs root. Everything runs on one machine; a power cut is approximated by a simulated disk and SIGKILL.',
+      'El frontend ublk solo se ha compilado: ningún dispositivo ublk real se ha creado, formateado con ext4 ni recuperado, porque eso requiere root. Todo corre en una sola máquina; un corte de energía se aproxima con un disco simulado y SIGKILL.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'client (socket / ublk) → volume\n  write  → append to the open segment (block + data_crc) → index lba → location\n  FLUSH  → fsync; FUA → durable on return\n  GC     → pick segments by live ratio → relocate live blocks → free segment\n  snapshot → pin a version of the index (COW pages) → export / backup\nreplica → primary appends to followers with its epoch → majority → ack\n          stale epoch → FENCED',
+          },
+          {
+            items: [
+              {
+                title: s('Recovery from the medium', 'Recuperación desde el medio'),
+                body: s('Opening a volume walks the log and rebuilds the index; a block of the last unsealed batch that fails its checksum is treated as never written. There are no index checkpoints, so opening time grows with the volume’s physical size.', 'Abrir un volumen recorre el log y reconstruye el índice; un bloque del último lote sin cerrar que no pasa su checksum se trata como no escrito. No hay checkpoints del índice, así que el tiempo de apertura crece con el tamaño físico del volumen.'),
+              },
+              {
+                title: s('A GC trigger moved by measurement', 'Un disparo del GC movido por medición'),
+                body: s('With the original trigger, C6 failed: write amplification 3.9964 (hot/cold) and 4.8663 (uniform). ADR 0001 runs the GC only with 2 free segments or fewer; the same measurement then gave 2.4526 and 2.9135.', 'Con el disparo original, C6 fallaba: amplificación de escritura 3.9964 (caliente/fría) y 4.8663 (uniforme). El ADR 0001 corre el GC solo con 2 segmentos libres o menos; la misma medición dio entonces 2.4526 y 2.9135.'),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        blocks: [
+          {
+            table: {
+              head: [s('Phase (30 s, 8 threads, 4 GiB, O_DIRECT)', 'Fase (30 s, 8 hilos, 4 GiB, O_DIRECT)'), s('IOPS', 'IOPS'), s('p99 (ms)', 'p99 (ms)'), s('p999 (ms)', 'p999 (ms)')],
+              rows: [
+                [s('Random 4 KiB reads', 'Lecturas aleatorias de 4 KiB'), '28,500.68', '0.5274', '0.9128'],
+                [s('Random 4 KiB writes', 'Escrituras aleatorias de 4 KiB'), '11,348.16', '9.2735', '44.4682'],
+                [s('Overwrites with the GC running', 'Sobrescrituras con el GC corriendo'), '7,425.46', '22.0662', '63.6702'],
+              ],
+            },
+          },
+          {
+            p: s(
+              'AMD Ryzen 5 5600G, kernel 7.2.11, commit 187d5ba, 2026-10-25. Two runs of C21 are recorded (the other gave 28,816.99 and 11,723.73), so variation between runs is not measured. The 3,000 IOPS reference is Railway’s public figure: not the same contract, not the same machine.',
+              'AMD Ryzen 5 5600G, kernel 7.2.11, commit 187d5ba, 2026-10-25. Hay dos corridas de C21 registradas (la otra dio 28,816.99 y 11,723.73), así que la variación entre corridas no está medida. La referencia de 3,000 IOPS es la cifra pública de Railway: no es el mismo contrato ni la misma máquina.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            list: [
+              s('C9: seeds 1 to 1000 on a simulated disk that drops unsynced writes, 20,000 operations each with a cut at a seeded point — the model and the volume agree after recovery.', 'C9: semillas 1 a 1000 sobre un disco simulado que descarta escrituras no sincronizadas, 20,000 operaciones cada una con un corte en un punto sembrado — el modelo y el volumen coinciden tras la recuperación.'),
+              s('C7 and C8: 1,000 flipped bytes inside live data blocks and 1,000 truncations of the last segment, each detected.', 'C7 y C8: 1,000 bytes volteados dentro de bloques de datos vivos y 1,000 truncados del último segmento, cada uno detectado.'),
+              s('C17 and C18: seeds 1 to 200 killing or stopping the primary; elections; the old primary is fenced by its epoch.', 'C17 y C18: semillas 1 a 200 matando o deteniendo al principal; elecciones; el principal viejo queda fuera por su época.'),
+              s('Re-run on 2026-12-03: C16 (three replicas converge to the model’s SHA-256 after a follower is killed) and C25 (the failure detected in 501 ms against a 1,500 ms threshold).', 'Re-corrido el 2026-12-03: C16 (tres réplicas convergen al SHA-256 del modelo tras matar a un seguidor) y C25 (la caída detectada en 501 ms contra un umbral de 1,500 ms).'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('Atomicity per 4 KiB block, not per multi-block request; no TRIM, DISCARD or WRITE_ZEROES.', 'Atomicidad por bloque de 4 KiB, no por petición de varios bloques; sin TRIM, DISCARD ni WRITE_ZEROES.'),
+              s('Index and record table live entirely in memory; by the code, unmeasured, a full 400 GiB volume would need about 3.9 GiB at rest.', 'El índice y la tabla de registros viven enteros en memoria; según el código, sin medir, un volumen de 400 GiB lleno pediría unos 3.9 GiB en régimen.'),
+              s('Replication is between processes on one host: a crash is SIGKILL, a partition is SIGSTOP. Three fixed replicas, no membership change, election only when someone runs `bitacora elect`.', 'La replicación es entre procesos de un host: una caída es SIGKILL, una partición es SIGSTOP. Tres réplicas fijas, sin cambio de membresía, elección solo cuando alguien corre `bitacora elect`.'),
+              s('No comparison with dm-thin, ZFS or another system: they need root on this machine.', 'Sin comparación contra dm-thin, ZFS u otro sistema: requieren root en esta máquina.'),
+              s('The volume file sat on btrfs during measurement; its own copy-on-write amplification is not subtracted.', 'El archivo del volumen estaba sobre btrfs al medir; su propia amplificación copy-on-write no se descuenta.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make check\nmake criteria          # c01–c26 → target/criteria/report.txt (C19, C20: 77 without root)\nmake ublk && sudo modprobe ublk_drv\nsudo bash scripts/c19-ublk.sh' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/bitacora` },
+      { label: s('results/c21.json', 'results/c21.json'), href: `${GH}/bitacora/blob/main/results/c21.json` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/bitacora/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * mta-proof — full deep dive
+   * ================================================================ */
+  {
+    slug: 'mta-proof',
+    depth: 'deep',
+    abstract: s(
+      'A single-machine, Jepsen-style bench for the outbound side of a transactional MTA: a declarative SMTP simulator of mailbox providers whose every rule cites a source, a reference delivery engine (durable per-destination queues, backoff and expiry, per-domain/provider/tenant/IP limits, warmed IP pools, bounce classification, suppression, idempotency), and a Python verifier that injects faults and decides 22 properties from raw traces.',
+      'Un banco al estilo Jepsen, en una sola máquina, para el lado saliente de un MTA transaccional: un simulador SMTP declarativo de proveedores de buzones cuya cada regla cita una fuente, un motor de entrega de referencia (colas durables por destino, backoff y expiración, límites por dominio/proveedor/tenant/IP, pools de IP con calentamiento, clasificación de rebotes, supresión, idempotencia) y un verificador en Python que inyecta fallas y decide 22 propiedades sobre las trazas crudas.',
+    ),
+    headline: [
+      { value: '10,000', label: s('messages in the real campaign', 'mensajes en la campaña real') },
+      { value: '30', label: s('kill -9 of the engine · 5 after the receiver’s 250', 'kill -9 del motor · 5 después del 250 del receptor') },
+      { value: '0', label: s('lost · 19 duplicates, each with a kill in its window', 'perdidos · 19 duplicados, cada uno con una muerte en su ventana') },
+      { value: '22/22', label: s('properties pass · 6/6 mutants caught', 'propiedades pasan · 6/6 mutantes detectados') },
+    ],
+    caveat: s(
+      'It does not demonstrate real deliverability: reputation, inbox placement, real provider limits and real IP warmup depend on real receivers. Each property is decided on one seed per scenario.',
+      'No demuestra entregabilidad real: la reputación, la colocación en bandeja, los límites reales de los proveedores y el calentamiento real de IPs dependen de receptores reales. Cada propiedad se decide sobre una semilla por escenario.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'HTTP ingest (idempotency key) → engine.db (durable queue per destination)\n  → route: MX lookup in the lab DNS · pool & IP · tenant/provider/domain limits\n  → SMTP to the simulator (profiles: gmail-model, yahoo-model, outlook-model, …)\n  → response → classify (RFC 3463 + table) → deliver | defer (backoff) | bounce | suppress\nverifier: kill -9 · cut connections · hot profile change → receiver.jsonl + events → verdicts',
+          },
+          {
+            items: [
+              {
+                title: s('Two modes', 'Dos modos'),
+                body: s('Simulated, with a virtual clock and bit-for-bit deterministic traces; and real, inside a user, network and mount namespace where `lo` is the only interface, with real processes and real kills.', 'Simulado, con reloj virtual y trazas deterministas bit a bit; y real, dentro de un espacio de nombres de usuario, red y montaje donde `lo` es la única interfaz, con procesos reales y muertes reales.'),
+              },
+              {
+                title: s('External validation', 'Validación externa'),
+                body: s('Haraka 3.3.5 is driven by the same receiver and judged on the properties that can be observed from outside: 10,015 messages, 0 violations, 15 properties marked not_evaluated with their reason.', 'Haraka 3.3.5 se maneja con el mismo receptor y se juzga en las propiedades observables desde fuera: 10,015 mensajes, 0 violaciones, 15 propiedades marcadas not_evaluated con su motivo.'),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        title: s('Final verification (v1.0.0)', 'Verificación final (v1.0.0)'),
+        blocks: [
+          {
+            table: {
+              head: [s('Property', 'Propiedad'), s('Result', 'Resultado')],
+              rows: [
+                ['backoff_expiry', s('3 messages, 126 attempts, intervals 1,800 to 10,800 s, 3 expired with a null-sender DSN', '3 mensajes, 126 intentos, intervalos de 1,800 a 10,800 s, 3 expirados con DSN de remitente nulo')],
+                ['ip_warmup', s('0 deliveries over the daily or hourly cap; split within 0.00099 of the plan', '0 entregas sobre el tope diario u horario; reparto a 0.00099 del plan')],
+                ['destination_isolation', s('p50 and p99 of other destinations unchanged while one is throttled', 'p50 y p99 de los otros destinos sin cambio mientras uno está estrangulado')],
+                ['outbound_auth', s('10 of 10 with SPF, DKIM and DMARC pass; broken auth: one attempt and 550 5.7.515', '10 de 10 con SPF, DKIM y DMARC pass; autenticación rota: un intento y 550 5.7.515')],
+                ['rfc5322_format', s('84,336 captured .eml, 0 with defects', '84,336 .eml capturados, 0 con defectos')],
+                ['debug_timeline', s('10,000 of 10,000 timelines match the receiver', '10,000 de 10,000 líneas de tiempo coinciden con el receptor')],
+                ['resources', s('5,809,086,464 bytes peak of 8,589,934,592 allowed', '5,809,086,464 bytes de pico de 8,589,934,592 permitidos')],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        title: s('Mutation: every mutant fails its property', 'Mutación: cada mutante hace fallar su propiedad'),
+        blocks: [
+          {
+            p: s(
+              'The suite runs once with the original binaries and once per mutant; it passes only if the original passes and every mutant fails. Re-run on 2026-12-03 in simulated mode, determinism gave trace hashes 845f1455… twice and 42282bf8… for seed 2 — the values recorded in the README.',
+              'La suite corre una vez con los binarios originales y una vez por mutante; pasa solo si el original pasa y cada mutante falla. Re-corrido el 2026-12-03 en modo simulado, determinism dio los hashes de traza 845f1455… dos veces y 42282bf8… para la semilla 2 — los valores registrados en el README.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('Real provider limits are not published; every limit figure in a profile is an assumption marked as such.', 'Los límites reales de los proveedores no se publican; cada cifra de límite en un perfil es un supuesto marcado como tal.'),
+              s('Any 5xx outside the known table stays undetermined and is retried until expiry: not lost, but slow to finish.', 'Cualquier 5xx fuera de la tabla conocida queda indeterminado y se reintenta hasta expirar: no se pierde, pero tarda en terminar.'),
+              s('Kills are of the process (kill -9); no power cuts or disk faults. Only the engine dies; the simulator and DNS do not fail.', 'Las muertes son del proceso (kill -9); sin cortes de energía ni fallas de disco. Solo muere el motor; el simulador y el DNS no fallan.'),
+              s('Determinism is shown with one binary on one machine, not across Go versions or architectures.', 'El determinismo se muestra con un binario en una máquina, no entre versiones de Go ni arquitecturas.'),
+              s('CI runs only `make check`; `make verify` has run only on the development machine.', 'La CI solo corre `make check`; `make verify` solo ha corrido en la máquina de desarrollo.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make deps      # once, with network\nmake verify    # all 22 properties, offline, in its own namespaces\npython3 -m verifier verify --out out --only determinism,classification\nbin/mtaq timeline --db out/runs/lab-1/campaign/engine.db --msg m00001230' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/mta-proof` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/mta-proof/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * chispa — full deep dive
+   * ================================================================ */
+  {
+    slug: 'chispa',
+    depth: 'deep',
+    abstract: s(
+      'A multi-tenant edge functions runtime written from scratch on deno_core: HTTP routing to the deployed version, per-invocation heap, CPU and wall-clock limits, a warm pool and a startup snapshot, hot deploys, streaming, WebSockets, background tasks, scheduled functions, ephemeral storage, custom routes, per-project secrets and one OpenTelemetry span and metric per invocation — plus a Firecracker tier that runs the same function in a microVM restored from a snapshot.',
+      'Un runtime multi-tenant de edge functions escrito desde cero sobre deno_core: enrutamiento HTTP a la versión desplegada, límites de heap, CPU y reloj de pared por invocación, pool tibio y snapshot de arranque, despliegue en caliente, streaming, WebSockets, tareas en segundo plano, funciones programadas, almacenamiento efímero, rutas propias, secretos por proyecto y un span y una métrica de OpenTelemetry por invocación — más un nivel Firecracker que corre la misma función en una microVM restaurada desde un snapshot.',
+    ),
+    headline: [
+      { value: '4.96×', label: s('faster cold start with pool and snapshot (18.00 → 3.63 ms)', 'arranque en frío más rápido con pool y snapshot (18.00 → 3.63 ms)') },
+      { value: '24.887 ms', label: s('microVM restore from snapshot', 'restore de microVM desde snapshot') },
+      { value: '616', label: s('requests during 5 hot deploys, 0 failed', 'peticiones durante 5 despliegues en caliente, 0 fallidas') },
+      { value: '28', label: s('acceptance scripts, all passing inside an isolated network', 'scripts de aceptación, todos pasan dentro de una red aislada') },
+    ],
+    caveat: s(
+      'All isolates share one process: the isolate is a logical boundary that a V8 bug could cross. The strong boundary is the microVM, which runs without a jailer and without networking.',
+      'Todos los isolates comparten un proceso: el isolate es una frontera lógica que un bug de V8 podría cruzar. La frontera fuerte es la microVM, que corre sin jailer y sin red.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'public :9700  /<project>/<function>  → router → worker → isolate (V8 via deno_core)\n                                        limits: heap · CPU · wall clock → 546 / 504\n                                        warm pool + startup snapshot\n                                        tier "microvm" → Firecracker, restored from snapshot, vsock only\nadmin  :9701  deploy · secrets          → versions, hot swap\nper invocation: invocations.jsonl line · OTLP span "invoke" · metric chispa.invocation → alerts.jsonl',
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            table: {
+              head: [s('Check', 'Prueba'), s('Measured', 'Medido')],
+              rows: [
+                [s('CPU limit (cpu_ms: 200)', 'Límite de CPU (cpu_ms: 200)'), s('546 cpu_time_exceeded at 0.206 s; the healthy function answered 424 requests during the cut, same PID', '546 cpu_time_exceeded a los 0.206 s; la función sana respondió 424 peticiones durante el corte, mismo PID')],
+                [s('Heap limit (memory_mb: 64)', 'Límite de heap (memory_mb: 64)'), s('546 memory_limit_exceeded; the next request answers 200, same PID', '546 memory_limit_exceeded; la petición siguiente responde 200, mismo PID')],
+                [s('Wall clock (wall_ms: 1500)', 'Reloj de pared (wall_ms: 1500)'), s('a 0.611 s I/O wait answers 200; the overrun gets 504 at 1.503 s', 'una espera de E/S de 0.611 s responde 200; la que se pasa recibe 504 a los 1.503 s')],
+                [s('Streaming', 'Streaming'), s('first chunk at 200.62 ms of 1,206.21 ms, exact body', 'primer trozo a los 200.62 ms de 1,206.21 ms, cuerpo exacto')],
+                [s('Isolation and secrets', 'Aislamiento y secretos'), s('no attempt leaks another project’s data; no canary value in artifacts, collector output or the snapshot', 'ningún intento filtra datos de otro proyecto; ningún valor canario en artefactos, salida del colector ni el snapshot')],
+                [s('microVM memory', 'Memoria en microVM'), s('the VM that overruns gets 546; the other VM answers 200, no PID changes', 'la VM que se excede recibe 546; la otra responde 200, sin cambios de PID')],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('One local machine: no global distribution, nearest-region routing or real scale; x86-64 only.', 'Una máquina local: sin distribución global, enrutamiento a la región más cercana ni escala real; solo x86-64.'),
+              s('Not compared against Supabase or any other runtime; the criteria check chispa’s own behaviour.', 'No se compara contra Supabase ni contra otro runtime; los criterios comprueban el comportamiento de chispa.'),
+              s('Secret redaction only finds literal occurrences; a transformed secret is not detected.', 'La redacción de secretos solo encuentra apariciones literales; un secreto transformado no se detecta.'),
+              s('fetch, Request, Response and Headers are its own subset of the standard; no Deno.connect, Web Workers or node: modules.', 'fetch, Request, Response y Headers son un subconjunto propio del estándar; sin Deno.connect, Web Workers ni módulos node:.'),
+              s('No upstream issue or PR to Deno or Firecracker was opened during the project.', 'No se abrió ningún issue ni PR upstream a Deno ni a Firecracker durante el proyecto.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'cargo build --release --locked --bin chispa\ntarget/release/chispa serve --config chispa.json --data /tmp/chispa-data\ntarget/release/chispa deploy --admin http://127.0.0.1:9701 --project demo --function site examples/static-site\npython3 acceptance/suite.py      # 28 scripts inside unshare -rn' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/chispa` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/chispa/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * sello — full deep dive
+   * ================================================================ */
+  {
+    slug: 'sello',
+    depth: 'deep',
+    abstract: s(
+      'A local verifier for supabase/auth against Postgres: the applicable MUST/MUST NOT clauses of RFC 6749, RFC 7636, OAuth 2.1, RFC 9700, OIDC Core 1.0, RFC 7515/7519 and SAML 2.0 Web SSO as executable tests with clause → test → result traceability; concurrent session and refresh-token operations checked against a model; violations reduced to minimal reproducers; and published advisories reproduced on the vulnerable and the fixed release.',
+      'Un verificador local de supabase/auth contra Postgres: las cláusulas MUST/MUST NOT aplicables de RFC 6749, RFC 7636, OAuth 2.1, RFC 9700, OIDC Core 1.0, RFC 7515/7519 y SAML 2.0 Web SSO como pruebas ejecutables con trazabilidad cláusula → prueba → resultado; operaciones concurrentes de sesiones y refresh tokens comprobadas contra un modelo; violaciones reducidas a reproductores mínimos; y advisories publicados reproducidos en la versión vulnerable y en la corregida.',
+    ),
+    headline: [
+      { value: '1,149', label: s('clauses extracted', 'cláusulas extraídas') },
+      { value: '508', label: s('applicable · 641 not, each with a reason', 'aplicables · 641 no, cada una con motivo') },
+      { value: '182', label: s('tests citing them', 'pruebas que las citan') },
+      { value: '3', label: s('published advisories reproduced both ways', 'advisories publicados reproducidos en ambos sentidos') },
+    ],
+    caveat: s(
+      'It verifies pinned releases of supabase/auth in one local machine, with fixture identity providers instead of real social providers; nothing here speaks for Supabase’s hosted platform, and passing it is not a certification.',
+      'Verifica versiones fijadas de supabase/auth en una máquina local, con proveedores de identidad de fixture en lugar de proveedores sociales reales; nada de esto habla por la plataforma hospedada de Supabase, y pasarlo no es una certificación.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'norms/ (10 texts, sha256-pinned) → clauses.json → applicability.json (reason per clause)\n  → suites: authcode · pkce · redirect · jwt · idtoken · saml · saml-replay · rp-oidc · email\n  → bench: supabase/auth v2.199.0 · postgres 15.20 · mailpit · fixture OIDC and SAML IdPs\nsessions: scenario + seed → concurrent clients → history → model checker + Postgres → MODELO OK / DB OK\n          violation → reduce (ddmin) → repro --k 5',
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        title: s('Published advisories, vulnerable and fixed', 'Advisories publicados, vulnerable y corregida'),
+        blocks: [
+          {
+            table: {
+              head: [s('Advisory', 'Advisory'), s('Releases', 'Versiones'), s('Observed', 'Observado')],
+              rows: [
+                ['GHSA-3529-5m8x-rpv3', 'v2.163.0 → v2.163.1', s('The attacker host appears in the raw email only on the vulnerable release', 'El host del atacante aparece en el correo crudo solo en la versión vulnerable')],
+                ['ANT-2026-CGR7Y3J8', 'v2.193.0 → v2.193.1', s('10 successful redemptions of one code in an attempt; then exactly 1 in each of 20 attempts', '10 canjes exitosos de un código en un intento; después exactamente 1 en cada uno de 20 intentos')],
+                ['GHSA-v36f-qvww-8w8m', 'v2.184.0 → v2.185.0', s('A session for the attacker issuer’s ID token (200); then 400', 'Una sesión para el ID token del emisor del atacante (200); después 400')],
+              ],
+            },
+          },
+          {
+            p: s(
+              'Each criterion requires sello’s printed output to match its raw evidence. Concurrency: with 8 clients refreshing the same token, refresh tokens v1 and v2 gave MODELO OK and DB OK; the same seed gave 5 identical verdicts in 5 runs; the clients supabase-js 2.119.2, Next.js and Django agreed with the raw client.',
+              'Cada criterio exige que la salida de sello coincida con su evidencia cruda. Concurrencia: con 8 clientes refrescando el mismo token, los refresh tokens v1 y v2 dieron MODELO OK y DB OK; la misma semilla dio 5 veredictos idénticos en 5 corridas; los clientes supabase-js 2.119.2, Next.js y Django coincidieron con el cliente crudo.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('A result applies only to the pinned releases (v2.199.0 and the advisories’ releases).', 'Un resultado solo vale para las versiones fijadas (v2.199.0 y las de los advisories).'),
+              s('Whether a clause applies is an engineering judgement, not an official interpretation of the norm or of Supabase.', 'Si una cláusula aplica es un juicio de ingeniería, no una interpretación oficial de la norma ni de Supabase.'),
+              s('Traceability shows that each applicable clause is cited by a test, not that the test exercises all the clause requires.', 'La trazabilidad muestra que cada cláusula aplicable está citada por una prueba, no que la prueba ejerza todo lo que la cláusula exige.'),
+              s('Races are observed with 8 to 10 concurrent clients on a 12-core machine; not seeing a race does not prove it absent.', 'Las carreras se observan con 8 a 10 clientes concurrentes en una máquina de 12 núcleos; no ver una carrera no prueba que no exista.'),
+              s('Kubernetes is approximated with kind; the connection pool is capped at 50, unlike the factory default.', 'Kubernetes se aproxima con kind; el pool de conexiones se limita a 50, a diferencia del valor de fábrica.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make check && make build\nbin/sello trace\nbin/sello up\nbin/sello regress ghsa-3529\nbin/sello run refresh-race --seed 1 --n 8 --rt-version 2\nbin/sello all --offline' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/sello` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/sello/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * paridad — full deep dive
+   * ================================================================ */
+  {
+    slug: 'paridad',
+    depth: 'deep',
+    abstract: s(
+      'An open-source chain that pins Resend’s public OpenAPI spec, lowers it into one intermediate representation, and generates SDKs in TypeScript, Python and Go, a CLI, an MCP server, an agent skill and HTML docs — with a contract-compatibility checker, a semver advisor, and a local release service with a persistent queue, metrics and crash recovery. Every claim of sameness is measured with external tools, never against the real API.',
+      'Una cadena open source que fija la spec OpenAPI pública de Resend, la baja a una sola representación intermedia y genera SDKs en TypeScript, Python y Go, un CLI, un servidor MCP, una skill para agentes y docs en HTML — con un revisor de compatibilidad de contrato, un asesor de semver y un servicio local de releases con cola persistente, métricas y recuperación ante caídas. Cada afirmación de igualdad se mide con herramientas externas, nunca contra la API real.',
+    ),
+    headline: [
+      { value: '144', label: s('operations, all on 5 surfaces and in docs/', 'operaciones, todas en 5 superficies y en docs/') },
+      { value: '0', label: s('unjustified differences from the official SDKs', 'diferencias sin justificar con los SDKs oficiales') },
+      { value: '117/117', label: s('pairs agreeing with oasdiff breaking', 'pares que coinciden con oasdiff breaking') },
+      { value: '4.03 GiB', label: s('peak memory of the whole battery · limit 8', 'pico de memoria de toda la batería · límite 8') },
+    ],
+    caveat: s(
+      'Tests never touch Resend’s real API: real deduplication, real rate limits, restricted-key permissions, delivery and latency are not tested. The network-fault criterion (tc netem) was skipped with 77 because it needs sudo.',
+      'Las pruebas nunca tocan la API real de Resend: la deduplicación real, los límites de tasa reales, los permisos de claves restringidas, la entrega y la latencia no se prueban. El criterio de fallas de red (tc netem) se omitió con 77 porque necesita sudo.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'spec/ resend.yaml @ resend-openapi 8c6f120b (sha256 in spec/PIN)\n  → ir/ (one representation + overlay.yaml)\n  → sdks/typescript · sdks/python · sdks/go · cli/ · mcp/ · skill/ · docs/\ncompat/  contract-check (vs oasdiff) · semver advice (vs api-extractor, griffe, apidiff)\nrelease/ persistent queue → Verdaccio · pypiserver · file GOPROXY → smoke tests · Prometheus metrics',
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            table: {
+              head: [s('Criterion', 'Criterio'), s('Result', 'Resultado')],
+              rows: [
+                ['C3', s('0 unjustified differences; 139 operations compared with resend-node, 138 with resend-python, 100 with resend-go; 204 justified', '0 diferencias sin justificar; 139 operaciones comparadas con resend-node, 138 con resend-python, 100 con resend-go; 204 justificadas')],
+                ['C5', s('144 cases, 0 different between TS, Python, Go, CLI and MCP', '144 casos, 0 distintos entre TS, Python, Go, CLI y MCP')],
+                ['C7', s('0 appearances of the test key in 10,809 outputs', '0 apariciones de la clave de prueba en 10,809 salidas')],
+                ['C8', s('720 requests through prism proxy --errors, 0 violations', '720 peticiones por prism proxy --errors, 0 violaciones')],
+                ['C13', s('the official MCP conformance framework passes on Streamable HTTP and stdio', 'el marco oficial de conformidad MCP pasa en Streamable HTTP y stdio')],
+                ['C19', s('no proposed version bump smaller than four external tools require, 58 pairs', 'ningún salto de versión propuesto menor que el que exigen cuatro herramientas externas, 58 pares')],
+                ['C22', s('8 SIGKILL cut points, each converging to the reference state', '8 puntos de corte con SIGKILL, cada uno converge al estado de referencia')],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('The pinned spec defines no error responses; the error catalogue comes from Resend’s error page, and a server that answers differently would not be detected.', 'La spec fijada no define respuestas de error; el catálogo de errores sale de la página de errores de Resend, y un servidor que responda distinto no se detectaría.'),
+              s('`/emails/batch` is treated as all-or-nothing, because partial acceptance is not documented.', '`/emails/batch` se trata como todo o nada, porque la aceptación parcial no está documentada.'),
+              s('Python TypedDicts cannot express every schema rule; Go cannot send an optional field as explicit null.', 'Los TypedDict de Python no expresan todas las reglas del esquema; Go no puede enviar un campo opcional como null explícito.'),
+              s('The decision log’s quality (C28) needs human judgement.', 'La calidad del registro de decisiones (C28) requiere juicio humano.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make bootstrap\nmake generate             # deterministic: no diff on a second run\nmake battery              # C1–C26 → .paridad/runs/battery.json\nmake verify C=c25         # contract-check vs oasdiff' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/paridad` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/paridad/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * Andén — full deep dive
+   * ================================================================ */
+  {
+    slug: 'anden',
+    depth: 'deep',
+    abstract: s(
+      'A scale-to-zero container platform over a datacenter of 3 simulated nodes on one machine: its own OCI runtime and image store, an edge that holds the first connection to a sleeping service while it wakes, two wake routes (relaunch, and restore with CRIU), placement with anti-affinity, zero-downtime rollouts and rollbacks, and fencing on node crash or partition — all without root.',
+      'Una plataforma de contenedores scale-to-zero sobre un datacenter de 3 nodos simulados en una máquina: runtime OCI y almacén de imágenes propios, un edge que retiene la primera conexión a un servicio dormido mientras despierta, dos rutas de despertar (relanzar, y restaurar con CRIU), colocación con anti-afinidad, despliegues y reversiones sin downtime, y fencing ante caída o partición de un nodo — todo sin root.',
+    ),
+    headline: [
+      { value: '53.4 ms', label: s('p50 warm wake by relaunch · p99 250.8 ms', 'p50 del despertar tibio por relanzamiento · p99 250.8 ms') },
+      { value: '35.3 ms', label: s('p50 by restore · plain criu restore 16.6 ms', 'p50 por restore · criu restore directo 16.6 ms') },
+      { value: '4.70 s', label: s('without service after a node is killed', 'sin servicio tras matar un nodo') },
+      { value: '2,220', label: s('OCI runtime-tools assertions ok, 0 not ok', 'aserciones ok de runtime-tools OCI, 0 not ok') },
+    ],
+    caveat: s(
+      'Nodes, crashes and partitions are software on one host: no real NICs, disks, power or inter-host latency. Cold-cache wakes need sudo and were skipped with 77.',
+      'Nodos, caídas y particiones son software en un solo host: sin NICs, discos, energía ni latencia entre hosts reales. Los despertares en caché fría necesitan sudo y se omitieron con 77.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'client netns → edge (holds the connection) → service asleep?\n  yes → detection → placement → rootfs → network → start → readiness → first byte\n        route relaunch: new process from the image\n        route restore:  criu restore of the dumped process\nandend (control plane, Postgres) ↔ anden-agent ×3 (node1..3: cgroups v2, netns, nftables)',
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        title: s('Wake routes against references (n = 100 each)', 'Rutas de despertar contra referencias (n = 100 cada una)'),
+        blocks: [
+          {
+            table: {
+              head: [s('Route', 'Ruta'), s('p50', 'p50'), s('p90', 'p90'), s('p99', 'p99'), s('Reading', 'Lectura')],
+              rows: [
+                ['anden-relaunch', '54.6', '63.5', '74.8', s('comparable with runc and crun', 'comparable con runc y crun')],
+                ['anden-restore', '35.3', '43.3', '58.1', s('equivalent in mechanism to criu restore', 'equivalente en el mecanismo a criu restore')],
+                ['runc 1.5.2', '38.0', '43.5', '84.2', '—'],
+                ['crun', '88.0', '109.1', '116.0', '—'],
+                ['criu restore', '16.6', '17.0', '17.6', '—'],
+              ],
+            },
+          },
+          {
+            p: s(
+              'Density (C26), 32 MiB services by relaunch: from 10 to 1,000 asleep, memory per sleeper fell from 4,048.4 KiB to 112.4 KiB, with 0 errors; the run stopped at the last step, not at the 6 GiB limit.',
+              'Densidad (C26), servicios de 32 MiB por relanzamiento: de 10 a 1,000 dormidos, la memoria por dormido bajó de 4,048.4 KiB a 112.4 KiB, con 0 errores; la corrida paró en el último escalón, no en el límite de 6 GiB.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'failures',
+        title: s('Re-run on this machine', 'Re-corrido en esta máquina'),
+        blocks: [
+          {
+            p: s(
+              'On 2026-12-03, C7 passed and C12 failed: all 200 wakes had phases that add up to the client within tolerance, but every restore wake fell back to relaunch — this machine has CRIU 4.3.1 where the repository pins 4.2.1, and LIMITATIONS says a failed dump falls back to relaunch and loses the memory. The versioned run of 2026-11-08 is the one quoted here.',
+              'El 2026-12-03, C7 pasó y C12 falló: los 200 despertares tuvieron fases que suman lo del cliente dentro de la tolerancia, pero cada despertar por restore cayó a relanzar — esta máquina tiene CRIU 4.3.1 donde el repositorio fija 4.2.1, y LIMITATIONS dice que un volcado fallido cae a relanzar y pierde la memoria. La corrida versionada del 2026-11-08 es la que se cita aquí.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('Out of scope: live migration between real hosts, BGP and production eBPF, volume replication, fleet scale, microVMs.', 'Fuera de alcance: migración en vivo entre hosts reales, BGP y eBPF de producción, replicación de volúmenes, escala de flota, microVMs.'),
+              s('Without root, restore runs without a seccomp filter and supports no volumes; CRIU cannot dump MPTCP sockets.', 'Sin root, restore corre sin filtro seccomp y no admite volúmenes; CRIU no puede volcar sockets MPTCP.'),
+              s('Only the declared 20-test OCI subset is required; hooks, AppArmor and SELinux are refused at create.', 'Solo se exige el subconjunto OCI declarado de 20 pruebas; hooks, AppArmor y SELinux se rechazan en create.'),
+              s('Fencing trusts that the monotonic clocks of agent and control plane advance together — true on one machine.', 'El fencing confía en que los relojes monotónicos del agente y del plano de control avanzan igual — cierto en una máquina.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make build\nbin/anden up && bin/anden status --json\nmake check\nmake accept          # C1–C30; 0 or 77 accepted\nbin/anden down' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/anden` },
+      { label: s('vault/DESIGN.md', 'vault/DESIGN.md'), href: `${GH}/anden/blob/main/vault/DESIGN.md` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/anden/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * calco — full deep dive
+   * ================================================================ */
+  {
+    slug: 'calco',
+    depth: 'deep',
+    abstract: s(
+      'An x86-64 → x86-64 dynamic binary translator for Linux user mode: it loads static and dynamic ELF executables, decodes each guest instruction table-driven and re-encodes it into its own code cache with identity memory mapping and 1:1 registers, chains blocks, emulates a closed table of system calls, delivers signals with exact state, runs threads over a shared cache, invalidates self-modifying code by range — and never makes a guest page executable.',
+      'Un traductor binario dinámico de x86-64 a x86-64 para modo usuario de Linux: carga ejecutables ELF estáticos y dinámicos, decodifica cada instrucción del invitado con tablas y la recodifica en su propia caché de código con mapeo de memoria identidad y registros 1:1, encadena bloques, emula una tabla cerrada de llamadas al sistema, entrega señales con estado exacto, corre hilos sobre una caché compartida, invalida código automodificable por rango — y nunca hace ejecutable una página del invitado.',
+    ),
+    headline: [
+      { value: '0', label: s('discrepancies in 100,000 random sequences against the CPU', 'discrepancias en 100,000 secuencias aleatorias contra el CPU') },
+      { value: '6/6', label: s('mutants detected, each reduced to ≤ 3 instructions', 'mutantes detectados, cada uno reducido a ≤ 3 instrucciones') },
+      { value: '0.3241', label: s('calco ÷ qemu-x86_64, geometric mean', 'calco ÷ qemu-x86_64, media geométrica') },
+      { value: '2.2636', label: s('calco ÷ native: the cost of translating', 'calco ÷ nativo: el costo de traducir') },
+    ],
+    caveat: s(
+      'Instruction exactness is shown against one CPU (Zen 3); on another vendor or generation undefined flags and some decodings may differ. Performance comes from one run of the benchmark on one machine against one qemu-x86_64.',
+      'La exactitud de instrucción se demuestra contra un CPU (Zen 3); en otro fabricante o generación las flags indefinidas y algunas decodificaciones pueden diferir. El rendimiento sale de una corrida del benchmark en una máquina contra un qemu-x86_64.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'run(rip): BlockMap lookup ──hit──→ enter trampoline → translated block\n             │ miss                         │ exit reason\n             └→ translate under lock:       ├ EXIT_BRANCH → chain: patch the rel32 to the new block\n                decode (isa/scope.tsv)      ├ syscall     → closed table (execve re-runs calco)\n                → re-encode into code cache ├ cpuid       → x86-64-v2 only\n                → publish block             └ signal      → rt_sigframe with exact guest state',
+          },
+          {
+            p: s(
+              'Three decisions hold up the rest: identity mapping (a guest address is the same host address), registers 1:1 (guest registers live in host registers while translated code runs, with translator state reached through GS), and no guest page is executable on the host — guest code is only read, to translate it.',
+              'Tres decisiones sostienen el resto: mapeo identidad (una dirección del invitado es la misma del anfitrión), registros 1:1 (los registros del invitado viven en los del anfitrión mientras corre código traducido, con el estado del traductor alcanzado por GS) y ninguna página del invitado es ejecutable en el anfitrión — el código del invitado solo se lee, para traducirlo.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'measurements',
+        title: s('Time against qemu-x86_64 and native (median seconds, pinned to one core)', 'Tiempo contra qemu-x86_64 y nativo (segundos, mediana, fijado a un núcleo)'),
+        blocks: [
+          {
+            table: {
+              head: [s('Workload', 'Carga'), s('Native', 'Nativo'), s('qemu-x86_64', 'qemu-x86_64'), s('calco', 'calco')],
+              rows: [
+                ['sqlite', '6.3511', '17.4328', '8.6286'],
+                ['lua', '2.0465', '21.2298', '4.7302'],
+                ['tcc', '0.0363', '0.3092', '0.0978'],
+                ['gzip', '0.5464', '1.7675', '0.6580'],
+                ['sha512-sse', '0.0007', '0.0158', '0.0044'],
+              ],
+            },
+          },
+          {
+            p: s(
+              'calco against qemu-x86_64 is equivalent: the same binary, the same output, translated user mode in both. calco against native is the cost of translating, not a race between equals. Two workloads are very short, so their ratio includes process start-up.',
+              'calco contra qemu-x86_64 es equivalente: el mismo binario, la misma salida, modo usuario traducido en ambos. calco contra nativo es el costo de traducir, no una carrera entre iguales. Dos cargas son muy cortas, así que su cociente incluye el arranque del proceso.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            list: [
+              s('busybox: 64 cases of 55 applets equal to native; its own suite 903 PASS of 903 in the subset that passes natively.', 'busybox: 64 casos de 55 applets iguales a nativo; su propia suite 903 PASS de 903 en el subconjunto que pasa en nativo.'),
+              s('SQLite: the same output and the same SHA-256 of the database file as native; Lua: 9 scripts equal.', 'SQLite: la misma salida y el mismo SHA-256 del archivo de la base que en nativo; Lua: 9 scripts iguales.'),
+              s('QEMU’s own x86 tests (test-x86_64, sha512-sse, linux-test, testthread) give identical output natively and under calco.', 'Las propias pruebas x86 de QEMU (test-x86_64, sha512-sse, linux-test, testthread) dan salida idéntica en nativo y bajo calco.'),
+              s('Re-run on 2026-12-03: the machine’s own sqlite3 3.54.1 and Python 3.14.10, dynamically linked, printed the same as natively under calco.', 'Re-corrido el 2026-12-03: el sqlite3 3.54.1 y el Python 3.14.10 del propio sistema, enlazados dinámicamente, imprimieron lo mismo que en nativo bajo calco.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('x86-64 Linux user mode only: no AVX or later (VEX, EVEX), no 32-bit mode, no system mode.', 'Solo modo usuario de Linux x86-64: sin AVX ni posteriores (VEX, EVEX), sin modo de 32 bits, sin modo sistema.'),
+              s('The random comparison does not test faults: cases are built not to fault, so CPU exceptions are not compared.', 'La comparación aleatoria no prueba fallas: los casos se construyen para no fallar, así que las excepciones del CPU no se comparan.'),
+              s('Self-modifying code is shown with one thread; a thread modifying code another is running is not tested.', 'El código automodificable se muestra con un hilo; un hilo que modifica código que otro está ejecutando no se prueba.'),
+              s('Threads are shown by 50 consecutive runs; a race that did not appear is not ruled out.', 'Los hilos se muestran con 50 corridas seguidas; una carrera que no apareció no queda descartada.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make check\ncargo build --release\ntarget/release/calco /usr/bin/sqlite3 :memory: "select sqlite_version()"\npython3 scripts/random_compare.py     # 100,000 cases against the CPU\npython3 scripts/bench.py             # native · qemu-x86_64 · calco' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/calco` },
+      { label: s('vault/JIT.md', 'vault/JIT.md'), href: `${GH}/calco/blob/main/vault/JIT.md` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/calco/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * veta — full deep dive
+   * ================================================================ */
+  {
+    slug: 'veta',
+    depth: 'deep',
+    abstract: s(
+      'A columnar analytical SQL engine in Rust with no third-party crates: immutable parts sorted by primary key with a sparse index, column codecs and its own compressor (vlz), background merges with crash recovery, vectorised multi-threaded execution, a cost-based optimizer with cardinality statistics, and its own Parquet reader and writer — compared with ClickHouse and DuckDB on ClickBench and TPC-H.',
+      'Un motor SQL analítico columnar en Rust sin crates de terceros: partes inmutables ordenadas por clave primaria con índice disperso, códecs de columna y compresor propio (vlz), fusiones en segundo plano con recuperación ante caídas, ejecución vectorizada y multihilo, un optimizador por costo con estadísticas de cardinalidad y lectura y escritura propias de Parquet — comparado con ClickHouse y DuckDB en ClickBench y TPC-H.',
+    ),
+    headline: [
+      { value: '43/43', label: s('ClickBench equal to DuckDB 2.0.0 and to ClickHouse', 'ClickBench igual a DuckDB 2.0.0 y a ClickHouse') },
+      { value: '22/22', label: s('TPC-H at SF1 and at SF10', 'TPC-H en SF1 y en SF10') },
+      { value: '1.088', label: s('median q-error of cardinality estimates (≤ 2)', 'error q mediano de las estimaciones de cardinalidad (≤ 2)') },
+      { value: '667', label: s('Rust tests + 300 harness tests, 0 failing', 'pruebas de Rust + 300 del arnés, 0 fallos') },
+    ],
+    caveat: s(
+      'The K4 performance closure recorded only whether each threshold was met (every query ≤ 15 times each reference, geometric mean ≤ 4), not the ratios; and all timings are hot, on one machine, because the page cache cannot be dropped without root.',
+      'El cierre de rendimiento de K4 solo registró si cada umbral se cumplía (cada consulta ≤ 15 veces cada referencia, media geométrica ≤ 4), no los cocientes; y todos los tiempos son en caliente, en una máquina, porque sin root no se vacía la caché de páginas.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'load (TSV / Parquet) → part: one file per column (codec + vlz) · sparse index per granule\n  merger: pick ≤ 10 parts → merge → publish → covered parts removed after verify\nsql → parser → binder → optimizer (cardinality, join order by cost)\n    → vectorised operators (Scan → Filter → HashAggregate / HashJoin → Project), --threads N',
+          },
+          {
+            p: s(
+              'Plan of a real query (demo of 2026-12-03, synthetic rows): a range on the primary key over 1,000,000 rows. The Scan estimated 1,000,000 rows and read 24,576 — the sparse index skipped the rest; the Filter estimated 20,019.5 and kept 20,001.',
+              'Plan de una consulta real (demo del 2026-12-03, filas sintéticas): un rango sobre la clave primaria en 1,000,000 filas. El Scan estimó 1,000,000 filas y leyó 24,576 — el índice disperso se saltó el resto; el Filter estimó 20,019.5 y conservó 20,001.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            table: {
+              head: [s('Check', 'Comprobación'), s('Result', 'Resultado')],
+              rows: [
+                ['clickbench-verify --tamper 8', s('FAIL, as it must: the altered reference is detected', 'FAIL, como debe: se detecta la referencia alterada')],
+                ['join-reorder', s('cost order 1.961× faster than syntactic on TPC-H SF1, same results', 'orden por costo 1.961× más rápido que el sintáctico en TPC-H SF1, mismos resultados')],
+                ['corruption', s('one byte changed in each of 7 file types: the part goes to detached/', 'un byte cambiado en cada uno de 7 tipos de archivo: la parte va a detached/')],
+                ['parquet-write', s('what veta writes, DuckDB and ClickHouse read with no differences', 'lo que escribe veta, DuckDB y ClickHouse lo leen sin diferencias')],
+                ['compressor', s('vlz ratio 6.509 against lz4’s 5.008; decompression 0.74× of lz4', 'razón de vlz 6.509 contra 5.008 de lz4; descompresión 0.74× de lz4')],
+                ['threads', s('T(1 thread) ÷ T(12 threads) ≥ 3.0 on ClickBench', 'T(1 hilo) ÷ T(12 hilos) ≥ 3.0 en ClickBench')],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('One node and one process per query: no cluster, replication, network server or production concurrency.', 'Un nodo y un proceso por consulta: sin clúster, replicación, servidor de red ni concurrencia de producción.'),
+              s('No INSERT, UPDATE or DELETE in SQL — data enters with `veta load`; no spill to disk.', 'Sin INSERT, UPDATE ni DELETE en SQL — los datos entran con `veta load`; sin derrame a disco.'),
+              s('The SQL is the subset the 65 benchmark queries need: no UNION, windows or nested types.', 'El SQL es el subconjunto que piden las 65 consultas de los bancos: sin UNION, ventanas ni tipos anidados.'),
+              s('ClickBench uses 10 of its 100 files (10 M rows); TPC-H SF10 has no official answers, so it is compared only with DuckDB.', 'ClickBench usa 10 de sus 100 archivos (10 M filas); TPC-H SF10 no tiene respuestas oficiales, así que solo se compara con DuckDB.'),
+              s('veta’s time is process wall clock including start-up; the references report their own — conservative against veta, but not the same measure.', 'El tiempo de veta es reloj de pared del proceso con arranque incluido; las referencias reportan el suyo — conservador contra veta, pero no la misma medida.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make check\npython3 -m harness fetch       # pinned binaries and data\npython3 -m harness all         # every criterion; 77 = a reference binary is missing' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/veta` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/veta/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * oteadero — full deep dive
+   * ================================================================ */
+  {
+    slug: 'oteadero',
+    depth: 'deep',
+    abstract: s(
+      'A single-machine real-time telemetry engine in Go: multi-tenant ingestion with backpressure, quotas and fair share; an append-only log fsynced before acknowledging; event-time windows with watermarks and late-event classification; DDSketch quantiles and HyperLogLog cardinality with published bounds; alert rules on replicated evaluators with leases and epochs; and live tail with gap-free resumption.',
+      'Un motor de telemetría en tiempo real en Go, en una máquina: ingestión multi-inquilino con contrapresión, cuotas y reparto justo; un log de solo anexado con fsync antes de confirmar; ventanas por tiempo de evento con watermarks y clasificación de tardíos; cuantiles DDSketch y cardinalidad HyperLogLog con cotas publicadas; reglas de alerta en evaluadores replicados con arrendamientos y épocas; y live tail con reanudación sin huecos.',
+    ),
+    headline: [
+      { value: '271,733', label: s('windows equal to the oracle (re-run 2026-12-03)', 'ventanas iguales al oráculo (re-corrido 2026-12-03)') },
+      { value: '0.0099', label: s('worst relative quantile error · bound 0.01', 'peor error relativo de cuantil · cota 0.01') },
+      { value: '≤ 5%', label: s('cardinality error in every window', 'error de cardinalidad en todas las ventanas') },
+      { value: '≥ 1 M/s', label: s('events sustained with fsync, 8 logical CPUs', 'eventos sostenidos con fsync, 8 CPUs lógicas') },
+    ],
+    caveat: s(
+      'One machine: the ingestion process is not replicated, evaluators are local processes, and there is no historical storage or query language — persistence is the input log and checkpoints.',
+      'Una máquina: el proceso de ingestión no está replicado, los evaluadores son procesos locales y no hay almacenamiento histórico ni lenguaje de consultas — la persistencia es el log de entrada y los checkpoints.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'tenants → HTTP ingest (quota, fair share, backpressure) → sequencer → log segments (fsync) → ack\n  → aggregation: event-time windows · watermark · late events · DDSketch · HyperLogLog → exports\n  → evaluate ×N (lease + epoch) → rules → notifications (idempotent keys) → receiver\n  → live tail (resume token) ; /metrics\noracle/: reads only the raw log and recomputes everything — never imports, reads or runs the engine',
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            table: {
+              head: [s('Check', 'Comprobación'), s('Result', 'Resultado')],
+              rows: [
+                ['crit_windows', s('271,733 windows, 0 differences', '271,733 ventanas, 0 diferencias')],
+                ['crit_recovery', s('kill -9 and 8,917 bytes truncated: 268,807 windows, 0 differences', 'kill -9 y 8,917 bytes truncados: 268,807 ventanas, 0 diferencias')],
+                ['crit_quantiles', s('25,704 quantiles, max relative error 0.00989999', '25,704 cuantiles, error relativo máximo 0.00989999')],
+                ['crit_vmalert_replay', s('transitions identical to vmalert in replay', 'transiciones idénticas a vmalert en replay')],
+                ['crit_notify_once', s('seeded kills: 0 lost, 0 effective duplicates', 'muertes sembradas: 0 perdidos, 0 duplicados efectivos')],
+                ['crit_sim_sweep', s('200 seeds with faults, 0 failed', '200 semillas con fallas, 0 fallidas')],
+                ['crit_mutants', s('8 of 8 mutants detected', '8 de 8 mutantes detectados')],
+              ],
+            },
+          },
+          {
+            p: s('The first four rows were re-run on 2026-12-03 and gave the same verdicts; the rest are the K2 and K3 closures.', 'Los primeros cuatro renglones se re-corrieron el 2026-12-03 y dieron los mismos veredictos; el resto son los cierres de K2 y K3.'),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('No multi-machine cluster, multi-region, WAN latency or production traffic.', 'Sin clúster de varias máquinas, multirregión, latencia WAN ni tráfico de producción.'),
+              s('Drops are not in the log: after a crash, those since the last checkpoint are lost from the counters.', 'Los descartes no están en el log: tras una caída, los ocurridos desde el último checkpoint se pierden de los contadores.'),
+              s('Each evaluator aggregates in one thread and can fall behind `serve` under heavy load.', 'Cada evaluador agrega en un solo hilo y puede quedar detrás de `serve` con mucha carga.'),
+              s('The VictoriaMetrics comparison is comparable, not equivalent.', 'La comparación con VictoriaMetrics es comparable, no equivalente.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make build && make check\nmake refs        # Prometheus 3.16.0 and VictoriaMetrics v1.155.0, by SHA-256\nmake criteria\npython3 scripts/crit_bench.py' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/oteadero` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/oteadero/blob/main/LIMITATIONS.md` },
+    ],
+  },
+
+  /* ================================================================ *
+   * malla-wg — full deep dive
+   * ================================================================ */
+  {
+    slug: 'malla-wg',
+    depth: 'deep',
+    abstract: s(
+      'A Tailscale-like mesh VPN from scratch in Go: WireGuard in userspace with its own primitives (X25519, ChaCha20-Poly1305, XChaCha20-Poly1305, BLAKE2s, HKDF), a TUN data plane, disco-style discovery and hole punching with path selection and relay-to-direct migration, an HTTPS relay, and a coordination server with keys, peer map and access policies — checked by interop with the kernel and wireguard-go, and by an RFC 4787 NAT matrix.',
+      'Una VPN en malla tipo Tailscale desde cero en Go: WireGuard en espacio de usuario con primitivas propias (X25519, ChaCha20-Poly1305, XChaCha20-Poly1305, BLAKE2s, HKDF), plano de datos por TUN, descubrimiento y hole punching con elección de camino y migración de relay a directo, un relay HTTPS y un servidor de coordinación con claves, mapa de pares y políticas de acceso — comprobado por interoperabilidad con el kernel y wireguard-go, y por una matriz de NAT de RFC 4787.',
+    ),
+    headline: [
+      { value: '185', label: s('NAT cells, theory recomputed by test and checker', 'celdas de NAT, teoría recalculada por la prueba y el checker') },
+      { value: '5', label: s('cells where an oracle disagreed, recorded as findings', 'celdas donde un oráculo no coincidió, registradas como hallazgos') },
+      { value: '2,000/2,000', label: s('pings across a rekey with the kernel', 'pings a través de un rekey con el kernel') },
+      { value: '16 + 6 + 11', label: s('exit criteria of K1, K2 and K3, all passing', 'criterios de salida de K1, K2 y K3, todos pasan') },
+    ],
+    caveat: s(
+      'Its cryptography is unaudited: passing RFC and Wycheproof vectors does not show resistance to side channels. The NAT matrix holds for Linux NATs and the simulator — nothing about consumer routers, carrier CGNAT or real populations.',
+      'Su criptografía no está auditada: pasar los vectores RFC y Wycheproof no demuestra resistencia a canales laterales. La matriz de NAT vale para NATs de Linux y el simulador — nada sobre routers domésticos, CGNAT de operadores ni poblaciones reales.',
+    ),
+    sections: [
+      {
+        kind: 'architecture',
+        blocks: [
+          {
+            code: 'malla up → device (noise IK handshake, timers, anti-replay) ↔ TUN (allowed-IPs routing)\n         → magic bind: disco ping/pong per candidate → confirmed direct path, else relay\n         → malla-relay (HTTPS, carries only WireGuard ciphertext)\nmalla-coord → keys · peer map · policies (symmetric, tags, groups) · revocation',
+          },
+          {
+            p: s(
+              'The NAT matrix crosses RFC 4787 mapping (EIM, ADM, APDM) with filtering (EIF, ADF, APDF), plus hairpin and CGNAT, into 185 cells; the theory is computed separately by the test and by the checker, then measured in the seeded simulator and in real nftables NATs inside network namespaces.',
+              'La matriz de NAT cruza el mapeo de RFC 4787 (EIM, ADM, APDM) con el filtrado (EIF, ADF, APDF), más hairpin y CGNAT, en 185 celdas; la teoría la calculan por separado la prueba y el checker, y luego se mide en el simulador con semilla y en NATs reales de nftables dentro de espacios de red.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'evidence',
+        blocks: [
+          {
+            list: [
+              s('Handshake and ping with the kernel’s WireGuard and with wireguard-go, both sides as initiator and responder; preshared key and cookie reply under load.', 'Handshake y ping con el WireGuard del kernel y con wireguard-go, ambos lados como iniciador y respondedor; clave precompartida y respuesta de cookie bajo carga.'),
+              s('An encrypted datagram sent twice to the kernel: rx_packets grows by 1.', 'Un dato cifrado enviado dos veces al kernel: rx_packets crece en 1.'),
+              s('Crossed initiations in the simulator, seeds 1 to 32: one coherent session in all 32 — after the first closing check found seed 24 deriving none.', 'Iniciaciones cruzadas en el simulador, semillas 1 a 32: una sesión coherente en las 32 — después de que la primera verificación de cierre encontró que la semilla 24 no derivaba ninguna.'),
+              s('All UDP blocked: 4 MiB over TCP inside the tunnel arrive through the relay with the same SHA-256; the relay’s capture holds no plaintext byte.', 'Todo el UDP bloqueado: 4 MiB por TCP dentro del túnel llegan por el relay con el mismo SHA-256; la captura del relay no tiene ningún byte en claro.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'failures',
+        title: s('Where the theory did not hold', 'Donde la teoría no se sostuvo'),
+        blocks: [
+          {
+            p: s(
+              'Three simulator cells stayed relay where the theory says direct, because the bind confirmed a path only by a pong from the pinged address; two real-NAT cells went direct where the theory says relay, because nftables’ APDM answers through the same external port. None was fixed by changing the product. On the unmerged branch p03 the bind confirms by the ping’s destination, and the simulator then matches the theory in all 185 cells.',
+              'Tres celdas del simulador quedaron en relay donde la teoría dice directo, porque el bind confirmaba un camino solo con un pong desde la dirección pingueada; dos celdas con NAT real dieron directo donde la teoría dice relay, porque el APDM de nftables responde por el mismo puerto externo. Ninguna se arregló cambiando el producto. En la rama p03, sin fusionar, el bind confirma por el destino del ping, y el simulador coincide entonces con la teoría en las 185 celdas.',
+            ),
+          },
+        ],
+      },
+      {
+        kind: 'limitations',
+        blocks: [
+          {
+            list: [
+              s('ADM has no real oracle: nftables cannot express address-dependent mapping, so those cells are measured only in the simulator.', 'ADM no tiene oráculo real: nftables no puede expresar el mapeo dependiente de la dirección, así que esas celdas solo se miden en el simulador.'),
+              s('The relay accepts the node key a client declares: a malicious client could receive another node’s relayed ciphertext — availability, not confidentiality.', 'El relay acepta la clave de nodo que declara el cliente: un cliente malicioso podría recibir el ciphertext relayado de otro nodo — disponibilidad, no confidencialidad.'),
+              s('Path choice has no hysteresis; without traffic, switching to direct can take up to 30 s.', 'La elección de camino no tiene histéresis; sin tráfico, pasar a directo puede tardar hasta 30 s.'),
+              s('Relay and migration measured with one small flow and two nodes; coordination outage measured for 10 s.', 'Relay y migración medidos con un flujo pequeño y dos nodos; la caída de la coordinación medida durante 10 s.'),
+              s('Out of scope: port prediction for symmetric NAT, IPv6, kernel-level acceleration.', 'Fuera de alcance: predicción de puertos para NAT simétrico, IPv6, aceleración a nivel del kernel.'),
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'reproduce',
+        blocks: [{ code: 'make check\nmake vectors\nmake test-unpriv\ngo test -tags mutant_noreplay -run \'^TestCritAntiReplayProperty$\' ./internal/noise   # must fail' }],
+      },
+    ],
+    sources: [
+      { label: s('Repository', 'Repositorio'), href: `${GH}/malla-wg` },
+      { label: s('matrix/findings.json', 'matrix/findings.json'), href: `${GH}/malla-wg/blob/main/matrix/findings.json` },
+      { label: s('LIMITATIONS.md', 'LIMITATIONS.md'), href: `${GH}/malla-wg/blob/main/LIMITATIONS.md` },
+    ],
   },
 ];
 

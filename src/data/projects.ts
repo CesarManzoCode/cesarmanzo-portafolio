@@ -13,7 +13,7 @@ export type Lang = 'en' | 'es';
 /** A string in both languages. Claims must carry the same strength in each. */
 export type T = { en: string; es: string };
 
-export type CategoryId = 'systems' | 'devtools' | 'products' | 'education' | 'ai' | 'environment';
+export type CategoryId = 'systems' | 'data' | 'devtools' | 'products' | 'education' | 'ai' | 'environment';
 
 /** How much technical material a project has earned. */
 export type Depth = 'deep' | 'breakdown' | 'research' | 'note';
@@ -25,6 +25,7 @@ export type StatusTone = 'active' | 'complete' | 'archived' | 'research';
 
 export type TagId =
   | 'rust'
+  | 'go'
   | 'typescript'
   | 'javascript'
   | 'python'
@@ -61,7 +62,14 @@ export type MediaKey =
   | 'indice-cycle'
   | 'acredita-areas'
   | 'acredita-simulation'
-  | 'rice-signal';
+  | 'rice-signal'
+  | 'vidrio-gnu'
+  | 'vidrio-rust'
+  | 'vidrio-python'
+  | 'vidrio-mdn'
+  | 'commitproof-timeline'
+  | 'commitproof-campaign'
+  | 'paridad-docs';
 
 export type FigureRef = {
   media: MediaKey;
@@ -123,8 +131,16 @@ export const CATEGORIES: { id: CategoryId; name: T; blurb: T }[] = [
     id: 'systems',
     name: { en: 'Systems & Infrastructure', es: 'Sistemas e infraestructura' },
     blurb: {
-      en: 'Operating systems, kernels, backend runtimes and the research underneath them.',
-      es: 'Sistemas operativos, kernels, runtimes de backend y la investigación que hay debajo.',
+      en: 'Operating systems, kernels, a browser engine, a binary translator, runtimes and the research underneath them.',
+      es: 'Sistemas operativos, kernels, un motor de navegador, un traductor binario, runtimes y la investigación que hay debajo.',
+    },
+  },
+  {
+    id: 'data',
+    name: { en: 'Storage, Data & Networks', es: 'Almacenamiento, datos y redes' },
+    blurb: {
+      en: 'Engines that keep, query and move data — each one killed mid-write and compared against something independent.',
+      es: 'Motores que guardan, consultan y mueven datos — cada uno matado a media escritura y comparado contra algo independiente.',
     },
   },
   {
@@ -171,6 +187,7 @@ export const CATEGORIES: { id: CategoryId; name: T; blurb: T }[] = [
 
 export const TAGS: Record<TagId, T> = {
   rust: { en: 'Rust', es: 'Rust' },
+  go: { en: 'Go', es: 'Go' },
   typescript: { en: 'TypeScript', es: 'TypeScript' },
   javascript: { en: 'JavaScript', es: 'JavaScript' },
   python: { en: 'Python', es: 'Python' },
@@ -296,8 +313,8 @@ export const PROJECTS: Project[] = [
     year: '2026',
     kind: { en: 'Capability microkernel · x86_64 · Rust', es: 'Microkernel de capacidades · x86_64 · Rust' },
     status: {
-      en: 'Phases K0–K6 complete in their stated scope · QEMU only',
-      es: 'Fases K0–K6 completas en su alcance declarado · solo QEMU',
+      en: 'K0–K6 complete on main · K7 closed on an unmerged branch · QEMU only',
+      es: 'K0–K6 completas en main · K7 cerrada en una rama sin fusionar · solo QEMU',
     },
     statusTone: 'active',
     thesis: {
@@ -336,6 +353,13 @@ export const PROJECTS: Project[] = [
         body: {
           en: 'Some operations are cheaper, some cost several times more. The first campaign showed inter-process calls did not scale across CPUs because of one machine-wide lock; splitting it took four pairs from 1,806 to 8,518 round trips per 10 ms — still 71% of Linux, and the reason is written down.',
           es: 'Algunas operaciones salen más baratas, otras cuestan varias veces más. La primera campaña mostró que las llamadas entre procesos no escalaban entre CPUs por un solo lock global; partirlo llevó a cuatro pares de 1,806 a 8,518 idas y vueltas por 10 ms — todavía el 71 % de Linux, y el motivo está escrito.',
+        },
+      },
+      {
+        title: { en: 'Optimised only where a measurement could judge it.', es: 'Optimizado solo donde una medición podía juzgarlo.' },
+        body: {
+          en: 'K7, closed on the branch k7 and not merged yet, changed the kernel only against a two-replica baseline and 95% intervals. A Thalyx transaction on this kernel went from 26.2–27.2 ms slower than on Linux to 4.447 ms slower — still slower. 12 of its 50 original criteria were not met and were dropped.',
+          es: 'K7, cerrada en la rama k7 y todavía sin fusionar, cambió el kernel solo contra una línea base de dos réplicas e intervalos al 95 %. Una transacción de Thalyx en este kernel pasó de 26.2–27.2 ms más lenta que en Linux a 4.447 ms más lenta — todavía más lenta. 12 de sus 50 criterios originales no se cumplieron y se retiraron.',
         },
       },
     ],
@@ -644,8 +668,8 @@ export const PROJECTS: Project[] = [
     year: '2026',
     kind: { en: 'Business software · TypeScript · PostgreSQL', es: 'Software de negocio · TypeScript · PostgreSQL' },
     status: {
-      en: 'Private repository · stages 0–8 complete; the open criterion is external (domain and VPS)',
-      es: 'Repositorio privado · etapas 0 a 8 completas; el criterio abierto es externo (dominio y VPS)',
+      en: 'Private repository · stages 0–8 complete, then a commercial engine over WhatsApp · the open criterion is external (domain and VPS)',
+      es: 'Repositorio privado · etapas 0 a 8 completas, luego un motor comercial sobre WhatsApp · el criterio abierto es externo (dominio y VPS)',
     },
     statusTone: 'active',
     thesis: {
@@ -703,6 +727,13 @@ export const PROJECTS: Project[] = [
         body: {
           en: 'Mexican electronic invoicing is checked with a real schema validator and the tax authority’s own published transformations. Where the official files could not be obtained, the operation refuses to run instead of approximating.',
           es: 'La facturación electrónica mexicana se comprueba con un validador de esquemas real y las transformaciones que publica la propia autoridad fiscal. Donde no se pudieron obtener los archivos oficiales, la operación se niega a correr en lugar de aproximar.',
+        },
+      },
+      {
+        title: { en: 'Selling where the customers already are.', es: 'Vender donde ya están los clientes.' },
+        body: {
+          en: 'Since September the store’s WhatsApp is a sales channel inside one commercial core: company → contact → opportunity → request → quote. An AI agent reads messy orders into the real catalogue and proposes a draft quote with the engine’s price; it stops answering when a person replies from the phone app. 1,191 domain tests and 737 against PostgreSQL, per its documentation.',
+          es: 'Desde septiembre el WhatsApp de la tienda es un canal de venta dentro de un solo núcleo comercial: empresa → contacto → oportunidad → solicitud → cotización. Un agente de IA lleva pedidos desordenados al catálogo real y propone una cotización en borrador con el precio del motor; deja de contestar cuando una persona responde desde la app del teléfono. 1,191 pruebas de dominio y 737 contra PostgreSQL, según su documentación.',
         },
       },
     ],
@@ -990,6 +1021,13 @@ export const PROJECTS: Project[] = [
           es: 'Simulacros completos de 106 y 99 reactivos con sus tiempos reales, incluido el bloque piloto que no puntúa y que se descuenta al calificar.',
         },
       },
+      {
+        title: { en: 'Thirty minutes a day, essentials first.', es: 'Treinta minutos al día, lo esencial primero.' },
+        body: {
+          en: 'The day is planned from a time budget — about 12 questions, a few review cards and one or two new topics in 30 minutes. Essential mode, on by default, uses 354 cards and 610 questions; anything can be marked to review apart, even mid-simulation.',
+          es: 'El día se planea con un presupuesto de tiempo — unos 12 reactivos, pocas tarjetas de repaso y uno o dos temas nuevos en 30 minutos. El modo esencial, activado de fábrica, usa 354 tarjetas y 610 reactivos; cualquier cosa se puede marcar para repasarla aparte, incluso en pleno simulacro.',
+        },
+      },
     ],
     tags: ['javascript', 'education'],
     links: [{ label: L.repo, href: `${GH}/study-acreditabach` }],
@@ -1168,20 +1206,924 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  /* ================================================================ *
+   * vidrio
+   * ================================================================ */
+  {
+    slug: 'vidrio',
+    name: 'vidrio',
+    category: 'systems',
+    weight: 'major',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Browser engine from scratch · Rust', es: 'Motor de navegador desde cero · Rust' },
+    status: { en: 'v0.1.0 · K0–K5 closed · Arch Linux x86-64 with X11', es: 'v0.1.0 · K0–K5 cerradas · Arch Linux x86-64 con X11' },
+    statusTone: 'active',
+    thesis: {
+      en: 'A web browser engine written from scratch — HTML, CSS, layout, painting, its own TLS and its own JavaScript engine — measured only with the official suites, against real browsers on the same PC.',
+      es: 'Un motor de navegador escrito desde cero — HTML, CSS, layout, pintado, su propio TLS y su propio motor de JavaScript — medido solo con las suites oficiales, contra navegadores reales en la misma PC.',
+    },
+    why: {
+      en: 'Its only dependencies are the kernel, glibc and X11: no V8, no Servo, no WebKit, no Gecko. The question is not whether it can draw a page but how close it gets, measured the way browsers measure themselves — web-platform-tests against Firefox, Chromium and Servo, and test262 against Boa.',
+      es: 'Sus únicas dependencias son el kernel, glibc y X11: nada de V8, Servo, WebKit ni Gecko. La pregunta no es si puede dibujar una página sino qué tan cerca llega, medido como se miden los navegadores — web-platform-tests contra Firefox, Chromium y Servo, y test262 contra Boa.',
+    },
+    proof: [
+      {
+        en: 'On 26 directories of web-platform-tests it passes 1,321,759 units against Servo’s 1,319,965 — ahead by 1,794 in a single run, a margin the project itself says can flip.',
+        es: 'En 26 directorios de web-platform-tests pasa 1,321,759 unidades contra 1,319,965 de Servo — arriba por 1,794 en una sola corrida, un margen que el propio proyecto dice que puede invertirse.',
+      },
+      {
+        en: 'Its JavaScript engine passes 91,984 of 92,012 test262 scenarios; Boa passes 90,598.',
+        es: 'Su motor de JavaScript pasa 91,984 de 92,012 escenarios de test262; Boa pasa 90,598.',
+      },
+      {
+        en: 'It renders real pages over its own TLS 1.3 — the captures on this page come from it.',
+        es: 'Renderiza páginas reales con su propio TLS 1.3 — las capturas de esta página salen de él.',
+      },
+    ],
+    stats: [
+      { value: '0.9883', label: { en: 'R(total) against Firefox · Servo: 0.9869, one run', es: 'R(total) contra Firefox · Servo: 0.9869, una corrida' } },
+      { value: '91,984', label: { en: 'of 92,012 test262 scenarios passed by vjs', es: 'de 92,012 escenarios de test262 que pasa vjs' } },
+      { value: '171,119', label: { en: 'lines of product code, no engine underneath', es: 'líneas de producto, sin otro motor debajo' } },
+    ],
+    cover: 'vidrio-gnu',
+    points: [
+      {
+        title: { en: 'Measured the way browsers are.', es: 'Medido como se miden los navegadores.' },
+        body: {
+          en: 'web-platform-tests run through the official `./wpt run` harness, driven over vidrio’s own WebDriver server; test262 runs with one runner for every engine. Pinned revisions, the same PC, real Firefox 159, Chromium 156, Servo 0.8.0 and Boa 0.22.0.',
+          es: 'web-platform-tests corre con el arnés oficial `./wpt run`, manejado por el propio servidor WebDriver de vidrio; test262 corre con un mismo corredor para todos los motores. Revisiones fijadas, la misma PC, Firefox 159, Chromium 156, Servo 0.8.0 y Boa 0.22.0 reales.',
+        },
+      },
+      {
+        title: { en: 'Ahead of Servo — once, and barely.', es: 'Arriba de Servo — una vez, y por poco.' },
+        body: {
+          en: 'R(total) is 0.9883 against Servo’s 0.9869: 1,794 PASS units, 0.13% of vidrio’s, from one run of each product. vidrio is still below Servo in 13 of the 26 directories; the lead comes mostly from selectors and fonts.',
+          es: 'R(total) es 0.9883 contra 0.9869 de Servo: 1,794 unidades PASS, el 0.13 % de las de vidrio, de una sola corrida de cada producto. vidrio sigue por debajo de Servo en 13 de los 26 directorios; la ventaja sale sobre todo de selectores y fuentes.',
+        },
+      },
+      {
+        title: { en: 'Everything underneath is its own.', es: 'Todo lo de abajo es propio.' },
+        body: {
+          en: 'HTTP/1.1, TLS 1.3 and X.509; gzip, deflate and Brotli; the standard HTML parser; CSS with cascade layers; flex, grid with subgrid and tables; text shaping and bidi; PNG, GIF and JPEG; a bytecode interpreter whose garbage collector is shared with the DOM.',
+          es: 'HTTP/1.1, TLS 1.3 y X.509; gzip, deflate y Brotli; el parser HTML del estándar; CSS con capas de cascada; flex, grid con subgrid y tablas; shaping de texto y bidi; PNG, GIF y JPEG; un intérprete de bytecode cuyo recolector de basura comparte con el DOM.',
+        },
+      },
+      {
+        title: { en: 'What it is not.', es: 'Lo que no es.' },
+        body: {
+          en: 'One process, no sandbox, no JIT. Its TLS is not claimed to be constant-time, so it is for loading the test server, not for browsing safely. Browsing real pages outside the suites is not measured.',
+          es: 'Un solo proceso, sin sandbox, sin JIT. Su TLS no se afirma de tiempo constante, así que sirve para cargar el servidor de pruebas, no para navegar con seguridad. Navegar páginas reales fuera de las suites no se mide.',
+        },
+      },
+    ],
+    tags: ['rust', 'verification'],
+    links: [
+      { label: L.repo, href: `${GH}/vidrio` },
+      { label: { en: 'What it does not prove', es: 'Lo que no demuestra' }, href: `${GH}/vidrio/blob/main/LIMITATIONS.md` },
+    ],
+    figures: [
+      {
+        media: 'vidrio-gnu',
+        alt: { en: 'gnu.org rendered by vidrio: the purple donation banner, the GNU logo and the red navigation bar.', es: 'gnu.org renderizado por vidrio: el banner morado de donación, el logo de GNU y la barra roja de navegación.' },
+        caption: { en: 'gnu.org, same session. A capture, not a measurement: browsing real pages is outside what vidrio measures.', es: 'gnu.org, misma sesión. Una captura, no una medición: navegar páginas reales queda fuera de lo que vidrio mide.' },
+      },
+      {
+        media: 'vidrio-rust',
+        alt: { en: 'rust-lang.org rendered by vidrio: navigation links, the language selector, the “Rust” title in its web font and the yellow Get Started button.', es: 'rust-lang.org renderizado por vidrio: enlaces de navegación, el selector de idioma, el título «Rust» en su fuente web y el botón amarillo Get Started.' },
+        caption: { en: 'rust-lang.org with its web fonts, laid out and rasterised by vidrio.', es: 'rust-lang.org con sus fuentes web, acomodado y rasterizado por vidrio.' },
+      },
+      {
+        media: 'vidrio-python',
+        alt: { en: 'python.org rendered by vidrio, with the site’s own red notice that its interactive scripts did not run.', es: 'python.org renderizado por vidrio, con el aviso rojo del propio sitio de que sus scripts interactivos no corrieron.' },
+        caption: { en: 'python.org, rendered by vidrio 0.1.0 over its own TLS 1.3 in an 800×600 window, 2026-12-03. The red notice is the site’s own fallback: its interactive scripts did not run under vidrio — shown as it came out.', es: 'python.org, renderizado por vidrio 0.1.0 con su propio TLS 1.3 en una ventana de 800×600, 2026-12-03. El aviso rojo es el respaldo del propio sitio: sus scripts interactivos no corrieron en vidrio — se muestra tal como salió.' },
+      },
+      {
+        media: 'vidrio-mdn',
+        alt: { en: 'MDN Web Docs home rendered by vidrio: the headline “Resources for Developers, by Developers” and a text-art illustration.', es: 'El inicio de MDN Web Docs renderizado por vidrio: el titular «Resources for Developers, by Developers» y una ilustración de texto.' },
+        caption: { en: 'MDN’s home, same session. Four pages rendered; seven others came out blank and are not shown.', es: 'El inicio de MDN, misma sesión. Se renderizaron cuatro páginas; otras siete salieron en blanco y no se muestran.' },
+      },
+    ],
+  },
+
+  /* ================================================================ *
+   * CommitProof
+   * ================================================================ */
+  {
+    slug: 'commitproof',
+    name: 'CommitProof',
+    category: 'devtools',
+    weight: 'major',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Jepsen-style durability verifier · Go', es: 'Verificador de durabilidad al estilo Jepsen · Go' },
+    status: { en: 'v1.0.0 · K1–K7 closed · finding packages not published upstream', es: 'v1.0.0 · K1–K7 cerradas · paquetes de hallazgos sin publicar upstream' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Searches for counterexamples to what Multigres publicly guarantees — that an acknowledged commit survives failovers, split brain and membership changes — and reports bounded evidence, never a proof.',
+      es: 'Busca contraejemplos a lo que Multigres garantiza en público — que un commit reconocido sobrevive a failovers, split brain y cambios de membresía — y reporta evidencia acotada, nunca una prueba.',
+    },
+    why: {
+      en: 'A durability promise is tested by trying to break it. CommitProof builds Multigres from source at one pinned commit, runs it as a multi-container cluster, injects seeded faults that only count once a predicate confirms them, and judges the history with checkers that were themselves validated on synthetic histories.',
+      es: 'Una promesa de durabilidad se prueba intentando romperla. CommitProof compila Multigres desde la fuente en un commit fijado, lo corre como un clúster de varios contenedores, inyecta fallas sembradas que solo cuentan cuando un predicado las confirma y juzga el historial con comprobadores que a su vez se validaron sobre historiales sintéticos.',
+    },
+    proof: [
+      { en: 'No acknowledged write was lost in any of 130 valid runs on the real build.', es: 'Ninguna escritura reconocida se perdió en ninguna de 130 corridas válidas sobre el build real.' },
+      { en: '19 runs failed; they became 14 finding packages, each sealed, minimized and replayable with one command.', es: '19 corridas fallaron; se volvieron 14 paquetes de hallazgos, cada uno sellado, reducido y repetible con un comando.' },
+      { en: 'Five mutants planted in Multigres, each caught by a directed fault schedule.', es: 'Cinco mutantes sembrados en Multigres, cada uno detectado por un calendario de fallas dirigido.' },
+    ],
+    stats: [
+      { value: '130', label: { en: 'valid runs on Multigres e3cbdbb · 19 failed', es: 'corridas válidas sobre Multigres e3cbdbb · 19 fallaron' } },
+      { value: '0', label: { en: 'acknowledged writes lost', es: 'escrituras reconocidas perdidas' } },
+      { value: '14', label: { en: 'finding packages, sealed and replayable', es: 'paquetes de hallazgos, sellados y repetibles' } },
+    ],
+    cover: 'commitproof-timeline',
+    points: [
+      {
+        title: { en: 'Bounded, not proven.', es: 'Acotado, no probado.' },
+        body: {
+          en: 'A clean result is a count: in N valid runs of a stated fault schedule no violation was seen, so at 95% confidence the per-run violation probability is below a bound — 0.259 for 10 runs. What was not tested is written next to it.',
+          es: 'Un resultado limpio es una cuenta: en N corridas válidas de un calendario de fallas declarado no se vio ninguna violación, así que con 95 % de confianza la probabilidad de violación por corrida está bajo una cota — 0.259 para 10 corridas. Lo que no se probó va escrito al lado.',
+        },
+      },
+      {
+        title: { en: 'A fault counts once it is confirmed.', es: 'Una falla cuenta cuando se confirma.' },
+        body: {
+          en: 'Partitions, kills, slow disks and membership changes come from a seeded schedule, and each one is checked by a predicate before it counts. A run whose faults could not be confirmed is INVALID, re-run with the same seed, and never counted.',
+          es: 'Particiones, muertes, discos lentos y cambios de membresía salen de un calendario sembrado, y cada uno se comprueba con un predicado antes de contar. Una corrida cuyas fallas no se pudieron confirmar es INVALID, se repite con la misma semilla y nunca se cuenta.',
+        },
+      },
+      {
+        title: { en: 'What vanished was never acknowledged.', es: 'Lo que desapareció nunca se reconoció.' },
+        body: {
+          en: 'The high-severity findings are reads of writes their client was never told had succeeded, which the next failover removes: PostgreSQL behaviour — a cancelled synchronous-replication wait commits locally — exposed by Multigres’ cancel-on-timeout path.',
+          es: 'Los hallazgos de severidad alta son lecturas de escrituras que a su cliente nunca se le confirmaron y que el siguiente failover elimina: comportamiento de PostgreSQL — una espera de replicación síncrona cancelada confirma en local — expuesto por la ruta de cancelación por tiempo de Multigres.',
+        },
+      },
+      {
+        title: { en: 'Sealed, and rendered from the seal.', es: 'Sellado, y renderizado desde el sello.' },
+        body: {
+          en: 'Each run is a hash-chained history under a Merkle seal. The incident report is computed only from the sealed run; re-rendered on 2026-12-03, it came out byte-identical to the committed one.',
+          es: 'Cada corrida es un historial encadenado por hash bajo un sello Merkle. El reporte de incidente se calcula solo a partir de la corrida sellada; re-renderizado el 2026-12-03, salió idéntico byte a byte al versionado.',
+        },
+      },
+    ],
+    tags: ['go', 'verification', 'postgres'],
+    links: [
+      { label: L.repo, href: `${GH}/commitproof` },
+      { label: { en: 'Limitations', es: 'Limitaciones' }, href: `${GH}/commitproof/blob/main/docs/LIMITATIONS.md` },
+    ],
+    figures: [
+      {
+        media: 'commitproof-timeline',
+        zoom: 'lg',
+        alt: {
+          en: 'The timeline of a real incident report: fault windows, the observed leader moving from n1 to n2, per-client lanes of ok, failed and unknown operations, completions per gateway, WAL position and status-probe latency over 60 seconds.',
+          es: 'La línea de tiempo de un reporte de incidente real: ventanas de falla, el líder observado pasando de n1 a n2, carriles por cliente de operaciones ok, fallidas y de resultado desconocido, completadas por gateway, posición del WAL y latencia de la sonda de estado en 60 segundos.',
+        },
+        caption: {
+          en: 'Campaign C2, seed 3, real build, verdict FAIL. Rendered by cpreport from the sealed run — every mark comes from the history and the checkers.',
+          es: 'Campaña C2, semilla 3, build real, veredicto FAIL. Renderizado por cpreport desde la corrida sellada — cada marca sale del historial y de los comprobadores.',
+        },
+      },
+      {
+        media: 'commitproof-campaign',
+        zoom: 'lg',
+        alt: {
+          en: 'The K7 campaign summary page: one row per campaign and profile with valid, INVALID, PASS and FAIL runs, violations with Wilson 95% intervals, bounds, operations, ok writes, confirmed faults and exposure.',
+          es: 'La página de resumen de la campaña K7: un renglón por campaña y perfil con corridas válidas, INVALID, PASS y FAIL, violaciones con intervalos de Wilson al 95 %, cotas, operaciones, escrituras ok, fallas confirmadas y exposición.',
+        },
+        caption: {
+          en: 'The K7 campaign page, as committed in evidence/K7/report: INVALID runs listed, never counted.',
+          es: 'La página de la campaña K7, como está versionada en evidence/K7/report: las corridas INVALID se listan, nunca se cuentan.',
+        },
+      },
+    ],
+    note: {
+      en: 'Independent project. Not affiliated with or endorsed by Multigres or Supabase. The finding packages are written in the upstream issue format and have not been published.',
+      es: 'Proyecto independiente. Sin afiliación ni respaldo de Multigres ni de Supabase. Los paquetes de hallazgos están escritos en el formato de issue upstream y no se han publicado.',
+    },
+  },
+
+  /* ================================================================ *
+   * bitacora
+   * ================================================================ */
+  {
+    slug: 'bitacora',
+    name: 'bitacora',
+    category: 'data',
+    weight: 'major',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Log-structured block storage · Rust', es: 'Almacenamiento de bloques log-structured · Rust' },
+    status: { en: 'K1–K3 closed · ublk frontend built, not demonstrated (needs root)', es: 'K1–K3 cerradas · frontend ublk compilado, no demostrado (requiere root)' },
+    statusTone: 'active',
+    thesis: {
+      en: 'A block storage engine written from scratch: volumes of 4 KiB blocks in an ordinary file, with explicit durability, checksums, garbage collection, snapshots, online backups, live migration and replication with fencing.',
+      es: 'Un motor de almacenamiento de bloques escrito desde cero: volúmenes de bloques de 4 KiB en un archivo ordinario, con durabilidad explícita, checksums, recolección de basura, snapshots, backups en línea, migración en vivo y replicación con fencing.',
+    },
+    why: {
+      en: 'It is the runnable, open answer to an interview prompt — design a storage engine to power something like Railway’s volumes. It does not describe or imitate Railway’s engine: the only Railway figure it uses is the published one, 3,000 read and 3,000 write IOPS per volume.',
+      es: 'Es la respuesta ejecutable y abierta a una pregunta de entrevista — diseñar un motor de almacenamiento para algo como los volúmenes de Railway. No describe ni imita el motor de Railway: la única cifra suya que usa es la publicada, 3,000 IOPS de lectura y 3,000 de escritura por volumen.',
+    },
+    proof: [
+      {
+        en: '28,500 read and 11,348 write IOPS on one desktop machine — above the 3,000 reference, which is not the same contract or the same machine.',
+        es: '28,500 IOPS de lectura y 11,348 de escritura en una máquina de escritorio — sobre la referencia de 3,000, que no es el mismo contrato ni la misma máquina.',
+      },
+      {
+        en: 'Garbage-collection write amplification brought from 3.9964 to 2.4526 by one design decision, under its 2.5 threshold.',
+        es: 'La amplificación de escritura del GC bajó de 3.9964 a 2.4526 con una decisión de diseño, bajo su umbral de 2.5.',
+      },
+      {
+        en: 'Three replicas, a follower killed: all three volumes converge to the model’s SHA-256.',
+        es: 'Tres réplicas, un seguidor matado: los tres volúmenes convergen al SHA-256 del modelo.',
+      },
+    ],
+    stats: [
+      { value: '28,500', label: { en: 'read IOPS · random 4 KiB, 8 threads', es: 'IOPS de lectura · 4 KiB aleatorios, 8 hilos' } },
+      { value: '2.4526', label: { en: 'GC write amplification, hot/cold load', es: 'amplificación de escritura del GC, carga caliente/fría' } },
+      { value: '1,000', label: { en: 'seeded power cuts on a simulated disk', es: 'cortes de energía sembrados en un disco simulado' } },
+    ],
+    points: [
+      {
+        title: { en: 'Durability is explicit.', es: 'La durabilidad es explícita.' },
+        body: {
+          en: 'A write is durable after FLUSH or FUA, not before. Recovery reads the log back; a block of the last batch before a cut that fails its checksum is treated as never written, not as data.',
+          es: 'Una escritura es durable después de FLUSH o FUA, no antes. La recuperación relee el log; un bloque del último lote antes de un corte que no pasa su checksum se trata como no escrito, no como dato.',
+        },
+      },
+      {
+        title: { en: 'A skipped check is not a pass.', es: 'Una comprobación omitida no es un aprobado.' },
+        body: {
+          en: 'Every figure comes from a file in results/ with the machine, the command, the date and the commit. The two criteria that need root — a real ublk block device under ext4 — exit 77 and are listed as skipped.',
+          es: 'Toda cifra sale de un archivo de results/ con la máquina, el comando, la fecha y el commit. Los dos criterios que necesitan root — un dispositivo ublk real con ext4 — salen con 77 y se listan como omitidos.',
+        },
+      },
+      {
+        title: { en: 'Replication with epochs.', es: 'Replicación con épocas.' },
+        body: {
+          en: 'Three fixed replicas and a primary. A stale primary that comes back is fenced by its epoch; a follower that falls behind is resynchronized by delta, or in full.',
+          es: 'Tres réplicas fijas y un principal. Un principal viejo que regresa queda fuera por su época; un seguidor que se atrasa se resincroniza por delta, o completo.',
+        },
+      },
+    ],
+    tags: ['rust', 'linux', 'verification'],
+    links: [
+      { label: L.repo, href: `${GH}/bitacora` },
+      { label: { en: 'What it does not prove', es: 'Lo que no demuestra' }, href: `${GH}/bitacora/blob/main/LIMITATIONS.md` },
+    ],
+    figures: [],
+    note: {
+      en: 'Independent project. Not affiliated with Railway; it does not describe Railway’s internal engine.',
+      es: 'Proyecto independiente. Sin afiliación con Railway; no describe el motor interno de Railway.',
+    },
+  },
+
+  /* ================================================================ *
+   * mta-proof
+   * ================================================================ */
+  {
+    slug: 'mta-proof',
+    name: 'mta-proof',
+    category: 'devtools',
+    weight: 'major',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Test bench for an outbound MTA · Go · Python', es: 'Banco de pruebas de un MTA saliente · Go · Python' },
+    status: { en: 'v1.0.0 · K0–K3 closed · one machine, no real deliverability', es: 'v1.0.0 · K0–K3 cerradas · una máquina, sin entregabilidad real' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'A Jepsen-style bench for the sending side of a transactional email service: a simulator of mailbox providers, a delivery engine written here, and an independent verifier that kills it and decides what happened.',
+      es: 'Un banco al estilo Jepsen para el lado que envía de un servicio de correo transaccional: un simulador de proveedores de buzones, un motor de entrega escrito aquí y un verificador independiente que lo mata y decide qué pasó.',
+    },
+    why: {
+      en: 'Email delivery fails slowly and quietly: a deferral that never expires, a duplicate after a crash, one tenant starving the rest. The bench makes those failures happen on purpose and decides 22 safety and liveness properties from the raw traces.',
+      es: 'La entrega de correo falla lento y en silencio: un diferimiento que nunca expira, un duplicado tras una caída, un tenant que deja sin turno a los demás. El banco provoca esas fallas a propósito y decide 22 propiedades de seguridad y vivacidad sobre las trazas crudas.',
+    },
+    proof: [
+      {
+        en: '10,000 messages, 30 kill -9 of the engine, 0 lost; every duplicate had a kill inside its window.',
+        es: '10,000 mensajes, 30 kill -9 del motor, 0 perdidos; cada duplicado tuvo una muerte dentro de su ventana.',
+      },
+      { en: 'Each of six planted mutants makes its own property fail.', es: 'Cada uno de seis mutantes sembrados hace fallar su propia propiedad.' },
+      {
+        en: 'An external MTA, Haraka 3.3.5, judged by the same receiver: 10,015 messages, 0 violations.',
+        es: 'Un MTA externo, Haraka 3.3.5, juzgado por el mismo receptor: 10,015 mensajes, 0 violaciones.',
+      },
+    ],
+    stats: [
+      { value: '0', label: { en: 'messages lost across 30 kill -9', es: 'mensajes perdidos en 30 kill -9' } },
+      { value: '22', label: { en: 'properties decided from raw traces', es: 'propiedades decididas sobre trazas crudas' } },
+      { value: '6/6', label: { en: 'mutants caught by their property', es: 'mutantes detectados por su propiedad' } },
+    ],
+    points: [
+      {
+        title: { en: 'Every rule cites its source.', es: 'Cada regla cita su fuente.' },
+        body: {
+          en: 'Provider profiles are declarative, and each limit is either a public source or an assumption marked as one. Real provider limits are not published, and the bench says so instead of guessing.',
+          es: 'Los perfiles de proveedor son declarativos, y cada límite es una fuente pública o un supuesto marcado como tal. Los límites reales de los proveedores no se publican, y el banco lo dice en lugar de adivinar.',
+        },
+      },
+      {
+        title: { en: 'Killed in the worst window.', es: 'Matado en la peor ventana.' },
+        body: {
+          en: 'Five of the 30 kills land between the receiver’s 250 and the engine recording it — the instant a duplicate cannot be avoided. Duplicates are allowed only there.',
+          es: 'Cinco de las 30 muertes caen entre el 250 del receptor y el momento en que el motor lo registra — el instante en que un duplicado no se puede evitar. Los duplicados solo se admiten ahí.',
+        },
+      },
+      {
+        title: { en: 'Deterministic where it can be.', es: 'Determinista donde se puede.' },
+        body: {
+          en: 'In simulated mode the clock is virtual: two runs with the same seed give the same trace hash, another seed a different one. Re-run on 2026-12-03, the hashes matched the README’s.',
+          es: 'En modo simulado el reloj es virtual: dos corridas con la misma semilla dan el mismo hash de traza, otra semilla uno distinto. Re-corrido el 2026-12-03, los hashes coincidieron con los del README.',
+        },
+      },
+      {
+        title: { en: 'Debuggable afterwards.', es: 'Depurable después.' },
+        body: {
+          en: '`mtaq` reads the event log read-only and rebuilds the causal timeline of any message: each attempt, its route, IP and TLS, the answer, and how it was classified.',
+          es: '`mtaq` lee el registro de eventos en solo lectura y reconstruye la línea de tiempo causal de cualquier mensaje: cada intento, su ruta, IP y TLS, la respuesta y cómo se clasificó.',
+        },
+      },
+    ],
+    tags: ['go', 'python', 'verification'],
+    links: [
+      { label: L.repo, href: `${GH}/mta-proof` },
+      { label: { en: 'What it does not prove', es: 'Lo que no demuestra' }, href: `${GH}/mta-proof/blob/main/LIMITATIONS.md` },
+    ],
+    figures: [],
+  },
+
+  /* ================================================================ *
+   * chispa
+   * ================================================================ */
+  {
+    slug: 'chispa',
+    name: 'chispa',
+    category: 'systems',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Multi-tenant edge functions runtime · Rust', es: 'Runtime multi-tenant de edge functions · Rust' },
+    status: { en: 'v0.1.0 · K0–K3 closed · one local machine', es: 'v0.1.0 · K0–K3 cerradas · una máquina local' },
+    statusTone: 'active',
+    thesis: {
+      en: 'One function contract on two tiers: V8 isolates for short, numerous work, and Firecracker microVMs restored from a snapshot when a stronger boundary is needed.',
+      es: 'Un solo contrato de función en dos niveles: isolates de V8 para lo corto y numeroso, y microVMs Firecracker restauradas desde un snapshot cuando hace falta una frontera más fuerte.',
+    },
+    why: {
+      en: 'An edge platform has to cut off a runaway function without hurting its neighbour, deploy without dropping requests, and keep one tenant’s secrets out of another’s. Each of those is a script in acceptance/ that passes or fails.',
+      es: 'Una plataforma edge tiene que cortar una función desbocada sin dañar a su vecina, desplegar sin tirar peticiones y mantener los secretos de un tenant fuera de los de otro. Cada una de esas cosas es un script en acceptance/ que pasa o falla.',
+    },
+    proof: [
+      {
+        en: 'A function spinning forever is cut at its 200 ms CPU limit while a healthy one keeps answering in the same process.',
+        es: 'Una función que gira para siempre se corta en su límite de 200 ms de CPU mientras una sana sigue respondiendo en el mismo proceso.',
+      },
+      { en: 'Median cold start: 18.00 ms without pool or snapshot, 3.63 ms with both.', es: 'Arranque en frío mediano: 18.00 ms sin pool ni snapshot, 3.63 ms con ambos.' },
+      {
+        en: 'The same function answers identically in an isolate and inside a microVM restored in 24.887 ms.',
+        es: 'La misma función responde igual en un isolate y dentro de una microVM restaurada en 24.887 ms.',
+      },
+    ],
+    stats: [
+      { value: '3.63 ms', label: { en: 'median cold start with pool and snapshot', es: 'arranque en frío mediano con pool y snapshot' } },
+      { value: '28', label: { en: 'acceptance scripts passing with no network', es: 'scripts de aceptación que pasan sin red' } },
+      { value: '319 MiB', label: { en: 'peak RSS of the whole suite · cap 3072', es: 'pico de RSS de toda la suite · tope 3072' } },
+    ],
+    points: [
+      {
+        title: { en: 'Supabase’s function API.', es: 'La API de funciones de Supabase.' },
+        body: {
+          en: 'Functions are written against `Deno.serve`, `Deno.env.get`, `Deno.upgradeWebSocket` and `EdgeRuntime.waitUntil`, and routed by `/<project>/<function>` to the deployed version, with hot deploys that drop nothing.',
+          es: 'Las funciones se escriben contra `Deno.serve`, `Deno.env.get`, `Deno.upgradeWebSocket` y `EdgeRuntime.waitUntil`, y se enrutan por `/<proyecto>/<función>` a la versión desplegada, con despliegues en caliente que no tiran nada.',
+        },
+      },
+      {
+        title: { en: 'Limits that land — near the limit.', es: 'Límites que se cumplen — cerca del límite.' },
+        body: {
+          en: 'CPU, heap and wall clock per invocation, answered with 546 or 504. The cut is not exact: with `cpu_ms: 200` the 546 arrived 0.206 s after the request.',
+          es: 'CPU, heap y reloj de pared por invocación, respondidos con 546 o 504. El corte no es exacto: con `cpu_ms: 200` el 546 llegó 0.206 s después de la petición.',
+        },
+      },
+      {
+        title: { en: 'One span and one metric per invocation.', es: 'Un span y una métrica por invocación.' },
+        body: {
+          en: 'Each invocation leaves exactly one OpenTelemetry span and one data point with eight attributes, a line in `invocations.jsonl`, and feeds the error-rate and latency alerts.',
+          es: 'Cada invocación deja exactamente un span de OpenTelemetry y un punto con ocho atributos, una línea en `invocations.jsonl`, y alimenta las alertas de tasa de error y de latencia.',
+        },
+      },
+      {
+        title: { en: 'Where the boundary is.', es: 'Dónde está la frontera.' },
+        body: {
+          en: 'All isolates share a process: the isolate is a logical boundary that a V8 bug could cross. The microVM is the strong one — and it runs without a jailer, with no network inside.',
+          es: 'Todos los isolates comparten un proceso: el isolate es una frontera lógica que un bug de V8 podría cruzar. La microVM es la fuerte — y corre sin jailer, sin red dentro.',
+        },
+      },
+    ],
+    tags: ['rust', 'typescript', 'supabase'],
+    links: [{ label: L.repo, href: `${GH}/chispa` }],
+    figures: [],
+    note: { en: 'Independent project. Not affiliated with or endorsed by Supabase.', es: 'Proyecto independiente. Sin afiliación ni respaldo de Supabase.' },
+  },
+
+  /* ================================================================ *
+   * sello
+   * ================================================================ */
+  {
+    slug: 'sello',
+    name: 'sello',
+    category: 'devtools',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Auth conformance and concurrency verifier · Go', es: 'Verificador de conformidad y concurrencia de Auth · Go' },
+    status: { en: 'K0–K3 closed · pinned supabase/auth releases, local only', es: 'K0–K3 cerradas · versiones fijadas de supabase/auth, solo en local' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Turns the MUST and MUST NOT clauses of OAuth, OpenID Connect, JWT and SAML into executable tests against Supabase’s Auth server, checks concurrent sessions against a model, and reproduces published advisories on the vulnerable and the fixed release.',
+      es: 'Convierte las cláusulas MUST y MUST NOT de OAuth, OpenID Connect, JWT y SAML en pruebas ejecutables contra el servidor de Auth de Supabase, comprueba las sesiones concurrentes contra un modelo y reproduce advisories publicados en la versión vulnerable y en la corregida.',
+    },
+    why: {
+      en: 'Security specifications are long, and an auth server implements a slice of them. sello makes the slice explicit: every clause is traced to a test, or marked not applicable with a written reason.',
+      es: 'Las especificaciones de seguridad son largas y un servidor de auth implementa una parte. sello hace explícita esa parte: cada cláusula se traza a una prueba, o se marca como no aplicable con un motivo escrito.',
+    },
+    proof: [
+      {
+        en: '1,149 clauses extracted from ten normative texts; 508 applicable, each cited by at least one of 182 tests.',
+        es: '1,149 cláusulas extraídas de diez textos normativos; 508 aplicables, cada una citada por al menos una de 182 pruebas.',
+      },
+      {
+        en: 'Three published advisories reproduced: observed on the vulnerable release, absent on the fixed one.',
+        es: 'Tres advisories publicados reproducidos: observados en la versión vulnerable, ausentes en la corregida.',
+      },
+      {
+        en: 'Concurrent refresh-token races judged against a session model and against Postgres itself.',
+        es: 'Carreras de refresh tokens concurrentes juzgadas contra un modelo de sesiones y contra el propio Postgres.',
+      },
+    ],
+    stats: [
+      { value: '1,149', label: { en: 'clauses from 10 normative texts', es: 'cláusulas de 10 textos normativos' } },
+      { value: '508', label: { en: 'applicable, each traced to a test', es: 'aplicables, cada una trazada a una prueba' } },
+      { value: '3', label: { en: 'published advisories, before and after the fix', es: 'advisories publicados, antes y después de la corrección' } },
+    ],
+    points: [
+      {
+        title: { en: 'Clause → test → result.', es: 'Cláusula → prueba → resultado.' },
+        body: {
+          en: 'The ten normative texts are pinned by SHA-256. `sello trace` fails if an applicable clause has no test, or a test cites no clause.',
+          es: 'Los diez textos normativos están fijados por SHA-256. `sello trace` falla si una cláusula aplicable no tiene prueba o si una prueba no cita ninguna cláusula.',
+        },
+      },
+      {
+        title: { en: 'A model for sessions.', es: 'Un modelo para las sesiones.' },
+        body: {
+          en: 'Concurrent refreshes, logouts and password changes are checked against a written model and against what Postgres holds. A violation is reduced to a minimal history that `sello repro` replays with one command.',
+          es: 'Refrescos concurrentes, cierres de sesión y cambios de contraseña se comprueban contra un modelo escrito y contra lo que guarda Postgres. Una violación se reduce a un historial mínimo que `sello repro` repite con un comando.',
+        },
+      },
+      {
+        title: { en: 'Not a certification.', es: 'No es una certificación.' },
+        body: {
+          en: 'Passing sello, or the OpenID Conformance Suite’s Basic OP plan run locally, is not an OpenID Foundation certification. Whether a clause applies is an engineering judgement, written down with its reason.',
+          es: 'Pasar sello, o el plan Basic OP de la OpenID Conformance Suite corrido en local, no es una certificación de la OpenID Foundation. Si una cláusula aplica es un juicio de ingeniería, escrito con su motivo.',
+        },
+      },
+    ],
+    tags: ['go', 'verification', 'supabase'],
+    links: [{ label: L.repo, href: `${GH}/sello` }],
+    figures: [],
+    note: {
+      en: 'Independent project. Not affiliated with or endorsed by Supabase or the OpenID Foundation.',
+      es: 'Proyecto independiente. Sin afiliación ni respaldo de Supabase ni de la OpenID Foundation.',
+    },
+  },
+
+  /* ================================================================ *
+   * paridad
+   * ================================================================ */
+  {
+    slug: 'paridad',
+    name: 'paridad',
+    category: 'devtools',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'SDK toolchain from an OpenAPI spec · TypeScript · Python · Go', es: 'Cadena de SDKs desde una spec OpenAPI · TypeScript · Python · Go' },
+    status: { en: 'v0.1.0 · K0–K3 closed · never calls the real API', es: 'v0.1.0 · K0–K3 cerradas · nunca llama a la API real' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Takes Resend’s public OpenAPI specification at a pinned commit, lowers it to one intermediate representation, and generates three SDKs, a CLI, an MCP server, an agent skill and the docs — then checks that all five surfaces send the same requests.',
+      es: 'Toma la especificación OpenAPI pública de Resend fijada a un commit, la baja a una sola representación intermedia y genera tres SDKs, un CLI, un servidor MCP, una skill para agentes y la documentación — y luego comprueba que las cinco superficies envíen las mismas peticiones.',
+    },
+    why: {
+      en: 'Generated SDKs drift: one retries and another does not, one leaks the key into an error. paridad measures sameness with external tools — the official SDKs, prism, oasdiff, api-extractor — instead of asserting it.',
+      es: 'Los SDKs generados se desvían: uno reintenta y otro no, uno filtra la clave en un error. paridad mide la igualdad con herramientas externas — los SDKs oficiales, prism, oasdiff, api-extractor — en lugar de afirmarla.',
+    },
+    proof: [
+      {
+        en: '144 operations sending identical requests across TypeScript, Python, Go, the CLI and MCP.',
+        es: '144 operaciones que envían peticiones idénticas en TypeScript, Python, Go, el CLI y MCP.',
+      },
+      {
+        en: '0 unjustified differences from the official SDKs; 204 justified ones listed.',
+        es: '0 diferencias sin justificar con los SDKs oficiales; 204 justificadas, listadas.',
+      },
+      {
+        en: 'Its contract-change check agrees with oasdiff on 117 of 117 pairs.',
+        es: 'Su revisión de cambios de contrato coincide con oasdiff en 117 de 117 pares.',
+      },
+    ],
+    stats: [
+      { value: '144', label: { en: 'operations × 5 surfaces, 0 different', es: 'operaciones × 5 superficies, 0 distintas' } },
+      { value: '0', label: { en: 'appearances of the API key in 10,809 outputs', es: 'apariciones de la clave en 10,809 salidas' } },
+      { value: '117', label: { en: 'spec pairs, 0 disagreements with oasdiff', es: 'pares de spec, 0 desacuerdos con oasdiff' } },
+    ],
+    cover: 'paridad-docs',
+    points: [
+      {
+        title: { en: 'One IR, five surfaces.', es: 'Una IR, cinco superficies.' },
+        body: {
+          en: 'SDKs, CLI, MCP server, skill and docs are all generated from the same intermediate representation. `make generate` is deterministic: run again on 2026-12-03, it changed no file.',
+          es: 'SDKs, CLI, servidor MCP, skill y docs se generan todos desde la misma representación intermedia. `make generate` es determinista: corrido de nuevo el 2026-12-03, no cambió ningún archivo.',
+        },
+      },
+      {
+        title: { en: 'Behaviour, not only shape.', es: 'Comportamiento, no solo forma.' },
+        body: {
+          en: 'Authentication, errors, retries on 429 by `retry-after`, idempotency keys, pagination and partial failures behave the same in all five, checked through a fault proxy.',
+          es: 'Autenticación, errores, reintentos ante 429 según `retry-after`, claves de idempotencia, paginación y fallos parciales se comportan igual en las cinco, comprobado con un proxy de fallos.',
+        },
+      },
+      {
+        title: { en: 'A release service that survives a kill.', es: 'Un servicio de releases que sobrevive a una muerte.' },
+        body: {
+          en: 'Releases go to local npm, PyPI and Go registries through a persistent queue; killed with SIGKILL at each of 8 cut points, it converges to the same state.',
+          es: 'Los releases van a registros locales de npm, PyPI y Go por una cola persistente; matado con SIGKILL en cada uno de 8 puntos de corte, converge al mismo estado.',
+        },
+      },
+    ],
+    tags: ['typescript', 'python', 'go', 'verification'],
+    links: [{ label: L.repo, href: `${GH}/paridad` }],
+    figures: [
+      {
+        media: 'paridad-docs',
+        zoom: 'md',
+        alt: {
+          en: 'The generated documentation page for the emails resource: a list of 14 operations, and emails/cancel with its TypeScript and Python examples.',
+          es: 'La página de documentación generada del recurso emails: una lista de 14 operaciones, y emails/cancel con sus ejemplos en TypeScript y Python.',
+        },
+        caption: {
+          en: 'docs/emails.html as generated. Each of its 576 examples is checked to produce the request of its operation.',
+          es: 'docs/emails.html tal como se genera. Cada uno de sus 576 ejemplos se comprueba que produzca la petición de su operación.',
+        },
+      },
+    ],
+    note: { en: 'Independent project. Not affiliated with or endorsed by Resend.', es: 'Proyecto independiente. Sin afiliación ni respaldo de Resend.' },
+  },
+
+  /* ================================================================ *
+   * Andén
+   * ================================================================ */
+  {
+    slug: 'anden',
+    name: 'Andén',
+    category: 'systems',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Scale-to-zero container platform · Go', es: 'Plataforma de contenedores scale-to-zero · Go' },
+    status: { en: 'K0–K6 closed · 3 simulated nodes on one machine, no root', es: 'K0–K6 cerradas · 3 nodos simulados en una máquina, sin root' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Runs process containers with its own OCI runtime, puts any idle TCP service to sleep and wakes it transparently by holding the first connection — built around the cold-start budget.',
+      es: 'Corre contenedores de proceso con su propio runtime OCI, duerme cualquier servicio TCP sin tráfico y lo despierta de forma transparente reteniendo la primera conexión — construido alrededor del presupuesto de arranque en frío.',
+    },
+    why: {
+      en: 'Scale-to-zero only helps if waking is fast and nothing is lost meanwhile. Andén measures the wake from an external client to the first byte, splits it into seven phases, and compares its two wake routes with runc, crun and CRIU.',
+      es: 'El scale-to-zero solo ayuda si despertar es rápido y no se pierde nada mientras. Andén mide el despertar desde un cliente externo hasta el primer byte, lo parte en siete fases y compara sus dos rutas de despertar con runc, crun y CRIU.',
+    },
+    proof: [
+      { en: 'Warm wake by relaunch: p50 53.4 ms, p99 250.8 ms over 300 wakes.', es: 'Despertar tibio por relanzamiento: p50 53.4 ms, p99 250.8 ms en 300 despertares.' },
+      {
+        en: '1,600 concurrent requests to a sleeping service: none lost, none duplicated.',
+        es: '1,600 peticiones concurrentes a un servicio dormido: ninguna perdida, ninguna duplicada.',
+      },
+      { en: 'A node killed: its services back on another node 4.70 s later.', es: 'Un nodo matado: sus servicios de vuelta en otro nodo 4.70 s después.' },
+    ],
+    stats: [
+      { value: '53.4 ms', label: { en: 'p50 warm wake to first byte', es: 'p50 del despertar tibio al primer byte' } },
+      { value: '0', label: { en: 'requests lost of 1,600 to a sleeping service', es: 'peticiones perdidas de 1,600 a un servicio dormido' } },
+      { value: '112.4 KiB', label: { en: 'per sleeping service, with 1,000 asleep', es: 'por servicio dormido, con 1,000 dormidos' } },
+    ],
+    points: [
+      {
+        title: { en: 'Seven phases that add up.', es: 'Siete fases que suman.' },
+        body: {
+          en: 'Every wake is logged as detection, placement, rootfs, network, start, readiness and first byte, and their sum has to match what the client measured. On 2026-12-03, 200 of 200 did.',
+          es: 'Cada despertar se registra como detección, colocación, rootfs, red, arranque, disponibilidad y primer byte, y su suma tiene que coincidir con lo que midió el cliente. El 2026-12-03, 200 de 200 coincidieron.',
+        },
+      },
+      {
+        title: { en: 'Compared with honest labels.', es: 'Comparado con etiquetas honestas.' },
+        body: {
+          en: 'Relaunch against runc and crun is comparable; restore against plain `criu restore` is equivalent in mechanism — and CRIU alone is faster, 16.6 ms at p50 against 35.3 ms.',
+          es: 'Relanzar contra runc y crun es comparable; restaurar contra `criu restore` directo es equivalente en el mecanismo — y CRIU solo es más rápido, 16.6 ms en p50 contra 35.3 ms.',
+        },
+      },
+      {
+        title: { en: 'Placement checked by brute force.', es: 'Colocación comprobada por fuerza bruta.' },
+        body: {
+          en: 'On 50 seeded instances the scheduler violated no capacity or anti-affinity rule, and placed 289 services where exhaustive search placed 362: the gap is real and published.',
+          es: 'En 50 instancias sembradas el scheduler no violó ninguna regla de capacidad ni de anti-afinidad, y colocó 289 servicios donde la búsqueda exhaustiva colocó 362: la brecha es real y se publica.',
+        },
+      },
+    ],
+    tags: ['go', 'linux'],
+    links: [{ label: L.repo, href: `${GH}/anden` }],
+    figures: [],
+  },
+
+  /* ================================================================ *
+   * calco
+   * ================================================================ */
+  {
+    slug: 'calco',
+    name: 'calco',
+    category: 'systems',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Dynamic binary translator with a JIT · Rust', es: 'Traductor binario dinámico con JIT · Rust' },
+    status: { en: 'K0–K3 closed · x86-64 Linux user mode', es: 'K0–K3 cerradas · modo usuario de Linux x86-64' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Runs real x86-64 Linux programs through a JIT of its own, in the line of qemu-user — and never executes a page of the guest directly.',
+      es: 'Corre programas x86-64 de Linux reales con un JIT propio, en la línea de qemu-user — y nunca ejecuta directamente una página del invitado.',
+    },
+    why: {
+      en: 'A translator is right only if what comes out is the same. calco is checked against the CPU itself on random instruction sequences, against native execution byte for byte on real programs, and against qemu-x86_64 on time.',
+      es: 'Un traductor solo está bien si lo que sale es lo mismo. calco se comprueba contra el propio CPU en secuencias aleatorias de instrucciones, contra la ejecución nativa byte a byte en programas reales y contra qemu-x86_64 en tiempo.',
+    },
+    proof: [
+      {
+        en: '100,000 random instruction sequences compared against the CPU: 0 discrepancies.',
+        es: '100,000 secuencias aleatorias de instrucciones comparadas contra el CPU: 0 discrepancias.',
+      },
+      {
+        en: 'TCC compiles itself under calco into a binary with the same SHA-256 as natively.',
+        es: 'TCC se compila a sí mismo bajo calco en un binario con el mismo SHA-256 que en nativo.',
+      },
+      { en: 'Geometric mean of 0.3241 of qemu-x86_64’s time on five workloads.', es: 'Media geométrica de 0.3241 del tiempo de qemu-x86_64 en cinco cargas.' },
+    ],
+    stats: [
+      { value: '0.3241', label: { en: 'of qemu-x86_64’s time, geometric mean', es: 'del tiempo de qemu-x86_64, media geométrica' } },
+      { value: '470/470', label: { en: 'mnemonics of its scope covered', es: 'mnemónicos de su alcance cubiertos' } },
+      { value: '903/903', label: { en: 'busybox suite PASS, as natively', es: 'PASS de la suite de busybox, igual que en nativo' } },
+    ],
+    points: [
+      {
+        title: { en: 'Same ISA, no IR.', es: 'Misma ISA, sin IR.' },
+        body: {
+          en: 'Guest and host are both x86-64, so calco decodes each guest instruction and re-encodes it into its own code cache, with guest registers living in the host’s. Blocks are chained by patching a jump.',
+          es: 'Invitado y anfitrión son x86-64, así que calco decodifica cada instrucción del invitado y la vuelve a codificar en su propia caché de código, con los registros del invitado viviendo en los del anfitrión. Los bloques se encadenan parchando un salto.',
+        },
+      },
+      {
+        title: { en: 'Signals, threads, execve.', es: 'Señales, hilos, execve.' },
+        body: {
+          en: 'Synchronous and asynchronous signals with exact state, threads sharing one code cache, self-modifying code invalidated by range, and `execve` that re-runs calco so the child is translated too.',
+          es: 'Señales síncronas y asíncronas con estado exacto, hilos que comparten una caché de código, código automodificable invalidado por rango, y `execve` que vuelve a ejecutar calco para que el hijo también corra traducido.',
+        },
+      },
+      {
+        title: { en: 'One CPU as the oracle.', es: 'Un CPU como oráculo.' },
+        body: {
+          en: 'Instruction exactness is shown against one CPU, a Zen 3. CPUID advertises only x86-64-v2, so AVX and later extensions are refused with SIGILL.',
+          es: 'La exactitud de instrucción se demuestra contra un CPU, un Zen 3. CPUID anuncia solo x86-64-v2, así que AVX y las extensiones posteriores se rechazan con SIGILL.',
+        },
+      },
+    ],
+    tags: ['rust', 'linux', 'verification'],
+    links: [{ label: L.repo, href: `${GH}/calco` }],
+    figures: [],
+  },
+
+  /* ================================================================ *
+   * veta
+   * ================================================================ */
+  {
+    slug: 'veta',
+    name: 'veta',
+    category: 'data',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Columnar analytical SQL engine · Rust', es: 'Motor SQL analítico columnar · Rust' },
+    status: { en: 'K0–K4 closed · one node, one process per query', es: 'K0–K4 cerradas · un nodo, un proceso por consulta' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Immutable parts sorted by primary key with a sparse index, its own codecs and compressor, background merges that survive kill -9, vectorised multi-threaded execution, a cost-based optimizer, and its own Parquet reader and writer.',
+      es: 'Partes inmutables ordenadas por clave primaria con índice disperso, códecs y compresor propios, fusiones en segundo plano que sobreviven a kill -9, ejecución vectorizada y multihilo, un optimizador por costo y lectura y escritura propias de Parquet.',
+    },
+    why: {
+      en: 'An analytical engine is judged by its answers and its time. veta is compared with ClickHouse 26.8.34.13 and DuckDB 2.0.0 on the same machine, over ClickBench (43 queries, 10 M rows) and TPC-H (22 queries, SF1 and SF10).',
+      es: 'Un motor analítico se juzga por sus respuestas y su tiempo. veta se compara con ClickHouse 26.8.34.13 y DuckDB 2.0.0 en la misma máquina, sobre ClickBench (43 consultas, 10 M filas) y TPC-H (22 consultas, SF1 y SF10).',
+    },
+    proof: [
+      { en: 'All 43 ClickBench queries return the same results as DuckDB and as ClickHouse.', es: 'Las 43 consultas de ClickBench dan los mismos resultados que DuckDB y que ClickHouse.' },
+      {
+        en: 'TPC-H: 22 of 22 equal to the official answers at SF1, and to DuckDB at SF10.',
+        es: 'TPC-H: 22 de 22 iguales a las respuestas oficiales en SF1, y a DuckDB en SF10.',
+      },
+      {
+        en: 'Every query within 15 times each reference’s time and a geometric mean within 4 — verdicts recorded, the ratios themselves not.',
+        es: 'Cada consulta dentro de 15 veces el tiempo de cada referencia y una media geométrica dentro de 4 — se registraron los veredictos, no los cocientes.',
+      },
+    ],
+    stats: [
+      { value: '43/43', label: { en: 'ClickBench equal to DuckDB and ClickHouse', es: 'ClickBench igual a DuckDB y ClickHouse' } },
+      { value: '1,065', label: { en: 'queries with the optimizer on and off, 0 different', es: 'consultas con el optimizador encendido y apagado, 0 distintas' } },
+      { value: '6.509', label: { en: 'compression ratio of its own vlz · lz4: 5.008', es: 'razón de compresión de su vlz · lz4: 5.008' } },
+    ],
+    points: [
+      {
+        title: { en: 'Parts, a sparse index, and pruning.', es: 'Partes, un índice disperso y poda.' },
+        body: {
+          en: 'Data lands as immutable parts sorted by key. A sparse index lets a query skip granules: in the demo of 2026-12-03, a range filter over 1,000,000 rows scanned 24,576.',
+          es: 'Los datos llegan como partes inmutables ordenadas por clave. Un índice disperso deja que una consulta se salte gránulos: en la demo del 2026-12-03, un filtro por rango sobre 1,000,000 filas leyó 24,576.',
+        },
+      },
+      {
+        title: { en: 'Merges that survive a kill.', es: 'Fusiones que sobreviven a una muerte.' },
+        body: {
+          en: 'At least 100 kill -9 during merges and 100 during loads: after `recover`, every result is correct, no half batch is visible, and no temporary part is left behind.',
+          es: 'Al menos 100 kill -9 durante fusiones y 100 durante cargas: tras `recover`, cada resultado es correcto, no se ve ningún lote a medias y no queda ninguna parte temporal.',
+        },
+      },
+      {
+        title: { en: 'Oracles for the optimizer.', es: 'Oráculos para el optimizador.' },
+        body: {
+          en: 'Ternary logic partitioning over 1,000 generated queries, and the same 1,065 queries with the optimizer on and off: 0 discrepancies. Join reordering by cost is 1.961 times faster than syntactic order on TPC-H SF1.',
+          es: 'Particionado lógico ternario sobre 1,000 consultas generadas, y las mismas 1,065 consultas con el optimizador encendido y apagado: 0 discrepancias. Reordenar joins por costo es 1.961 veces más rápido que el orden sintáctico en TPC-H SF1.',
+        },
+      },
+    ],
+    tags: ['rust', 'verification'],
+    links: [{ label: L.repo, href: `${GH}/veta` }],
+    figures: [],
+  },
+
+  /* ================================================================ *
+   * oteadero
+   * ================================================================ */
+  {
+    slug: 'oteadero',
+    name: 'oteadero',
+    category: 'data',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Real-time telemetry engine · Go', es: 'Motor de telemetría en tiempo real · Go' },
+    status: { en: 'K0–K3 closed · one machine', es: 'K0–K3 cerradas · una máquina' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'Ingests multi-tenant metrics and logs with backpressure and fair share, persists them before acknowledging, aggregates by event-time windows, estimates percentiles and cardinality with published bounds, and notifies each incident once in effect.',
+      es: 'Ingiere métricas y logs de varios inquilinos con contrapresión y reparto justo, los persiste antes de confirmarlos, agrega por ventanas de tiempo de evento, estima percentiles y cardinalidad con cotas publicadas y notifica cada incidente una sola vez en efecto.',
+    },
+    why: {
+      en: 'Correctness is measured, not asserted: an independent oracle recomputes every result from the raw log, a declared subset of rules is compared with vmalert and Prometheus, and the engine also runs inside a deterministic simulation with injected faults.',
+      es: 'La corrección se mide, no se afirma: un oráculo independiente recalcula cada resultado desde el log crudo, un subconjunto declarado de reglas se compara con vmalert y Prometheus, y el motor corre también dentro de una simulación determinista con fallas inyectadas.',
+    },
+    proof: [
+      {
+        en: '271,733 windows recomputed by the oracle: 0 differences, and 0 again after kill -9 and a truncated log.',
+        es: '271,733 ventanas recalculadas por el oráculo: 0 diferencias, y 0 otra vez tras kill -9 y un log truncado.',
+      },
+      {
+        en: 'Quantiles within 1% relative error of the exact value; the worst of 25,704 was 0.0099.',
+        es: 'Cuantiles dentro del 1 % de error relativo del valor exacto; el peor de 25,704 fue 0.0099.',
+      },
+      {
+        en: 'Under seeded kills of its replicated evaluators: 0 incidents lost, 0 effective duplicates.',
+        es: 'Con muertes sembradas de sus evaluadores replicados: 0 incidentes perdidos, 0 duplicados efectivos.',
+      },
+    ],
+    stats: [
+      { value: '0', label: { en: 'differences from the oracle in 271,733 windows', es: 'diferencias con el oráculo en 271,733 ventanas' } },
+      { value: '200', label: { en: 'seeded simulations with faults, 0 failed', es: 'simulaciones sembradas con fallas, 0 fallidas' } },
+      { value: '8/8', label: { en: 'mutants detected', es: 'mutantes detectados' } },
+    ],
+    points: [
+      {
+        title: { en: 'An oracle that never reads the engine.', es: 'Un oráculo que nunca lee al motor.' },
+        body: {
+          en: 'The oracle is a separate program, and a check fails the build if it imports, reads or invokes the engine. It recomputes windows, late events and transitions from the raw log only.',
+          es: 'El oráculo es un programa aparte, y una comprobación falla el build si importa, lee o invoca al motor. Recalcula ventanas, eventos tardíos y transiciones solo desde el log crudo.',
+        },
+      },
+      {
+        title: { en: 'Notify once, with failover.', es: 'Notificar una vez, con failover.' },
+        body: {
+          en: 'Alert rules run on replicated evaluators with leases and epochs. With seeded kills, the receiver saw no lost incident and no effective duplicate, and no two evaluators were accepted in the same epoch.',
+          es: 'Las reglas de alerta corren en evaluadores replicados con arrendamientos y épocas. Con muertes sembradas, el receptor no vio incidentes perdidos ni duplicados efectivos, y nunca se aceptaron dos evaluadores en la misma época.',
+        },
+      },
+      {
+        title: { en: 'Comparable, not equivalent.', es: 'Comparable, no equivalente.' },
+        body: {
+          en: 'It sustains at least 1,000,000 events per second with fsync on 8 logical CPUs, and VictoriaMetrics ran on the same load and cores — a comparison the project labels comparable, never equivalent.',
+          es: 'Sostiene al menos 1,000,000 eventos por segundo con fsync en 8 CPUs lógicas, y VictoriaMetrics corrió con la misma carga y núcleos — una comparación que el proyecto etiqueta como comparable, nunca equivalente.',
+        },
+      },
+    ],
+    tags: ['go', 'verification'],
+    links: [{ label: L.repo, href: `${GH}/oteadero` }],
+    figures: [],
+  },
+
+  /* ================================================================ *
+   * malla-wg
+   * ================================================================ */
+  {
+    slug: 'malla-wg',
+    name: 'malla-wg',
+    category: 'data',
+    weight: 'standard',
+    depth: 'deep',
+    year: '2026',
+    kind: { en: 'Mesh VPN from scratch · Go', es: 'VPN en malla desde cero · Go' },
+    status: { en: 'K0–K3 closed · own cryptography, unaudited', es: 'K0–K3 cerradas · criptografía propia, sin auditar' },
+    statusTone: 'complete',
+    thesis: {
+      en: 'A Tailscale-like mesh written from scratch: userspace WireGuard with its own cryptography, NAT traversal with path selection, relay-to-direct migration without a cut, an HTTPS relay, and a coordination server with access policies.',
+      es: 'Una malla tipo Tailscale escrita desde cero: WireGuard en espacio de usuario con criptografía propia, traversal de NAT con elección de camino, migración de relay a directo sin corte, un relay HTTPS y un servidor de coordinación con políticas de acceso.',
+    },
+    why: {
+      en: 'Its correctness is shown from outside: byte-level interoperability with the Linux kernel’s WireGuard and with wireguard-go, both ways, and a NAT matrix that must match RFC 4787’s theory — in a deterministic simulator and in real Linux NATs built in network namespaces.',
+      es: 'Su corrección se demuestra desde fuera: interoperabilidad byte a byte con el WireGuard del kernel de Linux y con wireguard-go, en ambos sentidos, y una matriz de NAT que tiene que coincidir con la teoría de RFC 4787 — en un simulador determinista y en NATs reales de Linux armados en espacios de red.',
+    },
+    proof: [
+      {
+        en: 'Handshakes and pings with the kernel’s WireGuard and with wireguard-go, as initiator and as responder.',
+        es: 'Handshakes y pings con el WireGuard del kernel y con wireguard-go, como iniciador y como respondedor.',
+      },
+      {
+        en: '185 NAT cells predicted from RFC 4787; where an oracle disagreed, the cell is recorded as a finding, not patched over.',
+        es: '185 celdas de NAT predichas desde RFC 4787; donde un oráculo no coincidió, la celda se registra como hallazgo, no se tapa.',
+      },
+      {
+        en: '16 MiB that started on the relay moved to a direct path mid-transfer: same SHA-256, no new handshake.',
+        es: '16 MiB que empezaron por el relay pasaron a camino directo a media transferencia: mismo SHA-256, sin handshake nuevo.',
+      },
+    ],
+    stats: [
+      { value: '185', label: { en: 'NAT cells in the theoretical matrix', es: 'celdas de NAT en la matriz teórica' } },
+      { value: '2,000', label: { en: 'pings answered by the kernel across a rekey', es: 'pings respondidos por el kernel a través de un rekey' } },
+      { value: '16 MiB', label: { en: 'moved relay → direct without a cut', es: 'pasados de relay a directo sin corte' } },
+    ],
+    points: [
+      {
+        title: { en: 'Own cryptography, checked against vectors.', es: 'Criptografía propia, comprobada con vectores.' },
+        body: {
+          en: 'X25519, ChaCha20-Poly1305, XChaCha20-Poly1305, BLAKE2s and HKDF are written here and pass the RFC and Wycheproof vectors. That is not an audit, and it does not show resistance to side channels.',
+          es: 'X25519, ChaCha20-Poly1305, XChaCha20-Poly1305, BLAKE2s y HKDF están escritas aquí y pasan los vectores RFC y Wycheproof. Eso no es una auditoría, y no demuestra resistencia a canales laterales.',
+        },
+      },
+      {
+        title: { en: 'Findings, not fixes.', es: 'Hallazgos, no arreglos.' },
+        body: {
+          en: 'When the simulator or the real NATs disagreed with the theory, nothing was changed to make them agree: each cell went into matrix/findings.json with its explanation.',
+          es: 'Cuando el simulador o los NATs reales no coincidieron con la teoría, nada se cambió para hacerlos coincidir: cada celda fue a matrix/findings.json con su explicación.',
+        },
+      },
+      {
+        title: { en: 'A mutant per property.', es: 'Un mutante por propiedad.' },
+        body: {
+          en: 'Builds without anti-replay, without rekey timers or without hole punching each make their property fail and name it — checked again on 2026-12-03.',
+          es: 'Builds sin anti-replay, sin temporizadores de rekey o sin hole punching hacen fallar cada uno su propiedad y la nombran — comprobado de nuevo el 2026-12-03.',
+        },
+      },
+    ],
+    tags: ['go', 'linux', 'verification'],
+    links: [{ label: L.repo, href: `${GH}/malla-wg` }],
+    figures: [],
+  },
 ];
 
 /* -------------------------------------------------------------------- *
  * The selection — the only projects presented at the root of the site.
  *
  * `/` is the surface almost every visitor sees, so it presents five
- * projects in full rather than twelve in part. Everything else lives in
+ * projects in full rather than twenty-four in part. Everything else lives in
  * the index, the evidence ledger and its own project page.
  *
  * Each selected project is shown next to what judged it: the real thing
  * it was checked against. Numbers here are the ones already quoted in the
  * project’s own entry above.
  * -------------------------------------------------------------------- */
-export const SELECTED = ['thalyx', 'ferrol', 'indice-cero', 'orux', 'supadiff'] as const;
+export const SELECTED = ['vidrio', 'commitproof', 'bitacora', 'mta-proof', 'ferrol'] as const;
 export type SelectedSlug = (typeof SELECTED)[number];
 
 export type Selection = {
@@ -1196,12 +2138,39 @@ export type Selection = {
 
 export const SELECTION: Selection[] = [
   {
-    slug: 'thalyx',
-    short: { en: 'Operating system', es: 'Sistema operativo' },
-    against: { en: 'a real PC', es: 'una PC real' },
+    slug: 'vidrio',
+    short: { en: 'Browser engine', es: 'Motor de navegador' },
+    against: { en: 'web-platform-tests and test262', es: 'web-platform-tests y test262' },
     verdict: {
-      en: 'Booted from USB, installed, booted again. 156 checks proven, 2 not proven, 0 failed.',
-      es: 'Arrancó desde USB, se instaló, volvió a arrancar. 156 comprobaciones probadas, 2 no probadas, 0 fallidas.',
+      en: 'R(total) 0.9883 against Servo’s 0.9869 — one run, ahead by 1,794 units. vjs passes 91,984 of 92,012 test262 scenarios.',
+      es: 'R(total) 0.9883 contra 0.9869 de Servo — una sola corrida, arriba por 1,794 unidades. vjs pasa 91,984 de 92,012 escenarios de test262.',
+    },
+  },
+  {
+    slug: 'commitproof',
+    short: { en: 'Durability verifier', es: 'Verificador de durabilidad' },
+    against: { en: 'Multigres under faults', es: 'Multigres bajo fallas' },
+    verdict: {
+      en: '130 valid runs on one pinned commit, 19 failed. No acknowledged write lost; 14 sealed, replayable findings.',
+      es: '130 corridas válidas sobre un commit fijado, 19 fallaron. Ninguna escritura reconocida perdida; 14 hallazgos sellados y repetibles.',
+    },
+  },
+  {
+    slug: 'bitacora',
+    short: { en: 'Block storage', es: 'Almacenamiento de bloques' },
+    against: { en: 'Railway’s published 3,000 IOPS', es: 'los 3,000 IOPS publicados de Railway' },
+    verdict: {
+      en: '28,500 read and 11,348 write IOPS on one desktop — a different contract and machine. Three replicas converge after a kill.',
+      es: '28,500 IOPS de lectura y 11,348 de escritura en un escritorio — otro contrato y otra máquina. Tres réplicas convergen tras una muerte.',
+    },
+  },
+  {
+    slug: 'mta-proof',
+    short: { en: 'Email delivery bench', es: 'Banco de entrega de correo' },
+    against: { en: '30 kill -9 and Haraka', es: '30 kill -9 y Haraka' },
+    verdict: {
+      en: '10,000 messages, 30 kills of the engine, 0 lost. Six planted mutants, six properties failing as they should.',
+      es: '10,000 mensajes, 30 muertes del motor, 0 perdidos. Seis mutantes sembrados, seis propiedades que fallan como deben.',
     },
   },
   {
@@ -1213,37 +2182,30 @@ export const SELECTION: Selection[] = [
       es: 'El catálogo, los archivos de proveedores y las reglas fiscales de una ferretería — no datos de demostración.',
     },
   },
-  {
-    slug: 'indice-cero',
-    short: { en: 'Learn to code', es: 'Aprender a programar' },
-    against: { en: 'a real compiler', es: 'un compilador real' },
-    verdict: {
-      en: '227 exercises compiled, run and graded against test cases, some of them hidden.',
-      es: '227 prácticas compiladas, ejecutadas y calificadas contra casos de prueba, algunos ocultos.',
-    },
-  },
-  {
-    slug: 'orux',
-    short: { en: 'Live coding on Git', es: 'Código en vivo' },
-    against: { en: 'real Git, in production', es: 'Git real, en producción' },
-    verdict: {
-      en: 'Every team’s workspace a real Git repository. Reached production, then shut down.',
-      es: 'El workspace de cada equipo, un repositorio Git real. Llegó a producción y se apagó.',
-    },
-  },
-  {
-    slug: 'supadiff',
-    short: { en: 'Verification', es: 'Verificación' },
-    against: { en: 'real Supabase', es: 'Supabase real' },
-    verdict: {
-      en: '27 capabilities on 6 real targets, hosted Supabase included. 2 real bugs found.',
-      es: '27 capacidades en 6 targets reales, Supabase hospedado incluido. 2 bugs reales encontrados.',
-    },
-  },
 ];
 
 /** The rest of the work, in the order the index and the ledger continue with. */
-export const REST = ['thalyx-kernel', 'supakernel', 'acredita-bach', 'studymation', 'ennard', 'one', 'cesarmanzocode-rice'] as const;
+export const REST = [
+  'thalyx',
+  'chispa',
+  'sello',
+  'paridad',
+  'anden',
+  'calco',
+  'veta',
+  'oteadero',
+  'malla-wg',
+  'thalyx-kernel',
+  'indice-cero',
+  'orux',
+  'supadiff',
+  'supakernel',
+  'acredita-bach',
+  'studymation',
+  'ennard',
+  'one',
+  'cesarmanzocode-rice',
+] as const;
 
 export function selection(slug: string): Selection | undefined {
   return SELECTION.find((s) => s.slug === slug);

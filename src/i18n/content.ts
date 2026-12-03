@@ -42,6 +42,7 @@ export type SiteContent = {
     reproducible: string;
     storyboardLabel: string;
     evidenceModel: string;
+    verbatim: string;
   };
 
   index: {
@@ -129,7 +130,7 @@ const en: SiteContent = {
   meta: {
     title: 'César Manzo — Software Engineer',
     description:
-      'Software engineer in Guadalajara, México. Five systems, each checked against the thing that decides: an operating system on a real PC, a hardware store’s software on its real catalogue, a learn-to-code platform graded by a real compiler, live coding on real Git, and a verifier run against real Supabase.',
+      'Software engineer in Guadalajara, México. Five systems, each checked against the thing that decides: a browser engine against web-platform-tests and test262, a durability verifier against Multigres under faults, a storage engine against Railway’s published figure, an email delivery bench under kill -9, and a hardware store’s software on its real catalogue.',
     index: 'Index of work — César Manzo',
     ledger: 'Evidence ledger — César Manzo',
     about: 'About — César Manzo',
@@ -147,7 +148,7 @@ const en: SiteContent = {
     methodTitle: 'Five systems, one loop.',
     beyondLabel: 'Beyond these five',
     beyondTitle: 'The rest of the work is one step away.',
-    beyondBody: 'This page shows five projects in full. The others — kernels, runtimes, research, smaller tools — keep their own pages, their captures and their engineering records.',
+    beyondBody: 'This page shows five projects in full. The others — an operating system and its kernel, an edge runtime, a binary translator, data engines, a mesh VPN, verifiers, teaching platforms, research — keep their own pages, their evidence and their engineering records.',
     beyondIndex: 'Index',
     beyondIndexBody: (n) => `All ${n} projects, by what they are.`,
     beyondLedger: 'Evidence ledger',
@@ -168,6 +169,7 @@ const en: SiteContent = {
     reproducible: 'reproducible',
     storyboardLabel: 'One save, step by step',
     evidenceModel: 'Every public claim carries the full chain',
+    verbatim: 'Output copied verbatim.',
   },
 
   index: {
@@ -256,7 +258,7 @@ const en: SiteContent = {
     title: 'Who is building this',
     body: [
       'I’m César Manzo, a software engineer in Guadalajara, México. I gravitate to the part most projects skip: taking something from an idea to a thing that runs, survives being killed at the wrong moment, and can be checked by somebody who has no reason to trust me.',
-      'That is why the projects here look nothing like each other. An operating system, a kernel, business software, teaching platforms and verification tools share no stack. What they share is the loop, and the range it demands: schema, service, interface, deployment, and the evidence that each part does what it says.',
+      'That is why the projects here look nothing like each other. A browser engine, an operating system, a binary translator, storage and query engines, a mesh VPN, business software, teaching platforms and verifiers share no stack. What they share is the loop, and the range it demands: schema, service, interface, deployment, and the evidence that each part does what it says.',
     ],
     practiceLabel: 'Where that work happens',
     seenIn: 'Seen in',
@@ -266,12 +268,13 @@ const en: SiteContent = {
       { label: 'Site', value: 'English · Español' },
     ],
     practice: [
-      { area: 'Systems', detail: 'Rust, Linux, BPF, kernels, sandboxing, signed artifacts.' , work: ['thalyx', 'thalyx-kernel'] },
-      { area: 'Backend', detail: 'TypeScript and Python services, PostgreSQL and SQLite, schema and migrations.' , work: ['supakernel', 'ferrol', 'studymation'] },
-      { area: 'Real time', detail: 'WebSocket state, presence, ownership, preventing collisions on shared state.' , work: ['orux'] },
-      { area: 'Product & interface', detail: 'React, Next.js, accessibility, and design that comes from the content.' , work: ['ferrol', 'indice-cero', 'acredita-bach'] },
-      { area: 'Verification', detail: 'Differential testing, property and mutation testing, fault injection, reproducible artifacts.' , work: ['supadiff', 'supakernel', 'thalyx-kernel'] },
-      { area: 'AI systems', detail: 'Agents with explicit trust boundaries, local models, cost-aware routing.' , work: ['thalyx', 'ennard', 'studymation'] },
+      { area: 'Systems', detail: 'Rust and Linux from the bottom: a browser engine, a binary translator with a JIT, an OS core, BPF, sandboxing.', work: ['vidrio', 'calco', 'thalyx'] },
+      { area: 'Infrastructure', detail: 'Runtimes and platforms: isolates and microVMs, scale-to-zero containers, an OCI runtime, a capability kernel.', work: ['chispa', 'anden', 'thalyx-kernel'] },
+      { area: 'Storage & data', detail: 'Block storage, columnar SQL, telemetry: logs, indexes, merges, recovery after kill -9.', work: ['bitacora', 'veta', 'oteadero'] },
+      { area: 'Networks & protocols', detail: 'WireGuard and NAT traversal, SMTP delivery, WebSocket state and presence.', work: ['malla-wg', 'mta-proof', 'orux'] },
+      { area: 'Verification', detail: 'Jepsen-style fault injection, conformance against specs, differential testing, mutants, reproducible artifacts.', work: ['commitproof', 'sello', 'paridad'] },
+      { area: 'Product & interface', detail: 'React, Next.js, accessibility, and design that comes from the content.', work: ['ferrol', 'indice-cero', 'acredita-bach'] },
+      { area: 'AI systems', detail: 'Agents with explicit trust boundaries, local models, cost-aware routing.', work: ['thalyx', 'ennard', 'studymation'] },
     ],
   },
 
@@ -310,7 +313,7 @@ const es: SiteContent = {
   meta: {
     title: 'César Manzo — Ingeniero de software',
     description:
-      'Ingeniero de software en Guadalajara, México. Cinco sistemas, cada uno comprobado contra lo que decide: un sistema operativo en una PC real, el software de una ferretería sobre su catálogo real, una plataforma para aprender a programar calificada por un compilador real, código en vivo sobre Git real y un verificador corrido contra Supabase real.',
+      'Ingeniero de software en Guadalajara, México. Cinco sistemas, cada uno comprobado contra lo que decide: un motor de navegador contra web-platform-tests y test262, un verificador de durabilidad contra Multigres bajo fallas, un motor de almacenamiento contra la cifra publicada de Railway, un banco de entrega de correo bajo kill -9 y el software de una ferretería sobre su catálogo real.',
     index: 'Índice del trabajo — César Manzo',
     ledger: 'Libro de evidencia — César Manzo',
     about: 'Sobre mí — César Manzo',
@@ -328,7 +331,7 @@ const es: SiteContent = {
     methodTitle: 'Cinco sistemas, un solo ciclo.',
     beyondLabel: 'Más allá de estos cinco',
     beyondTitle: 'El resto del trabajo está a un paso.',
-    beyondBody: 'Esta página muestra cinco proyectos completos. Los demás — kernels, runtimes, investigación, herramientas más chicas — conservan su propia página, sus capturas y su registro de ingeniería.',
+    beyondBody: 'Esta página muestra cinco proyectos completos. Los demás — un sistema operativo y su kernel, un runtime edge, un traductor binario, motores de datos, una VPN en malla, verificadores, plataformas de enseñanza, investigación — conservan su propia página, su evidencia y su registro de ingeniería.',
     beyondIndex: 'Índice',
     beyondIndexBody: (n) => `Los ${n} proyectos, por lo que son.`,
     beyondLedger: 'Libro de evidencia',
@@ -349,6 +352,7 @@ const es: SiteContent = {
     reproducible: 'reproducible',
     storyboardLabel: 'Un guardado, paso a paso',
     evidenceModel: 'Cada afirmación pública lleva la cadena completa',
+    verbatim: 'Salida copiada tal cual.',
   },
 
   index: {
@@ -437,7 +441,7 @@ const es: SiteContent = {
     title: 'Quién construye esto',
     body: [
       'Soy César Manzo, ingeniero de software en Guadalajara, México. Me atrae la parte que la mayoría de los proyectos se salta: llevar algo de una idea a una cosa que corre, que sobrevive a que la maten en el peor momento y que puede comprobar alguien que no tiene por qué confiar en mí.',
-      'Por eso los proyectos de aquí no se parecen entre sí. Un sistema operativo, un kernel, software de negocio, plataformas de enseñanza y herramientas de verificación no comparten stack. Lo que comparten es el ciclo, y la amplitud que exige: esquema, servicio, interfaz, despliegue, y la evidencia de que cada parte hace lo que dice.',
+      'Por eso los proyectos de aquí no se parecen entre sí. Un motor de navegador, un sistema operativo, un traductor binario, motores de almacenamiento y de consultas, una VPN en malla, software de negocio, plataformas de enseñanza y verificadores no comparten stack. Lo que comparten es el ciclo, y la amplitud que exige: esquema, servicio, interfaz, despliegue, y la evidencia de que cada parte hace lo que dice.',
     ],
     practiceLabel: 'Dónde ocurre ese trabajo',
     seenIn: 'Se ve en',
@@ -447,12 +451,13 @@ const es: SiteContent = {
       { label: 'Sitio', value: 'English · Español' },
     ],
     practice: [
-      { area: 'Sistemas', detail: 'Rust, Linux, BPF, kernels, sandboxing, artefactos firmados.' , work: ['thalyx', 'thalyx-kernel'] },
-      { area: 'Backend', detail: 'Servicios en TypeScript y Python, PostgreSQL y SQLite, esquema y migraciones.' , work: ['supakernel', 'ferrol', 'studymation'] },
-      { area: 'Tiempo real', detail: 'Estado por WebSocket, presencia, ownership, evitar colisiones sobre estado compartido.' , work: ['orux'] },
-      { area: 'Producto e interfaz', detail: 'React, Next.js, accesibilidad, y diseño que sale del contenido.' , work: ['ferrol', 'indice-cero', 'acredita-bach'] },
-      { area: 'Verificación', detail: 'Pruebas diferenciales, de propiedades y de mutación, inyección de fallos, artefactos reproducibles.' , work: ['supadiff', 'supakernel', 'thalyx-kernel'] },
-      { area: 'Sistemas de IA', detail: 'Agentes con fronteras de confianza explícitas, modelos locales, ruteo consciente del costo.' , work: ['thalyx', 'ennard', 'studymation'] },
+      { area: 'Sistemas', detail: 'Rust y Linux desde abajo: un motor de navegador, un traductor binario con JIT, el núcleo de un SO, BPF, sandboxing.', work: ['vidrio', 'calco', 'thalyx'] },
+      { area: 'Infraestructura', detail: 'Runtimes y plataformas: isolates y microVMs, contenedores scale-to-zero, un runtime OCI, un kernel de capacidades.', work: ['chispa', 'anden', 'thalyx-kernel'] },
+      { area: 'Almacenamiento y datos', detail: 'Almacenamiento de bloques, SQL columnar, telemetría: logs, índices, fusiones, recuperación tras kill -9.', work: ['bitacora', 'veta', 'oteadero'] },
+      { area: 'Redes y protocolos', detail: 'WireGuard y traversal de NAT, entrega SMTP, estado y presencia por WebSocket.', work: ['malla-wg', 'mta-proof', 'orux'] },
+      { area: 'Verificación', detail: 'Inyección de fallas al estilo Jepsen, conformidad contra especificaciones, pruebas diferenciales, mutantes, artefactos reproducibles.', work: ['commitproof', 'sello', 'paridad'] },
+      { area: 'Producto e interfaz', detail: 'React, Next.js, accesibilidad, y diseño que sale del contenido.', work: ['ferrol', 'indice-cero', 'acredita-bach'] },
+      { area: 'Sistemas de IA', detail: 'Agentes con fronteras de confianza explícitas, modelos locales, ruteo consciente del costo.', work: ['thalyx', 'ennard', 'studymation'] },
     ],
   },
 

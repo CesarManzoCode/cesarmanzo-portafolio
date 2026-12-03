@@ -244,6 +244,190 @@
   --rec-accent: #e8e8e8;
 }
 
+/* The December 2026 rooms. Captured projects take their palette from
+   their captures; the rest from the output they produce (a report, a
+   terminal, a log). */
+.room-vidrio {
+  --bg: #e6eeef;
+  --bg-2: #d9e3e5;
+  --panel: #f6fafa;
+  --fg: #0b1517;
+  --fg-2: #33464a;
+  --fg-3: #566a6e;
+  --line: rgba(11, 21, 23, 0.13);
+  --line-2: rgba(11, 21, 23, 0.32);
+  --accent: #0d6b78;
+  --ok: #0d6b78;
+  --warn: #b4530f;
+  --off: #c3d0d2;
+  --rec-accent: #6fd3df;
+}
+.room-commitproof {
+  --bg: #f3f2ef;
+  --bg-2: #e8e6e1;
+  --panel: #ffffff;
+  --fg: #16181c;
+  --fg-2: #41454d;
+  --fg-3: #626772;
+  --line: rgba(22, 24, 28, 0.12);
+  --line-2: rgba(22, 24, 28, 0.3);
+  --accent: #1f6fbf;
+  --ok: #2b8a3e;
+  --warn: #c92a2a;
+  --off: #cfcdc8;
+  --rec-accent: #7ab4f0;
+}
+.room-bitacora {
+  --bg: #0d0f12;
+  --bg-2: #14171b;
+  --panel: #171a1f;
+  --fg: #ece7dc;
+  --fg-2: #b2ab9d;
+  --fg-3: #878073;
+  --line: rgba(236, 231, 220, 0.11);
+  --line-2: rgba(236, 231, 220, 0.26);
+  --accent: #f2a541;
+  --ok: #8fd18a;
+  --warn: #ef7b6b;
+  --off: #2a2d33;
+  --rec-accent: #f2a541;
+}
+.room-mta-proof {
+  --bg: #0b1020;
+  --bg-2: #10172b;
+  --panel: #141c33;
+  --fg: #e7ecf8;
+  --fg-2: #a9b4cf;
+  --fg-3: #8390ad;
+  --line: rgba(231, 236, 248, 0.11);
+  --line-2: rgba(231, 236, 248, 0.27);
+  --accent: #7aa7ff;
+  --ok: #7fd8a4;
+  --warn: #ffb35c;
+  --off: #232c45;
+  --rec-accent: #7aa7ff;
+}
+.room-chispa {
+  --bg: #120d0a;
+  --bg-2: #1a130f;
+  --panel: #1f1712;
+  --fg: #f5e9df;
+  --fg-2: #c3ac9b;
+  --fg-3: #9a8576;
+  --line: rgba(245, 233, 223, 0.11);
+  --line-2: rgba(245, 233, 223, 0.27);
+  --accent: #ff8a3d;
+  --ok: #9fd68a;
+  --warn: #ffd166;
+  --off: #33261e;
+  --rec-accent: #ff8a3d;
+}
+.room-sello {
+  --bg: #f5f0ec;
+  --bg-2: #ebe3dd;
+  --panel: #fffdfb;
+  --fg: #1a1311;
+  --fg-2: #4a3d39;
+  --fg-3: #6e5f5a;
+  --line: rgba(26, 19, 17, 0.12);
+  --line-2: rgba(26, 19, 17, 0.3);
+  --accent: #a3221f;
+  --ok: #2f7d4a;
+  --warn: #a3221f;
+  --off: #d8cdc6;
+  --rec-accent: #f08a7e;
+}
+.room-paridad {
+  --bg: #f6f6f3;
+  --bg-2: #ebebe6;
+  --panel: #ffffff;
+  --fg: #111113;
+  --fg-2: #3f3f46;
+  --fg-3: #65656e;
+  --line: rgba(17, 17, 19, 0.12);
+  --line-2: rgba(17, 17, 19, 0.3);
+  --accent: #5b45e0;
+  --ok: #1f7a44;
+  --warn: #b45309;
+  --off: #d4d4cf;
+  --rec-accent: #a99bff;
+}
+.room-anden {
+  --bg: #0f1412;
+  --bg-2: #151b18;
+  --panel: #19201d;
+  --fg: #e8ece6;
+  --fg-2: #a9b3a8;
+  --fg-3: #849082;
+  --line: rgba(232, 236, 230, 0.11);
+  --line-2: rgba(232, 236, 230, 0.27);
+  --accent: #e7d84b;
+  --ok: #8ed3a0;
+  --warn: #f29b6b;
+  --off: #26302b;
+  --rec-accent: #e7d84b;
+}
+.room-calco {
+  --bg: #eeeff6;
+  --bg-2: #e2e4ee;
+  --panel: #fbfbfe;
+  --fg: #121327;
+  --fg-2: #3c3f58;
+  --fg-3: #60637c;
+  --line: rgba(18, 19, 39, 0.12);
+  --line-2: rgba(18, 19, 39, 0.3);
+  --accent: #6b3fc2;
+  --ok: #1f7a44;
+  --warn: #b45309;
+  --off: #ccceda;
+  --rec-accent: #b597ff;
+}
+.room-veta {
+  --bg: #edf1ec;
+  --bg-2: #e1e7e0;
+  --panel: #fafcf9;
+  --fg: #0f1a15;
+  --fg-2: #37463e;
+  --fg-3: #5a6a61;
+  --line: rgba(15, 26, 21, 0.12);
+  --line-2: rgba(15, 26, 21, 0.3);
+  --accent: #0f7b62;
+  --ok: #0f7b62;
+  --warn: #a8590f;
+  --off: #c7d1c8;
+  --rec-accent: #5fd6b4;
+}
+.room-oteadero {
+  --bg: #0a0f14;
+  --bg-2: #0f161d;
+  --panel: #131c25;
+  --fg: #e3edf3;
+  --fg-2: #a2b4c0;
+  --fg-3: #7d909d;
+  --line: rgba(227, 237, 243, 0.11);
+  --line-2: rgba(227, 237, 243, 0.27);
+  --accent: #39d0c8;
+  --ok: #7fd8a4;
+  --warn: #f5b25c;
+  --off: #1f2b36;
+  --rec-accent: #39d0c8;
+}
+.room-malla-wg {
+  --bg: #100c12;
+  --bg-2: #17111a;
+  --panel: #1c1520;
+  --fg: #f1e8f2;
+  --fg-2: #bcabbf;
+  --fg-3: #938396;
+  --line: rgba(241, 232, 242, 0.11);
+  --line-2: rgba(241, 232, 242, 0.27);
+  --accent: #ff6fa8;
+  --ok: #8fd6a0;
+  --warn: #ffc15c;
+  --off: #2c2230;
+  --rec-accent: #ff6fa8;
+}
+
 /* A room paints itself; nested children inherit its tokens. */
 .surface {
   background: var(--bg);
@@ -1398,5 +1582,245 @@ button:focus-visible,
     font-size: 0.72rem;
     font-weight: 800;
     translate: 0 -1px;
+  }
+}
+
+/* ---- the December 2026 pieces: terminals, flows, crates, plans, NAT ---- */
+@layer components {
+  .term {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #0a0b0d;
+    color: #d9dee6;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.55);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    background: #121418;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .term-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .term-bar span {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: #8a909b;
+  }
+  .term-body {
+    margin: 0;
+    padding: 14px 16px 16px;
+    max-height: 30rem;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    scrollbar-width: thin;
+  }
+  .term-body:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .term-cmd {
+    color: #ffffff;
+  }
+  .term-cmd b {
+    color: var(--accent);
+    font-weight: 400;
+  }
+  @media (max-width: 639px) {
+    .term-body {
+      font-size: 0.66rem;
+      padding: 12px;
+    }
+  }
+
+  .flow {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 900px) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+  }
+  .flow-node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px 14px;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 6px;
+  }
+  .flow-strong {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+  .flow-node + .flow-node::before {
+    content: "↓";
+    position: absolute;
+    top: -16px;
+    left: 18px;
+    font-size: 0.8rem;
+    color: var(--fg-3);
+  }
+  @media (min-width: 900px) {
+    .flow-node + .flow-node::before {
+      content: "→";
+      top: 50%;
+      left: -20px;
+      translate: 0 -50%;
+    }
+  }
+  .flow-id {
+    font-size: 0.64rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .flow-label {
+    font-size: 0.92rem;
+    font-weight: 620;
+    line-height: 1.25;
+  }
+  .flow-sub {
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--fg-2);
+  }
+  .flow-branches {
+    margin: 8px 0 0;
+    padding: 8px 0 0;
+    list-style: none;
+    border-top: 1px dashed var(--line-2);
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: var(--fg-2);
+  }
+
+  .crate {
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 6px;
+  }
+  .crate-main {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+  .crate > p:first-child {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .crate-sub {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--fg-2);
+  }
+  .crate-dep {
+    margin-top: 8px;
+    font-size: 0.64rem;
+    color: var(--fg-3);
+  }
+  .crate-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--fg-3);
+    font-size: 1.1rem;
+  }
+  @media (max-width: 639px) {
+    .crate-arrow {
+      rotate: 90deg;
+      height: 1rem;
+    }
+  }
+
+  .plan-node {
+    position: relative;
+    padding: 10px 0 12px 14px;
+    border-left: 2px solid var(--line-2);
+  }
+  .plan-node::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 15px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .nat {
+    border-collapse: separate;
+    border-spacing: 3px;
+  }
+  .nat th[scope="row"] {
+    padding-right: 8px;
+    font-size: 0.62rem;
+    font-weight: 400;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--fg-2);
+  }
+  .nat td {
+    padding: 0;
+  }
+  .nat-cell {
+    display: block;
+    width: 26px;
+    height: 22px;
+  }
+  .nat-d {
+    background: var(--accent);
+  }
+  .nat-r {
+    box-shadow: inset 0 0 0 1px var(--line-2);
+  }
+  .nat-fs {
+    outline: 2px solid var(--warn);
+    outline-offset: -2px;
+  }
+  .nat-fl {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+  .nat-col {
+    height: 5.2rem;
+    vertical-align: bottom;
+    font-weight: 400;
+  }
+  .nat-col span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 0.6rem;
+    color: var(--fg-2);
+    white-space: nowrap;
+  }
+  @media (max-width: 639px) {
+    .nat-cell {
+      width: 18px;
+      height: 16px;
+    }
   }
 }

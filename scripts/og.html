@@ -3,7 +3,8 @@
      open this file at a 1200x630 viewport and screenshot. It mirrors the
      opening of the root page: the five selected projects, each in its own
      palette. The captures are the real ones from src/assets/work; the
-     SupaDiff panel is drawn from its capability matrix (src/data/evidence.ts). -->
+     bitacora panel draws results/c21.json and the mta-proof panel the 42
+     attempts of one deferred message (both as in src/data/evidence.ts). -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -36,7 +37,7 @@
       h1 span { color: #77766f; }
       .doors { position: absolute; left: 52px; right: 52px; top: 250px; bottom: 40px; display: flex; gap: 8px; }
       .door { flex: 1; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: var(--bg); color: var(--fg); }
-      .door.wide { flex: 1.5; }
+      .door.wide { flex: 1.4; }
       .top { display: flex; gap: 10px; align-items: baseline; padding: 13px 14px 11px; }
       .top b { font-stretch: 66%; font-weight: 780; font-size: 22px; color: var(--accent); }
       .top i { font-style: normal; font-stretch: 125%; font-weight: 620; font-size: 9px; letter-spacing: .07em; text-transform: uppercase; color: var(--fg2); white-space: nowrap; }
@@ -45,52 +46,57 @@
       .foot { padding: 12px 14px 14px; }
       .name { font-stretch: 68%; font-weight: 800; font-size: 34px; line-height: .85; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
       .vs { margin-top: 8px; font-stretch: 88%; font-weight: 650; font-size: 14px; color: var(--accent); }
-      .matrix { position: absolute; inset: 8px; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(27, 1fr); gap: 2px; }
-      .matrix span.E { background: #0b0b0b; }
-      .matrix span.U { box-shadow: inset 0 0 0 1px rgba(11,11,11,.32); }
-      .matrix span.X { box-shadow: inset 0 0 0 1.5px #c2700a; background: rgba(194,112,10,.18); }
-      .matrix span.A { background: linear-gradient(135deg, #0b0b0b 50%, transparent 50%); box-shadow: inset 0 0 0 1px #0b0b0b; }
-      .thalyx { --bg:#0a0c10; --panel:#12161c; --fg:#dfe5ee; --fg2:#a4adbb; --line:rgba(215,222,233,.12); --accent:#7fd8a4; }
+      .bars { position: absolute; inset: 10px; display: flex; align-items: flex-end; gap: 8px; }
+      .bars span { flex: 1; display: block; }
+      .ref { position: absolute; left: 0; right: 0; height: 2px; background: var(--fg); z-index: 2; }
+      .ticks { position: absolute; inset: 10px; }
+      .ticks span { position: absolute; left: 18%; right: 18%; height: 2px; background: var(--accent); }
+      .vidrio { --bg:#e6eeef; --panel:#f6fafa; --fg:#0b1517; --fg2:#33464a; --line:rgba(11,21,23,.13); --accent:#0d6b78; }
+      .commitproof { --bg:#f3f2ef; --panel:#fff; --fg:#16181c; --fg2:#41454d; --line:rgba(22,24,28,.12); --accent:#1f6fbf; }
+      .bitacora { --bg:#0d0f12; --panel:#171a1f; --fg:#ece7dc; --fg2:#b2ab9d; --line:rgba(236,231,220,.11); --accent:#f2a541; }
+      .mta { --bg:#0b1020; --panel:#141c33; --fg:#e7ecf8; --fg2:#a9b4cf; --line:rgba(231,236,248,.11); --accent:#7aa7ff; }
       .ferrol { --bg:#eef0f2; --panel:#fff; --fg:#111418; --fg2:#454c58; --line:rgba(17,20,24,.12); --accent:#b35a10; }
-      .indice { --bg:#1d3cc0; --panel:#2548d4; --fg:#fff; --fg2:#d6ddff; --line:rgba(255,255,255,.2); --accent:#ffd35c; }
-      .orux { --bg:#0b0e0f; --panel:#141a1b; --fg:#e1e8e6; --fg2:#9fb0ad; --line:rgba(225,232,230,.11); --accent:#5fe0b0; }
-      .supadiff { --bg:#f3f2ed; --panel:#fff; --fg:#0b0b0b; --fg2:#3a3a38; --line:rgba(11,11,11,.12); --accent:#15803d; }
     </style>
   </head>
   <body>
     <p class="label">César Manzo · Software engineer · Guadalajara, México</p>
     <h1>Complete systems, <span>checked against<br />the thing that decides.</span></h1>
     <div class="doors">
-      <div class="door thalyx wide">
-        <p class="top"><b>01</b><i>Operating system</i></p>
-        <div class="art"><img src="../src/assets/work/thalyx-authorisation.svg" style="object-position: left top" /></div>
-        <div class="foot"><p class="name">Thalyx</p><p class="vs">a real PC</p></div>
+      <div class="door vidrio wide">
+        <p class="top"><b>01</b><i>Browser engine</i></p>
+        <div class="art"><img src="../src/assets/work/vidrio-python.webp" style="object-position: 12% 45%" /></div>
+        <div class="foot"><p class="name">vidrio</p><p class="vs">web-platform-tests · test262</p></div>
+      </div>
+      <div class="door commitproof wide">
+        <p class="top"><b>02</b><i>Durability verifier</i></p>
+        <div class="art"><img src="../src/assets/work/commitproof-timeline.webp" style="object-position: 42% 30%" /></div>
+        <div class="foot"><p class="name">CommitProof</p><p class="vs">Multigres under faults</p></div>
+      </div>
+      <div class="door bitacora">
+        <p class="top"><b>03</b><i>Block storage</i></p>
+        <div class="art"><div class="bars" id="b"></div></div>
+        <div class="foot"><p class="name">bitacora</p><p class="vs">3,000 IOPS, published</p></div>
+      </div>
+      <div class="door mta">
+        <p class="top"><b>04</b><i>Email delivery</i></p>
+        <div class="art"><div class="ticks" id="t"></div></div>
+        <div class="foot"><p class="name">mta-proof</p><p class="vs">30 kill -9</p></div>
       </div>
       <div class="door ferrol">
-        <p class="top"><b>02</b><i>Hardware store</i></p>
+        <p class="top"><b>05</b><i>Hardware store</i></p>
         <div class="art"><img src="../src/assets/work/ferrol-category.webp" style="object-position: 6% 10%" /></div>
         <div class="foot"><p class="name">Ferrol</p><p class="vs">12,027 real products</p></div>
       </div>
-      <div class="door indice wide">
-        <p class="top"><b>03</b><i>Learn to code</i></p>
-        <div class="art"><img src="../src/assets/work/indice-cero-challenge.webp" style="object-position: 96% 4%" /></div>
-        <div class="foot"><p class="name">Índice Cero</p><p class="vs">a real compiler</p></div>
-      </div>
-      <div class="door orux">
-        <p class="top"><b>04</b><i>Live coding on Git</i></p>
-        <div class="art"><img src="../src/assets/work/orux-tentative.webp" style="object-position: 24% top" /></div>
-        <div class="foot"><p class="name">Orux</p><p class="vs">real Git, in production</p></div>
-      </div>
-      <div class="door supadiff">
-        <p class="top"><b>05</b><i>Verification</i></p>
-        <div class="art"><div class="matrix" id="m"></div></div>
-        <div class="foot"><p class="name">SupaDiff</p><p class="vs">real Supabase</p></div>
-      </div>
     </div>
     <script>
-      // release-evidence/v1.0.0.json — 27 capabilities × 6 targets (as in src/data/evidence.ts; N = not measured).
-      const rows = ['EEUEEE','EEUEEE','EEUEEE','EEUEEE','EEUEEE','EEUEEE','EEEEEE','EEEEEE','EEEEEE','EEEEEE','EEEEEE','EEEEEE','EEEEEE','EEEEEE','UUUUUU','EEEEEE','EEEEEE','UUUAUU','EEUUEE','EEEEEE','NNUNNN','EEEEEE','EEUXXX','EEUXXX','EEUXXX','EEUXXX','EEUUUU'];
-      document.getElementById('m').innerHTML = rows.map((r) => [...r].map((l) => `<span class="${l}"></span>`).join('')).join('');
+      // bitacora · results/c21.json: read, write, overwrite with GC (IOPS); the line is the 3,000 reference.
+      const iops = [28500.6826, 11348.1566, 7425.4635];
+      const b = document.getElementById('b');
+      b.innerHTML = '<i class="ref" style="bottom:' + (3000 / 30000) * 100 + '%"></i>' +
+        iops.map((v, i) => `<span style="height:${(v / 30000) * 100}%;background:${['#f2a541', '#b88a52', '#8f7f6a'][i]}"></span>`).join('');
+      // mta-proof · out/runs/backoff-1/events.jsonl: seconds after acceptance of each attempt (m00000001).
+      const at = [0, 1800, 5400, 12600, 23400].concat(Array.from({ length: 37 }, (_, i) => 34200 + i * 10800));
+      document.getElementById('t').innerHTML = at.map((s, i) => `<span style="top:${(s / 432000) * 100}%;${i === at.length - 1 ? 'background:#ffb35c' : ''}"></span>`).join('');
     </script>
   </body>
 </html>

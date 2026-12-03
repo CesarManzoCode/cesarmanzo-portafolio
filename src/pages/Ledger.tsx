@@ -13,7 +13,7 @@ import { Preview } from '../components/Previews';
 
 const DEPTHS: Depth[] = ['deep', 'breakdown', 'research', 'note'];
 /* The records whose evidence is a dataset the site can draw. */
-const DRAWN = ['thalyx', 'thalyx-kernel', 'supakernel', 'supadiff'];
+const DRAWN = ['vidrio', 'bitacora', 'mta-proof', 'thalyx', 'chispa', 'sello', 'anden', 'calco', 'veta', 'oteadero', 'malla-wg', 'thalyx-kernel', 'supakernel', 'supadiff'];
 
 export function Ledger() {
   const { c, t } = useI18n();

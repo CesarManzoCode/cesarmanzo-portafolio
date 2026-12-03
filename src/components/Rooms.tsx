@@ -27,9 +27,53 @@ import {
   ToolPolicy,
   VerifyRun,
 } from './viz';
+import {
+  AdvisoryPairs,
+  BackoffTimeline,
+  CalcoBench,
+  CampaignCells,
+  ChartPanel,
+  ClauseFunnel,
+  ColdStart,
+  Density,
+  FindingsBoard,
+  Flow,
+  IopsChart,
+  K7Ratios,
+  KillCampaign,
+  MutantMatrix,
+  NatTriangle,
+  OracleBoard,
+  PlanTree,
+  SurfaceGrid,
+  TerminalFor,
+  Test262Chart,
+  VetaChecks,
+  VidrioMap,
+  WakePhases,
+  WakeRoutes,
+  WptChart,
+  WriteAmplification,
+  type FlowNode,
+} from './charts';
 
 export const tone = (slug: string) =>
-  ['thalyx', 'orux', 'studymation', 'ennard', 'cesarmanzocode-rice', 'indice-cero'].includes(slug) ? 'dark' : 'light';
+  [
+    'thalyx',
+    'orux',
+    'studymation',
+    'ennard',
+    'cesarmanzocode-rice',
+    'indice-cero',
+    'bitacora',
+    'mta-proof',
+    'chispa',
+    'anden',
+    'oteadero',
+    'malla-wg',
+  ].includes(slug)
+    ? 'dark'
+    : 'light';
 
 function fig(p: Project, key: MediaKey): FigureRef {
   const f = p.figures.find((x) => x.media === key);
@@ -185,6 +229,13 @@ const PINS: Partial<Record<MediaKey, Pin[]>> = {
     { x: 51.8, y: 52.6, note: s2('Availability per article, and a filter for it: in stock, on order, out of stock.', 'Disponibilidad por artículo, con su filtro: disponible, sobre pedido, sin existencia.') },
     { x: 82.6, y: 25.6, note: s2('A reference price per row, tax included — the margin in this capture is a trial figure, not the store’s.', 'Precio de referencia por renglón, IVA incluido — el margen de esta captura es de ensayo, no el de la tienda.') },
   ],
+  'commitproof-timeline': [
+    { x: 30.4, y: 17.2, note: s2('Fault f0, F1c on n1: the leader is cut off from orchestrators, followers and etcd — not from gateways. The bar turns red once a predicate confirms it.', 'Falla f0, F1c sobre n1: el líder queda aislado de orquestadores, seguidores y etcd — no de los gateways. La barra se vuelve roja cuando un predicado la confirma.') },
+    { x: 66.2, y: 21.1, note: s2('The observed leader moves from n1 to n2: a failover, read from the history, not from Multigres’ own report.', 'El líder observado pasa de n1 a n2: un failover, leído del historial, no del propio reporte de Multigres.') },
+    { x: 37.2, y: 35.6, note: s2('Per-client lanes: red is a failed operation, amber an unknown outcome — never counted as success.', 'Carriles por cliente: rojo es una operación fallida, ámbar un resultado desconocido — nunca contado como éxito.') },
+    { x: 31.5, y: 66.1, note: s2('Completions per gateway fall to zero during the fault…', 'Las operaciones completadas por gateway caen a cero durante la falla…') },
+    { x: 73.5, y: 57.5, note: s2('…and come back after the heal. The checkers then judge every lane: this run’s verdict is FAIL.', '…y vuelven tras la recuperación. Después los comprobadores juzgan cada carril: el veredicto de esta corrida es FAIL.') },
+  ],
   'indice-challenge': [
     { x: 79.5, y: 35.4, note: s2('The attempt divides by `3`, not `3.0` — the classic integer-division mistake.', 'El intento divide entre `3`, no entre `3.0` — el error clásico de la división entera.') },
     { x: 44.8, y: 64.6, note: s2('Compiled and run against 2 tests: 0 passed.', 'Compilado y corrido contra 2 pruebas: 0 aprobadas.') },
@@ -196,6 +247,152 @@ const PINS: Partial<Record<MediaKey, Pin[]>> = {
 
 function pinned(p: Project, key: MediaKey) {
   return { f: fig(p, key), pins: PINS[key]! };
+}
+
+/* -------------------------------------------------------------------- *
+ * Flows — each one the pipeline its repository documents.
+ * -------------------------------------------------------------------- */
+const FLOWS: Record<string, { label: T; nodes: FlowNode[]; branches?: { from: string; items: T[]; label?: T } }> = {
+  commitproof: {
+    label: s2('How a CommitProof run becomes evidence', 'Cómo una corrida de CommitProof se vuelve evidencia'),
+    nodes: [
+      { id: 'build', label: s2('Multigres e3cbdbb', 'Multigres e3cbdbb'), sub: s2('built from source, run as a multi-container cluster', 'compilado desde la fuente, corrido como clúster de contenedores') },
+      { id: 'nemesis', label: s2('Seeded faults', 'Fallas sembradas'), sub: s2('each confirmed by a predicate, or the run is INVALID', 'cada una confirmada por un predicado, o la corrida es INVALID') },
+      { id: 'seal', label: s2('Sealed history', 'Historial sellado'), sub: s2('hash chain under a Merkle seal', 'cadena de hashes bajo un sello Merkle') },
+      { id: 'cpcheck', label: s2('Checkers', 'Comprobadores'), sub: s2('validated first on synthetic histories and against elle-cli', 'validados antes con historiales sintéticos y contra elle-cli'), strong: true },
+      { id: 'cpreport', label: s2('Bounds and findings', 'Cotas y hallazgos'), sub: s2('Wilson 95% · exposure · replayable packages', 'Wilson 95 % · exposición · paquetes repetibles') },
+    ],
+  },
+  bitacora: {
+    label: s2('The write path of a bitacora volume', 'El camino de escritura de un volumen de bitacora'),
+    nodes: [
+      { id: 'client', label: s2('A client', 'Un cliente'), sub: s2('Unix socket · ublk where root allows', 'socket Unix · ublk donde root lo permite') },
+      { id: 'append', label: s2('Append to the open segment', 'Anexar al segmento abierto'), sub: s2('4 KiB block + its data CRC', 'bloque de 4 KiB + su CRC de datos') },
+      { id: 'index', label: s2('Index: LBA → location', 'Índice: LBA → ubicación'), sub: s2('in memory, rebuilt from the log on open', 'en memoria, reconstruido desde el log al abrir') },
+      { id: 'flush', label: s2('FLUSH / FUA', 'FLUSH / FUA'), sub: s2('durable from here, not before', 'durable desde aquí, no antes'), strong: true },
+      { id: 'gc', label: s2('Garbage collection', 'Recolección de basura'), sub: s2('relocates live blocks, frees whole segments', 'reubica bloques vivos, libera segmentos enteros') },
+    ],
+    branches: {
+      from: 'flush',
+      label: s2('with replicas', 'con réplicas'),
+      items: [s2('primary → followers, with its epoch', 'principal → seguidores, con su época'), s2('majority acknowledges; a stale epoch gets FENCED', 'la mayoría confirma; una época vieja recibe FENCED')],
+    },
+  },
+  'mta-proof': {
+    label: s2('A message through the reference engine', 'Un mensaje por el motor de referencia'),
+    nodes: [
+      { id: 'ingest', label: s2('HTTP ingest', 'Ingreso HTTP'), sub: s2('idempotency key; a conflicting resend gets 409', 'clave de idempotencia; un reenvío en conflicto recibe 409') },
+      { id: 'queue', label: s2('Durable queue per destination', 'Cola durable por destino'), sub: s2('written before the 202', 'escrita antes del 202'), strong: true },
+      { id: 'route', label: s2('Route', 'Ruta'), sub: s2('lab DNS MX · IP pool · limits per domain, provider, tenant and IP', 'MX del DNS de laboratorio · pool de IPs · límites por dominio, proveedor, tenant e IP') },
+      { id: 'smtp', label: s2('SMTP to the simulator', 'SMTP al simulador'), sub: s2('provider profiles whose rules cite a source', 'perfiles de proveedor cuyas reglas citan una fuente') },
+      { id: 'classify', label: s2('Classify the answer', 'Clasificar la respuesta'), sub: s2('deliver · defer with backoff · bounce · suppress', 'entregar · diferir con backoff · rebotar · suprimir') },
+    ],
+    branches: {
+      from: 'smtp',
+      label: s2('the verifier, meanwhile', 'el verificador, mientras'),
+      items: [s2('kill -9 of the engine', 'kill -9 del motor'), s2('cut connections', 'cortar conexiones'), s2('change a profile while hot', 'cambiar un perfil en caliente')],
+    },
+  },
+  ferrol: {
+    label: s2('The commercial engine', 'El motor comercial'),
+    nodes: [
+      { id: 'whatsapp', label: s2('WhatsApp', 'WhatsApp'), sub: s2('Cloud API, sharing the number with the phone app', 'Cloud API, compartiendo el número con la app del teléfono') },
+      { id: 'contact', label: s2('Contact', 'Contacto'), sub: s2('recognised by normalised phone', 'reconocido por teléfono normalizado') },
+      { id: 'opportunity', label: s2('Opportunity', 'Oportunidad'), sub: s2('the only owner of stage and outcome', 'la única dueña de la etapa y el desenlace'), strong: true },
+      { id: 'quote', label: s2('Request → quote', 'Solicitud → cotización'), sub: s2('the engine’s price, frozen in the quote', 'el precio del motor, congelado en la cotización') },
+      { id: 'agent', label: s2('The AI agent proposes', 'El agente de IA propone'), sub: s2('a person confirms; a reply from the phone silences it', 'una persona confirma; una respuesta desde el teléfono lo calla') },
+    ],
+  },
+  chispa: {
+    label: s2('An invocation through chispa', 'Una invocación por chispa'),
+    nodes: [
+      { id: 'request', label: s2('/<project>/<function>', '/<proyecto>/<función>'), sub: s2('public port; admin deploys on another', 'puerto público; el admin despliega en otro') },
+      { id: 'router', label: s2('Router → worker', 'Router → worker'), sub: s2('the latest deployed version, swapped hot', 'la última versión desplegada, cambiada en caliente') },
+      { id: 'isolate', label: s2('V8 isolate', 'Isolate de V8'), sub: s2('heap · CPU · wall clock; warm pool and snapshot', 'heap · CPU · reloj de pared; pool tibio y snapshot'), strong: true },
+      { id: 'microvm', label: s2('or a Firecracker microVM', 'o una microVM Firecracker'), sub: s2('restored from a snapshot; only vsock in and out', 'restaurada desde un snapshot; solo vsock de entrada y salida') },
+      { id: 'otel', label: s2('One line, one span, one metric', 'Una línea, un span, una métrica'), sub: s2('→ error-rate and latency alerts', '→ alertas de tasa de error y de latencia') },
+    ],
+  },
+  sello: {
+    label: s2('From a normative text to a verdict', 'De un texto normativo a un veredicto'),
+    nodes: [
+      { id: 'norms', label: s2('Ten normative texts', 'Diez textos normativos'), sub: s2('pinned by SHA-256', 'fijados por SHA-256') },
+      { id: 'clauses', label: s2('MUST / MUST NOT clauses', 'Cláusulas MUST / MUST NOT'), sub: s2('extracted by a mechanical, repeatable rule', 'extraídas con una regla mecánica y repetible') },
+      { id: 'apply', label: s2('Applicable or not', 'Aplicable o no'), sub: s2('each decision with its written reason', 'cada decisión con su motivo escrito') },
+      { id: 'tests', label: s2('Tests', 'Pruebas'), sub: s2('against supabase/auth v2.199.0 and Postgres', 'contra supabase/auth v2.199.0 y Postgres'), strong: true },
+      { id: 'verdict', label: s2('PASA · FALLA · NO-APLICA', 'PASA · FALLA · NO-APLICA'), sub: s2('the printed verdict must match the raw evidence', 'el veredicto impreso tiene que coincidir con la evidencia cruda') },
+    ],
+  },
+  paridad: {
+    label: s2('From one spec to five surfaces', 'De una spec a cinco superficies'),
+    nodes: [
+      { id: 'spec', label: s2('resend.yaml', 'resend.yaml'), sub: s2('pinned to resend-openapi 8c6f120b', 'fijada a resend-openapi 8c6f120b') },
+      { id: 'ir', label: s2('One intermediate representation', 'Una representación intermedia'), sub: s2('plus an overlay of chosen examples', 'más un overlay de ejemplos elegidos') },
+      { id: 'generate', label: s2('make generate', 'make generate'), sub: s2('deterministic: the same files every run', 'determinista: los mismos archivos cada vez'), strong: true },
+      { id: 'surfaces', label: s2('TS · Python · Go · CLI · MCP', 'TS · Python · Go · CLI · MCP'), sub: s2('and the skill and the docs', 'y la skill y las docs') },
+      { id: 'outside', label: s2('Judged from outside', 'Juzgadas desde fuera'), sub: s2('official SDKs · prism · oasdiff · api-extractor · griffe · apidiff', 'SDKs oficiales · prism · oasdiff · api-extractor · griffe · apidiff') },
+    ],
+  },
+  anden: {
+    label: s2('The wake of a sleeping service', 'El despertar de un servicio dormido'),
+    nodes: [
+      { id: 'edge', label: s2('First request', 'Primera petición'), sub: s2('the edge holds the connection open', 'el edge retiene la conexión abierta') },
+      { id: 'place', label: s2('detection · placement', 'detección · colocación'), sub: s2('which node, under capacity and anti-affinity', 'qué nodo, bajo capacidad y anti-afinidad') },
+      { id: 'rootfs', label: s2('rootfs · network', 'rootfs · red'), sub: s2('the image mounted, the namespace wired', 'la imagen montada, el espacio de red conectado') },
+      { id: 'start', label: s2('start · readiness', 'arranque · disponibilidad'), sub: s2('relaunch from the image, or criu restore', 'relanzar desde la imagen, o criu restore'), strong: true },
+      { id: 'byte', label: s2('First byte', 'Primer byte'), sub: s2('measured by an external client', 'medido por un cliente externo') },
+    ],
+  },
+  calco: {
+    label: s2('The loop of one calco thread', 'El ciclo de un hilo de calco'),
+    nodes: [
+      { id: 'rip', label: s2('rip', 'rip'), sub: s2('look the block up in the code cache, lock-free', 'buscar el bloque en la caché de código, sin candado') },
+      { id: 'translate', label: s2('Translate on a miss', 'Traducir si falta'), sub: s2('decode by table → re-encode into the cache', 'decodificar por tabla → recodificar en la caché') },
+      { id: 'enter', label: s2('Enter the trampoline', 'Entrar al trampolín'), sub: s2('guest registers live in host registers', 'los registros del invitado viven en los del anfitrión'), strong: true },
+      { id: 'exit', label: s2('Exit reason', 'Motivo de salida'), sub: s2('branch · syscall · cpuid · signal', 'salto · syscall · cpuid · señal') },
+      { id: 'chain', label: s2('Chain', 'Encadenar'), sub: s2('patch the jump to the next block: that path stops exiting', 'parchar el salto al siguiente bloque: ese camino deja de salir') },
+    ],
+  },
+  veta: {
+    label: s2('From a file to a result', 'De un archivo a un resultado'),
+    nodes: [
+      { id: 'load', label: s2('veta load', 'veta load'), sub: s2('TSV or Parquet → one immutable part', 'TSV o Parquet → una parte inmutable') },
+      { id: 'part', label: s2('Part', 'Parte'), sub: s2('one file per column · codecs + vlz · sparse index', 'un archivo por columna · códecs + vlz · índice disperso') },
+      { id: 'merge', label: s2('Merger', 'Fusión'), sub: s2('up to 10 parts into one, published atomically', 'hasta 10 partes en una, publicada de forma atómica') },
+      { id: 'optimize', label: s2('Optimizer', 'Optimizador'), sub: s2('cardinality estimates, join order by cost', 'estimaciones de cardinalidad, orden de joins por costo'), strong: true },
+      { id: 'execute', label: s2('Vectorised execution', 'Ejecución vectorizada'), sub: s2('Scan → Filter → Aggregate / Join, multi-threaded', 'Scan → Filter → Aggregate / Join, multihilo') },
+    ],
+  },
+  oteadero: {
+    label: s2('An event through oteadero', 'Un evento por oteadero'),
+    nodes: [
+      { id: 'ingest', label: s2('Ingest', 'Ingesta'), sub: s2('quota · fair share · backpressure', 'cuota · reparto justo · contrapresión') },
+      { id: 'log', label: s2('Log + fsync', 'Log + fsync'), sub: s2('acknowledged only after', 'confirmado solo después'), strong: true },
+      { id: 'windows', label: s2('Event-time windows', 'Ventanas de tiempo de evento'), sub: s2('watermarks · late events · DDSketch · HyperLogLog', 'watermarks · tardíos · DDSketch · HyperLogLog') },
+      { id: 'evaluate', label: s2('Replicated evaluators', 'Evaluadores replicados'), sub: s2('lease and epoch · alert rules', 'arrendamiento y época · reglas de alerta') },
+      { id: 'notify', label: s2('Notify once', 'Notificar una vez'), sub: s2('idempotent keys at the receiver', 'claves idempotentes en el receptor') },
+    ],
+    branches: {
+      from: 'log',
+      label: s2('in parallel', 'en paralelo'),
+      items: [s2('oracle/: reads only the raw log', 'oracle/: solo lee el log crudo'), s2('recomputes all, never runs the engine', 'lo recalcula todo, nunca corre el motor')],
+    },
+  },
+  'malla-wg': {
+    label: s2('How two nodes reach each other', 'Cómo dos nodos se alcanzan'),
+    nodes: [
+      { id: 'coord', label: s2('Coordination', 'Coordinación'), sub: s2('keys · peer map · policies · revocation', 'claves · mapa de pares · políticas · revocación') },
+      { id: 'disco', label: s2('disco ping / pong', 'ping / pong de disco'), sub: s2('to every candidate address', 'a cada dirección candidata') },
+      { id: 'direct', label: s2('Direct path', 'Camino directo'), sub: s2('hole punching, confirmed by an authenticated pong', 'hole punching, confirmado por un pong autenticado'), strong: true },
+      { id: 'relay', label: s2('or the HTTPS relay', 'o el relay HTTPS'), sub: s2('which carries only WireGuard ciphertext', 'que solo lleva ciphertext de WireGuard') },
+      { id: 'wireguard', label: s2('WireGuard, own crypto', 'WireGuard, cripto propia'), sub: s2('noise IK · rekey · anti-replay · TUN', 'noise IK · rekey · anti-replay · TUN') },
+    ],
+  },
+};
+
+function FlowOf({ slug }: { slug: string }) {
+  const f = FLOWS[slug]!;
+  return <Flow nodes={f.nodes} branches={f.branches} label={f.label} />;
 }
 
 /* -------------------------------------------------------------------- *
@@ -300,6 +497,12 @@ export function Showcase({ p, full = false }: { p: Project; full?: boolean }) {
             </Reveal>
           </div>
           {full && <Rules p={p} idx={[0, 1, 3]} className="mt-20 md:mt-28" />}
+          {full && (
+            <Reveal className="mt-20 md:mt-28">
+              <p className="label mb-4 fg-3">{t(p.points[4]!.title)}</p>
+              <FlowOf slug="ferrol" />
+            </Reveal>
+          )}
         </>
       );
 
@@ -377,6 +580,18 @@ export function Showcase({ p, full = false }: { p: Project; full?: boolean }) {
                   <RatioPlot />
                 </div>
               </Panel>
+            </Reveal>
+          )}
+          {full && (
+            <Reveal className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-4">
+                <Point p={p} i={2} />
+              </div>
+              <div className="lg:col-span-8">
+                <Panel>
+                  <K7Ratios />
+                </Panel>
+              </div>
             </Reveal>
           )}
         </>
@@ -576,6 +791,360 @@ export function Showcase({ p, full = false }: { p: Project; full?: boolean }) {
         <Reveal>
           <Figure f={p.figures[0]!} kind="bare" priority={full} />
         </Reveal>
+      );
+
+    case 'vidrio':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <Figure f={fig(p, 'vidrio-python')} label="vidrio 0.1.0 · https://www.python.org/" priority={full} />
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Stats p={p} cols={2} />
+              <TerminalFor id="vidrio-vjs" />
+            </Reveal>
+          </div>
+          <div className="mt-20 grid gap-x-14 gap-y-12 md:mt-28 lg:grid-cols-12">
+            <Reveal className="lg:col-span-8">
+              <ChartPanel>
+                <WptChart compact={!full} />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-4" delay={120}>
+              <Point p={p} i={1} />
+              <ChartPanel>
+                <Test262Chart />
+              </ChartPanel>
+            </Reveal>
+          </div>
+          <div className="mt-16 grid gap-8 md:grid-cols-3">
+            {(['vidrio-gnu', 'vidrio-rust', 'vidrio-mdn'] as MediaKey[]).map((k, i) => (
+              <Reveal key={k} delay={i * 90}>
+                <Figure f={fig(p, k)} label={`vidrio · ${k === 'vidrio-rust' ? 'rust-lang.org' : k === 'vidrio-gnu' ? 'gnu.org' : 'developer.mozilla.org'}`} />
+              </Reveal>
+            ))}
+          </div>
+          {full && (
+            <>
+              <Reveal className="mt-20 md:mt-28">
+                <ChartPanel>
+                  <VidrioMap />
+                </ChartPanel>
+              </Reveal>
+              <Rules p={p} idx={[0, 2, 3]} className="mt-20 md:mt-28" />
+            </>
+          )}
+        </>
+      );
+
+    case 'commitproof':
+      return (
+        <>
+          <Reveal>
+            <Annotated {...pinned(p, 'commitproof-timeline')} label="cpreport · C2 · seed 3 · real · FAIL" priority={full} />
+          </Reveal>
+          <div className="mt-20 grid gap-x-14 gap-y-12 md:mt-28 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <CampaignCells />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={0} />
+              <FindingsBoard />
+            </Reveal>
+          </div>
+          <Reveal className="mt-20 md:mt-28">
+            <FlowOf slug="commitproof" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <Point p={p} i={2} />
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <TerminalFor id="commitproof-gate" />
+            </Reveal>
+          </div>
+          {full && <Rules p={p} idx={[1, 3]} className="mt-20 md:mt-28" />}
+        </>
+      );
+
+    case 'bitacora':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <IopsChart />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={0} big />
+              <Stats p={p} cols={3} size="md" />
+            </Reveal>
+          </div>
+          <Reveal className="mt-20 md:mt-28">
+            <FlowOf slug="bitacora" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <ChartPanel>
+                <WriteAmplification />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <TerminalFor id="bitacora-replicas" />
+            </Reveal>
+          </div>
+          {full && <Rules p={p} idx={[1, 2]} className="mt-20 md:mt-28" />}
+        </>
+      );
+
+    case 'mta-proof':
+      return (
+        <>
+          <Reveal>
+            <ChartPanel>
+              <BackoffTimeline />
+            </ChartPanel>
+          </Reveal>
+          <div className="mt-20 grid gap-x-14 gap-y-12 md:mt-28 lg:grid-cols-12">
+            <Reveal className="flex flex-col gap-10 lg:col-span-5">
+              <Point p={p} i={1} />
+              <ChartPanel>
+                <KillCampaign />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <ChartPanel>
+                <MutantMatrix />
+              </ChartPanel>
+            </Reveal>
+          </div>
+          <Reveal className="mt-20 md:mt-28">
+            <FlowOf slug="mta-proof" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <Point p={p} i={2} />
+              <div className="mt-10">
+                <Stats p={p} cols={3} size="md" />
+              </div>
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <TerminalFor id="mta-sim" />
+            </Reveal>
+          </div>
+          {full && <Rules p={p} idx={[0, 3]} className="mt-20 md:mt-28" />}
+        </>
+      );
+
+    case 'chispa':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <TerminalFor id="chispa-limits" />
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={1} />
+              <ChartPanel>
+                <ColdStart />
+              </ChartPanel>
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="chispa" />
+          </Reveal>
+          <Reveal className="mt-14">
+            <Stats p={p} cols={3} size="md" />
+          </Reveal>
+        </>
+      );
+
+    case 'sello':
+      return (
+        <>
+          <Reveal>
+            <ChartPanel>
+              <ClauseFunnel />
+            </ChartPanel>
+          </Reveal>
+          <Reveal className="mt-16 md:mt-24">
+            <p className="label fg-3">{t({ en: 'Published advisories, reproduced on both releases', es: 'Advisories publicados, reproducidos en ambas versiones' })}</p>
+            <div className="mt-4">
+              <AdvisoryPairs />
+            </div>
+          </Reveal>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="sello" />
+          </Reveal>
+          {full && (
+            <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+              <Reveal className="lg:col-span-5">
+                <Point p={p} i={1} />
+              </Reveal>
+              <Reveal className="lg:col-span-7" delay={120}>
+                <TerminalFor id="sello-trace" />
+              </Reveal>
+            </div>
+          )}
+        </>
+      );
+
+    case 'paridad':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <SurfaceGrid />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="lg:col-span-5" delay={120}>
+              <Figure f={fig(p, 'paridad-docs')} label="paridad · docs/emails.html" priority={full} />
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="paridad" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <Point p={p} i={1} />
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <TerminalFor id="paridad-cli" />
+            </Reveal>
+          </div>
+        </>
+      );
+
+    case 'anden':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <WakeRoutes />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={1} />
+              <Stats p={p} cols={3} size="md" />
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="anden" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-6">
+              <ChartPanel>
+                <WakePhases />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="lg:col-span-6" delay={120}>
+              <ChartPanel>
+                <Density />
+              </ChartPanel>
+            </Reveal>
+          </div>
+          {full && (
+            <Reveal className="mt-16">
+              <TerminalFor id="anden-wake" />
+            </Reveal>
+          )}
+        </>
+      );
+
+    case 'calco':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <TerminalFor id="calco-native" />
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={0} />
+              <Stats p={p} cols={3} size="md" />
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="calco" />
+          </Reveal>
+          <Reveal className="mt-16">
+            <ChartPanel>
+              <CalcoBench />
+            </ChartPanel>
+          </Reveal>
+        </>
+      );
+
+    case 'veta':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <TerminalFor id="veta-demo" />
+            </Reveal>
+            <Reveal className="lg:col-span-5" delay={120}>
+              <ChartPanel>
+                <PlanTree />
+              </ChartPanel>
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="veta" />
+          </Reveal>
+          <div className="mt-16 grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <Point p={p} i={2} />
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={120}>
+              <VetaChecks />
+            </Reveal>
+          </div>
+        </>
+      );
+
+    case 'oteadero':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <OracleBoard />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={0} />
+              <TerminalFor id="oteadero-oracle" />
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="oteadero" />
+          </Reveal>
+        </>
+      );
+
+    case 'malla-wg':
+      return (
+        <>
+          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <ChartPanel>
+                <NatTriangle />
+              </ChartPanel>
+            </Reveal>
+            <Reveal className="flex flex-col gap-10 lg:col-span-5" delay={120}>
+              <Point p={p} i={1} />
+              <TerminalFor id="malla-vectors" />
+            </Reveal>
+          </div>
+          <Reveal className="mt-16 md:mt-24">
+            <FlowOf slug="malla-wg" />
+          </Reveal>
+        </>
       );
 
     default:

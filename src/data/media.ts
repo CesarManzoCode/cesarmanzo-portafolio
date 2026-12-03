@@ -25,6 +25,13 @@ import indiceCycle from '../assets/work/indice-cycle.svg';
 import acreditaAreas from '../assets/work/acredita-areas.webp';
 import acreditaSimulation from '../assets/work/acredita-simulation.webp';
 import riceSignal from '../assets/work/rice-signal.webp';
+import vidrioGnu from '../assets/work/vidrio-gnu.webp';
+import vidrioRust from '../assets/work/vidrio-rust.webp';
+import vidrioPython from '../assets/work/vidrio-python.webp';
+import vidrioMdn from '../assets/work/vidrio-mdn.webp';
+import commitproofTimeline from '../assets/work/commitproof-timeline.webp';
+import commitproofCampaign from '../assets/work/commitproof-campaign.webp';
+import paridadDocs from '../assets/work/paridad-docs.webp';
 
 export const MEDIA: Record<MediaKey, string> = {
   'thalyx-authorisation': thalyxAuthorisation,
@@ -50,6 +57,13 @@ export const MEDIA: Record<MediaKey, string> = {
   'acredita-areas': acreditaAreas,
   'acredita-simulation': acreditaSimulation,
   'rice-signal': riceSignal,
+  'vidrio-gnu': vidrioGnu,
+  'vidrio-rust': vidrioRust,
+  'vidrio-python': vidrioPython,
+  'vidrio-mdn': vidrioMdn,
+  'commitproof-timeline': commitproofTimeline,
+  'commitproof-campaign': commitproofCampaign,
+  'paridad-docs': paridadDocs,
 };
 
 /** Intrinsic sizes, so every capture reserves its box before it loads. */
@@ -77,4 +91,11 @@ export const MEDIA_SIZE: Record<MediaKey, [number, number]> = {
   'acredita-areas': [1800, 1376],
   'acredita-simulation': [1800, 883],
   'rice-signal': [1600, 900],
+  'vidrio-gnu': [800, 600],
+  'vidrio-rust': [800, 600],
+  'vidrio-python': [800, 600],
+  'vidrio-mdn': [800, 600],
+  'commitproof-timeline': [1440, 640],
+  'commitproof-campaign': [1440, 1075],
+  'paridad-docs': [1000, 1500],
 };

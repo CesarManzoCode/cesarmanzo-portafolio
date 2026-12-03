@@ -7,48 +7,64 @@
  * the evidence behind it. On a phone they stack as five bands. Each
  * door opens its chapter further down the same page.
  * ==================================================================== */
-import type { CSSProperties } from 'react';
-import { SUPADIFF_MATRIX, type CapLevel } from '../data/evidence';
+import { BITACORA_IOPS, MTA_BACKOFF } from '../data/evidence';
 import { MEDIA } from '../data/media';
 import { SELECTION, getProject, type MediaKey, type SelectedSlug } from '../data/projects';
 import { useI18n } from '../i18n/context';
 import { useInView } from './primitives';
 import { tone } from './Rooms';
 
-/* Which part of each capture a narrow door frames. */
-const ART: Record<SelectedSlug, { media?: MediaKey; pos?: string }> = {
-  thalyx: { media: 'thalyx-authorisation', pos: 'left top' },
+/* Which part of each capture a narrow door frames. A door without a
+   capture draws its project’s own output instead. */
+const ART: Record<SelectedSlug, { media?: MediaKey; pos?: string; draw?: 'iops' | 'backoff' }> = {
+  vidrio: { media: 'vidrio-python', pos: '12% 45%' },
+  commitproof: { media: 'commitproof-timeline', pos: '42% 30%' },
+  bitacora: { draw: 'iops' },
+  'mta-proof': { draw: 'backoff' },
   ferrol: { media: 'ferrol-category', pos: '6% 10%' },
-  'indice-cero': { media: 'indice-challenge', pos: '96% 4%' },
-  orux: { media: 'orux-tentative', pos: '24% top' },
-  supadiff: {},
 };
 
-function cell(l: CapLevel): CSSProperties {
-  switch (l) {
-    case 'exact':
-      return { background: 'var(--fg)' };
-    case 'approximate':
-      return { background: 'linear-gradient(135deg, var(--fg) 50%, transparent 50%)', boxShadow: 'inset 0 0 0 1px var(--fg)' };
-    case 'experimental':
-      return { boxShadow: 'inset 0 0 0 1.5px var(--warn)', background: 'color-mix(in srgb, var(--warn) 18%, transparent)' };
-    case 'unsupported':
-      return { boxShadow: 'inset 0 0 0 1px var(--line-2)' };
-    default:
-      return {};
-  }
+/* Three IOPS bars from results/c21.json, and the 3,000 reference line. */
+function IopsArt({ seen }: { seen: boolean }) {
+  const max = 30000;
+  return (
+    <div className="absolute inset-3 flex items-end gap-2.5" aria-hidden="true">
+      <span className="absolute inset-x-0 z-10 h-[2px] bg-[var(--fg)]" style={{ bottom: `${(BITACORA_IOPS.reference / max) * 100}%` }} />
+      {BITACORA_IOPS.phases.map((p, i) => (
+        <span
+          key={p.id}
+          className="block flex-1"
+          style={{
+            height: `${(p.iops / max) * 100}%`,
+            background: i === 0 ? 'var(--accent)' : `color-mix(in srgb, var(--accent) ${70 - i * 22}%, var(--fg-3))`,
+            transform: seen ? 'scaleY(1)' : 'scaleY(0)',
+            transformOrigin: 'bottom',
+            transition: `transform 1s cubic-bezier(.22,1,.36,1) ${300 + i * 140}ms`,
+          }}
+        />
+      ))}
+    </div>
+  );
 }
 
-/* SupaDiff has no screen to show: its output is the matrix itself —
-   27 capabilities down, 6 real targets across. */
-function Matrix({ seen }: { seen: boolean }) {
+/* The 42 attempts of one deferred message over five days, top to bottom. */
+function BackoffArt({ seen }: { seen: boolean }) {
+  const end = 432000;
   return (
-    <div className="absolute inset-3 grid grid-cols-6 gap-[3px]" style={{ gridTemplateRows: `repeat(${SUPADIFF_MATRIX.length}, minmax(0, 1fr))` }} aria-hidden="true">
-      {SUPADIFF_MATRIX.flatMap((r, ri) =>
-        r.levels.map((l, ci) => (
-          <span key={`${ri}-${ci}`} className="block" style={{ ...cell(l), opacity: seen ? 1 : 0, transition: `opacity .35s ease ${400 + ri * 22 + ci * 14}ms` }} />
-        )),
-      )}
+    <div className="absolute inset-3" aria-hidden="true">
+      <span className="absolute inset-y-0 left-1/2 w-px bg-[var(--line-2)]" />
+      {MTA_BACKOFF.map((sec, i) => (
+        <span
+          key={i}
+          className="absolute left-[18%] right-[18%] h-[2px]"
+          style={{
+            top: `${(sec / end) * 100}%`,
+            background: i === MTA_BACKOFF.length - 1 ? 'var(--warn)' : 'var(--accent)',
+            opacity: seen ? 1 : 0,
+            transition: `opacity .25s ease ${300 + i * 28}ms`,
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -82,8 +98,10 @@ export function Doors() {
               <span className="door-art">
                 {art.media ? (
                   <img src={MEDIA[art.media]} alt="" style={{ objectPosition: art.pos }} loading="eager" decoding="async" />
+                ) : art.draw === 'iops' ? (
+                  <IopsArt seen={seen} />
                 ) : (
-                  <Matrix seen={seen} />
+                  <BackoffArt seen={seen} />
                 )}
               </span>
 

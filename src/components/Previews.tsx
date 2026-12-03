@@ -5,7 +5,23 @@
  * capability matrix, the tool policy, the verify run).
  * ==================================================================== */
 import type { CSSProperties } from 'react';
-import { ENNARD_TOOLS, KERNEL_SCALING, SUPADIFF_MATRIX, SUPAKERNEL_GATES, THALYX_VERIFY } from '../data/evidence';
+import {
+  ANDEN_ROUTES,
+  BITACORA_IOPS,
+  CALCO_BENCH,
+  CHISPA_COLD,
+  ENNARD_TOOLS,
+  KERNEL_SCALING,
+  MALLA_PAIR,
+  MTA_BACKOFF,
+  OTEADERO,
+  SELLO_NORMS,
+  SUPADIFF_MATRIX,
+  SUPAKERNEL_GATES,
+  THALYX_VERIFY,
+  VETA_PLAN,
+  VIDRIO_WPT,
+} from '../data/evidence';
 import { getProject } from '../data/projects';
 import { MEDIA } from '../data/media';
 import { useInView } from './primitives';
@@ -19,6 +35,9 @@ const POS: Record<string, string> = {
   'acredita-bach': 'left top',
   studymation: '30% 12%',
   'cesarmanzocode-rice': 'center',
+  vidrio: '40% top',
+  commitproof: '40% 25%',
+  paridad: 'center top',
 };
 
 export function KernelArt({ seen }: { seen: boolean }) {
@@ -136,6 +155,80 @@ function ClaimsArt() {
   );
 }
 
+/* -------------------------------------------------------------------- *
+ * The December 2026 additions: each preview draws its project’s own
+ * output from src/data/evidence.ts.
+ * -------------------------------------------------------------------- */
+function Bars({ values, max, highlight = 0, seen, line }: { values: number[]; max: number; highlight?: number; seen: boolean; line?: number }) {
+  return (
+    <div className="absolute inset-x-4 top-4 bottom-4 flex items-end gap-1.5" aria-hidden="true">
+      {line !== undefined && <span className="absolute inset-x-0 z-10 h-px bg-[var(--fg)]" style={{ bottom: `${(line / max) * 100}%` }} />}
+      {values.map((v, i) => (
+        <span
+          key={i}
+          className="block flex-1"
+          style={{
+            height: `${Math.max(2, (v / max) * 100)}%`,
+            background: i === highlight ? 'var(--accent)' : 'var(--fg-3)',
+            transform: seen ? 'scaleY(1)' : 'scaleY(0)',
+            transformOrigin: 'bottom',
+            transition: `transform .8s cubic-bezier(.22,1,.36,1) ${i * 60}ms`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function WptArt({ seen }: { seen: boolean }) {
+  return (
+    <div className="absolute inset-x-4 top-4 bottom-4 flex items-end gap-[3px]" aria-hidden="true">
+      {VIDRIO_WPT.map((r, i) => (
+        <span key={r.dir} className="relative block flex-1" style={{ height: '100%' }}>
+          <span className="absolute inset-x-0 bottom-0" style={{ height: `${((r.r - 0.6) / 0.5) * 100}%`, background: r.r >= r.servo ? 'var(--accent)' : 'var(--warn)', opacity: seen ? 1 : 0.1, transition: `opacity .3s ease ${i * 20}ms` }} />
+          <span className="absolute inset-x-0 h-[2px] bg-[var(--fg)]" style={{ bottom: `${((r.servo - 0.6) / 0.5) * 100}%` }} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function TicksArt({ seen }: { seen: boolean }) {
+  const end = 432000;
+  return (
+    <div className="absolute inset-x-4 top-1/2 h-10 -translate-y-1/2" aria-hidden="true">
+      <span className="absolute inset-x-0 top-1/2 h-px bg-[var(--line-2)]" />
+      {MTA_BACKOFF.map((sec, i) => (
+        <span key={i} className="absolute top-0 h-full w-[2px]" style={{ left: `${(sec / end) * 100}%`, background: i === MTA_BACKOFF.length - 1 ? 'var(--warn)' : 'var(--accent)', opacity: seen ? 1 : 0, transition: `opacity .2s ease ${i * 25}ms` }} />
+      ))}
+    </div>
+  );
+}
+
+function TriangleArt() {
+  return (
+    <div className="absolute inset-4 flex flex-col justify-end gap-[2px]" aria-hidden="true">
+      {MALLA_PAIR.map((row, i) => (
+        <div key={i} className="flex gap-[2px]">
+          {row.split('').map((v, j) => (
+            <span key={j} className="block h-[7px] w-[9px]" style={v === 'D' ? { background: 'var(--accent)' } : { boxShadow: 'inset 0 0 0 1px var(--line-2)' }} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SeedsArt({ seen }: { seen: boolean }) {
+  return (
+    <div className="absolute inset-x-4 top-4 grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(25, minmax(0, 1fr))' }} aria-hidden="true">
+      {Array.from({ length: OTEADERO.seeds }, (_, i) => (
+        <span key={i} className="block aspect-square" style={{ background: seen ? 'var(--ok)' : 'var(--off)', transition: `background-color .2s ease ${i * 4}ms` }} />
+      ))}
+    </div>
+  );
+}
+
 /** Fills its (positioned) parent with the project’s capture or evidence drawing. */
 export function Preview({ slug, eager = false, evidence = false }: { slug: string; eager?: boolean; evidence?: boolean }) {
   const [ref, seen] = useInView<HTMLDivElement>('0px');
@@ -147,6 +240,16 @@ export function Preview({ slug, eager = false, evidence = false }: { slug: strin
   else if (slug === 'ennard') art = <ToolsArt />;
   else if (slug === 'one') art = <ClaimsArt />;
   else if (slug === 'thalyx' && evidence) art = <VerifyArt seen={seen} />;
+  else if (slug === 'vidrio' && evidence) art = <WptArt seen={seen} />;
+  else if (slug === 'bitacora') art = <Bars values={BITACORA_IOPS.phases.map((p) => p.iops)} max={30000} line={BITACORA_IOPS.reference} seen={seen} />;
+  else if (slug === 'mta-proof') art = <TicksArt seen={seen} />;
+  else if (slug === 'chispa') art = <Bars values={[CHISPA_COLD.plain, CHISPA_COLD.warm, CHISPA_COLD.restoreMs]} max={26} highlight={1} seen={seen} />;
+  else if (slug === 'sello') art = <Bars values={SELLO_NORMS.map((n) => n.clauses)} max={SELLO_NORMS[0]!.clauses} seen={seen} />;
+  else if (slug === 'anden') art = <Bars values={ANDEN_ROUTES.map((r) => r.p50)} max={95} highlight={1} seen={seen} />;
+  else if (slug === 'calco') art = <Bars values={CALCO_BENCH.flatMap((b) => [b.qemu / b.native, b.calco / b.native])} max={11} highlight={1} seen={seen} />;
+  else if (slug === 'veta') art = <Bars values={VETA_PLAN.map((n) => Math.log10(Math.max(1, n.actual)))} max={6} highlight={3} seen={seen} />;
+  else if (slug === 'oteadero') art = <SeedsArt seen={seen} />;
+  else if (slug === 'malla-wg') art = <TriangleArt />;
   const media = p.cover ?? (slug === 'cesarmanzocode-rice' ? p.figures[0]?.media : undefined);
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">

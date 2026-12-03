@@ -15,6 +15,7 @@ import { Reveal, Status } from '../components/primitives';
 import { Preview } from '../components/Previews';
 import { OneClaims, tone } from '../components/Rooms';
 import { CapabilityBand, GateGrid, ScalingChart, ToolPolicy } from '../components/viz';
+import { ClauseFunnel, ColdStart, IopsChart, MutantMatrix, NatTriangle, PlanTree, TerminalFor, WakeRoutes } from '../components/charts';
 
 /* Projects whose evidence is a dataset: the index draws it at size
    instead of cropping a capture. */
@@ -33,6 +34,15 @@ const DRAWN: Record<string, ReactNode> = {
   ),
   ennard: <ToolPolicy />,
   one: <OneClaims />,
+  bitacora: <IopsChart />,
+  'mta-proof': <MutantMatrix />,
+  chispa: <ColdStart />,
+  sello: <ClauseFunnel />,
+  anden: <WakeRoutes />,
+  calco: <TerminalFor id="calco-native" max={12} focusable={false} />,
+  veta: <PlanTree />,
+  oteadero: <TerminalFor id="oteadero-oracle" max={14} focusable={false} />,
+  'malla-wg': <NatTriangle />,
 };
 
 function Row({ p, n }: { p: Project; n: string }) {
