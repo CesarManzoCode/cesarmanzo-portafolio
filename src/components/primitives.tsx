@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PropsWithChildren, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PropsWithChildren, type ReactNode } from 'react';
 import type { FigureRef, MediaKey, StatusTone, T } from '../data/projects';
 import { MEDIA, MEDIA_SIZE } from '../data/media';
 import { useI18n } from '../i18n/context';
@@ -12,7 +12,14 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
  * -------------------------------------------------------------------- */
 export function useInView<E extends Element>(margin = '0px 0px -12% 0px') {
   const ref = useRef<E>(null);
-  const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined' || reduced());
+  // Starts unseen on the server and on the hydrating client alike (they must match);
+  // without IntersectionObserver, or under reduced motion, it finishes before paint.
+  const [seen, setSeen] = useState(false);
+
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (typeof IntersectionObserver === 'undefined' || reduced()) setSeen(true);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;

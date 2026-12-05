@@ -38,8 +38,9 @@ export function parse(path: string): Route {
 type RouterValue = { path: string; route: Route; navigate: (to: string) => void };
 const RouterContext = createContext<RouterValue | null>(null);
 
-export function RouterProvider({ children }: PropsWithChildren) {
-  const [path, setPath] = useState(currentPath);
+/** `path` is only for rendering at build time, where there is no window. */
+export function RouterProvider({ children, path: initialPath }: PropsWithChildren<{ path?: string }>) {
+  const [path, setPath] = useState(() => initialPath ?? currentPath());
 
   // A deep link with a fragment: the target only exists after the first render.
   useEffect(() => {

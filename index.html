@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-io">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,6 +37,30 @@
     <meta name="twitter:image" content="https://cesarmanzo-portafolio.vercel.app/og.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <style>
+      html[data-lang-pending] body {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      /* The built HTML shows everything (.no-io). With scripting, restore the reveal
+         animations as they were, and hold the page back for a saved Spanish until it is applied. */
+      (function () {
+        var r = document.documentElement;
+        try {
+          if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.remove('no-io');
+          if (window.localStorage.getItem('cm-lang') === 'es') {
+            r.setAttribute('data-lang-pending', '');
+            window.setTimeout(function () {
+              r.removeAttribute('data-lang-pending');
+            }, 3000);
+          }
+        } catch (e) {
+          r.classList.remove('no-io');
+        }
+      })();
+    </script>
 
 
     <script type="application/ld+json">

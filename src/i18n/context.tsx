@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, type PropsWithChildren } from 'react';
 import { content, type Lang, type SiteContent } from './content';
 import type { T } from '../data/projects';
 
@@ -13,8 +13,7 @@ type I18nValue = {
 const LanguageContext = createContext<I18nValue | null>(null);
 const STORAGE_KEY = 'cm-lang';
 
-function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'en';
+function getSavedLang(): Lang {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'es' || saved === 'en') return saved;
@@ -25,7 +24,20 @@ function getInitialLang(): Lang {
 }
 
 export function LanguageProvider({ children }: PropsWithChildren) {
-  const [lang, setLangState] = useState<Lang>(getInitialLang);
+  // The prerendered HTML is English, so the first render is too (it must match
+  // for hydration). A saved language is applied before the first paint; until
+  // then the page stays hidden (see index.html), so there is no flash.
+  const [lang, setLangState] = useState<Lang>('en');
+
+  useLayoutEffect(() => {
+    const saved = getSavedLang();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (saved !== 'en') setLangState(saved);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.removeAttribute('data-lang-pending');
+  }, []);
 
   const setLang = (next: Lang) => {
     setLangState(next);
